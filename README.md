@@ -9,8 +9,6 @@
 ![python](https://img.shields.io/badge/python-3.14-green)
 ![judge](https://img.shields.io/badge/scoring-rule%20engine%2C%20no%20LLM%20judge-orange)
 
-English | [中文开发笔记](README.zh-CN.md)
-
 </div>
 
 A multi-agent system's allocation rule is usually one line of code. In an organization
