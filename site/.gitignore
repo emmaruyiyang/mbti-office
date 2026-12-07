@@ -1,0 +1,7 @@
+dist/
+.DS_Store
+*-preview.png
+verification.json
+verify.cjs
+intj-cat.glb
+runs

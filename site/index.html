@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Persona Space</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0a0b;color:#e8e8ea;font-family:Inter,"PingFang SC",system-ui,sans-serif;overflow:hidden}canvas{display:block;touch-action:none}header{position:absolute;left:28px;top:25px;pointer-events:none}h1{font-size:22px;font-weight:550;letter-spacing:-.7px;margin:0 0 7px}.eyebrow{font-size:10px;letter-spacing:3px;color:#8a8a8f;margin-bottom:10px}.sub{font-size:12px;color:#9a9aa0}.tools{position:absolute;right:25px;top:25px;display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;max-width:330px}button{cursor:pointer;border:1px solid #d5d0c6;border-radius:9px;background:#faf8f1e8;color:#575b50;padding:10px 13px;font:12px inherit;backdrop-filter:blur(12px)}button:hover,button.active{background:#5c6a55;color:white;border-color:#5c6a55}.bottom{position:absolute;bottom:23px;left:28px;font-size:11px;color:#8a8a8f;line-height:1.9;pointer-events:none}.badge{position:absolute;bottom:25px;right:25px;padding:9px 12px;background:#faf8f1da;border-radius:20px;font-size:11px;color:#777e6c}.dot{display:inline-block;background:#88a075;width:6px;height:6px;border-radius:50%;margin-right:7px}#detail{display:none;position:absolute;right:25px;top:145px;width:235px;background:#fffdf6ed;border:1px solid #d8d4c8;border-radius:14px;padding:18px;font-size:12px;line-height:1.9}#detail strong{font-size:16px}#loading{position:absolute;inset:0;display:grid;place-content:center;background:#0a0a0b;z-index:9;text-align:center;line-height:2;color:#9a9aa0}#error{max-width:480px;padding:25px;font-size:14px}.legend{font-size:10px;letter-spacing:1px;color:#96998e}.hint{margin-top:7px;font-size:11px;color:#8a8d81}@media(max-width:650px){header{left:16px;top:18px}h1{font-size:18px}.tools{top:auto;bottom:63px;right:15px;left:15px;max-width:none;justify-content:center}.bottom{left:15px;bottom:16px}.badge{right:15px;bottom:21px}.sub{max-width:200px}.eyebrow{font-size:9px}#detail{top:115px;right:15px}}
+</style>
+<script>
+/* 回放层的部署配置。本地开发（serve.py 同时供站点和 API）保持全空即可。
+   公网部署时改这三项，见 personspace/DEPLOY.md：
+     base  静态文件前缀。Pages 挂在子路径下就填 '/<仓库名>'，自定义域名根目录填 ''
+     api   API 的来源，例如 'https://personspace-api.fly.dev'；留空=同源
+     token 后端设了 ACCESS_TOKEN 就填同一个值。注意它会进前端源码，
+           只能挡住顺手点的人，挡不住看源码的人——真正的闸是后端的日额度。*/
+window.PERSONSPACE = { base: '', api: '', token: '' };
+</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head><body>
+<div id="loading"><div id="error">Building the office…<div class="hint">Loading the local 3D engine</div></div></div>
+<header><div class="eyebrow">A SPACE FOR EMERGENCE</div><h1>Persona Space</h1><div class="sub" id="subtitle">Four split-level floors · 16 MBTI star coworkers</div></header>
+<div class="tools"><button id="reset">Default view</button><button id="top">Top-down</button><button id="rotate">Auto-rotate</button><button id="labels">Labels</button><button id="animals" class="active">Stars</button><button id="gallery">Gallery</button><button id="export">Export</button></div>
+<aside id="detail"></aside><div class="bottom">Drag to orbit · scroll to zoom · right-drag to pan<br>Click a desk to inspect the seat</div><div class="badge"><span class="dot"></span><span id="count">5 desks · 11 seats</span></div>
+<script>
+window.setTimeout(()=>{if(!window.officeReady)document.getElementById('error').innerHTML='The 3D scene failed to load. Check your network and open it in a modern WebGL-capable browser.<div class="hint">Serve this directory over local HTTP</div>';},20000);
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
+
+const scene=new THREE.Scene();scene.background=new THREE.Color('#0a0a0b');
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;document.body.prepend(renderer.domElement);
+const camera=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,.1,160);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.065;controls.minDistance=9;controls.maxDistance=44;controls.maxPolarAngle=Math.PI*.485;controls.target.set(0,1.6,0);
+const office=new THREE.Group();office.name='Persona Space — five-level office';scene.add(office);
+const mats={};function mat(color,roughness=.75,metalness=0){const key=color+roughness+metalness;return mats[key]??=new THREE.MeshStandardMaterial({color,roughness,metalness});}
+const cream=mat('#ddd0b5'),wall=mat('#e8ddc8'),edge=mat('#f0e8d8'),wood=mat('#b98045'),woodLight=mat('#c99559'),darkWood=mat('#85582f'),gray=mat('#93958c'),fabric=mat('#777d74'),black=mat('#30352f'),metal=mat('#aaa99d',.4,.45),soil=mat('#554435');
+function box(w,h,d,x,y,z,m=cream,parent=office,r=.035){const mesh=new THREE.Mesh(r?new RoundedBoxGeometry(w,h,d,2,Math.min(r,w/3,h/3,d/3)):new THREE.BoxGeometry(w,h,d),m);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;}
+function cyl(rt,rb,h,x,y,z,m,parent=office){const mesh=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,24),m);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;}
+function ball(x,y,z,s,m,parent=office){const mesh=new THREE.Mesh(new THREE.SphereGeometry(s,16,12),m);mesh.position.set(x,y,z);mesh.castShadow=true;parent.add(mesh);return mesh;}
+function group(x,y,z,rot=0){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=rot;office.add(g);return g;}
+function leaf(x,y,z,scale,rx,rz,parent){const mesh=ball(x,y,z,1,mat('#5e8140'),parent);mesh.scale.set(scale*.22,scale,scale*.12);mesh.rotation.set(rx,0,rz);return mesh;}
+function plant(x,y,z,s=1,parent=office){cyl(.22*s,.15*s,.4*s,x,y+.2*s,z,mat('#a87950'),parent);cyl(.19*s,.19*s,.025*s,x,y+.405*s,z,soil,parent);for(let i=0;i<7;i++){const a=i*2.4;const mesh=leaf(x+Math.cos(a)*.15*s,y+.65*s+(i%3)*.13*s,z+Math.sin(a)*.15*s,.34*s,Math.sin(a)*.6,Math.cos(a)*.7,parent);mesh.rotation.y=a;}}
+function book(x,y,z,w,h,color,parent=office){box(w,h,.22,x,y+h/2,z,mat(color),parent,.008);box(w*.83,h*.92,.225,x,y+h/2,z,mat('#eee6d6'),parent,.005);box(w,.025,.24,x,y+h,z,mat(color),parent,.003);}
+function papers(x,y,z,parent=office){for(let i=0;i<4;i++)box(.32,.012,.43,x+i*.006,y+i*.013,z,edge,parent,.002);for(let i=0;i<5;i++)box(.23,.003,.007,x,y+.052,z-.13+i*.055,gray,parent,0);}
+// 挂纸板。整间屋子原来只有两种姿势：坐在桌前，和站着没事干——
+// 站着的那几位也只是「站在某处」，没有在做一件看得出来的事。
+// 这块板是给站姿一个由头：有人在板子前讲，旁边有人接话，这才是办公室里的讨论。
+// 朝向要紧：默认相机在 (-15,15,20)，从西南看进来，所以板面必须朝西（-x），
+// 否则观众看到的是一块白板的背板。
+function flipchart(x,y,z,rot){
+ const g=group(x,y,z,rot);g.name='Flip chart';
+ // 三脚架：前两条外八（在纸的左右两侧之外，x=±.63 > 纸半宽 .6——
+ // 原来放 ±.5，两根腿正好从柱状图上横过去），后面一条斜撑。
+ for(const [lx,rz] of [[-.63,.055],[.63,-.055]]){const leg=box(.06,1.84,.06,lx,.9,.1,darkWood,g,.015);leg.rotation.z=rz;}
+ const back=box(.06,1.8,.06,0,.88,-.38,darkWood,g,.015);back.rotation.x=-.2;
+ box(1.32,.055,.12,0,.66,.1,darkWood,g,.02);                 // 托纸的横档，兼笔槽
+ box(1.2,1.0,.05,0,1.22,.06,edge,g,.012).name='Flip chart sheet';
+ box(1.34,.05,.07,0,1.74,.06,darkWood,g,.015);               // 上夹条
+ // 纸面上画的东西：一组柱子加一条标题线。画得具体一点，
+ // 板上空白的话，站在前面的人看着像在对着一块空板发呆。
+ const face=.092;
+ box(.52,.045,.006,-.3,1.63,face,gray,g,0);
+ [[-.42,.2,'#9aa479'],[-.14,.34,'#71988c'],[.14,.47,'#c6ad73'],[.42,.62,'#ae7061']].forEach(([bx,bh,c])=>{
+  box(.16,bh,.008,bx,.86+bh/2,face,mat(c),g,.004);
+ });
+ box(1.0,.012,.006,0,.84,face,gray,g,0);
+ // 笔槽里的三支笔
+ ['#ae7061','#71988c','#30352f'].forEach((c,i)=>{const pen=cyl(.021,.021,.13,-.26+i*.13,.7,.14,mat(c),g);pen.rotation.z=Math.PI/2;});
+ return g;
+}
+// 复印机和工具箱。ISTP 从 desk 2 上拿下来站到这儿：
+// 参照图里 ISTP 是拎着工具箱在修东西的那个，坐在电脑前反而最不像他。
+// 侧门要开着、滚筒要露出来——门关上的话他就只是站在一台好机器旁边。
+function copier(x,y,z,rot){
+ const g=group(x,y,z,rot);g.name='Copier';
+ box(.98,.86,.6,0,.43,0,gray,g,.04);               // 机身。机身用 gray、顶盖用 edge：
+ // 反过来的话整台机器和奶油色地板一个调，缩到默认视距就化在地里了。
+ box(1.0,.07,.62,0,.9,0,edge,g,.03);               // 顶盖
+ box(.46,.012,.34,-.2,.945,0,screenMat,g,.005);    // 扫描玻璃
+ box(.3,.045,.2,.33,.94,.02,black,g,.01);          // 控制面板
+ for(let i=0;i<3;i++)box(.04,.014,.05,.26+i*.07,.967,.02,mat(['#9aa479','#ae7061','#c6ad73'][i]),g,0);
+ box(.84,.05,.26,0,.3,.33,edge,g,.015);            // 抽出来的纸盘
+ papers(-.16,.33,.38,g);
+ const door=box(.035,.52,.5,-.52,.5,.06,edge,g,.012);door.rotation.y=-.7;
+ cyl(.07,.07,.42,-.28,.5,.02,darkWood,g).rotation.z=Math.PI/2;   // 露出来的滚筒
+ return g;
+}
+function toolbox(x,y,z,rot=0){
+ const g=group(x,y,z,rot);g.name='Tool box';
+ box(.42,.2,.24,0,.1,0,mat('#ae7061'),g,.025);
+ box(.44,.035,.26,0,.212,0,mat('#8c5a4a'),g,.012);
+ for(const dx of [-.1,.1])box(.03,.12,.03,dx,.28,0,metal,g,.01);
+ box(.23,.03,.03,0,.335,0,metal,g,.01);            // 提手
+ const driver=cyl(.018,.018,.22,.33,.018,.12,metal,g);driver.rotation.z=Math.PI/2;
+ const wrench=box(.15,.025,.04,.3,.014,-.11,mat('#c6ad73'),g,.008);wrench.rotation.y=.55;
+ return g;
+}
+// 咖啡上那缕烟。每个杯子四颗半透明小球，循环上升 + 两头淡出。
+// 用小球不用粒子系统：总共十几个 mesh，比引一套 shader 划算得多。
+// 局部坐标挂在桌子的 group 里，桌子怎么转烟就怎么转。
+const steams=[];
+function steam(x,y,z,parent){
+ const puffs=[];
+ for(let i=0;i<4;i++){
+  const m=new THREE.Mesh(new THREE.SphereGeometry(.03,8,6),
+   new THREE.MeshBasicMaterial({color:'#fffdf7',transparent:true,opacity:0,depthWrite:false,toneMapped:false}));
+  m.position.set(x,y,z);m.renderOrder=2;parent.add(m);puffs.push(m);
+ }
+ steams.push({puffs,x,y,z});
+}
+function mug(x,y,z,parent=office){cyl(.095,.075,.19,x,y+.095,z,edge,parent);cyl(.078,.078,.008,x,y+.193,z,mat('#645140'),parent);const handle=new THREE.Mesh(new THREE.TorusGeometry(.065,.018,8,16),edge);handle.position.set(x+.105,y+.1,z);parent.add(handle);steam(x,y+.22,z,parent);}
+function chair(x,y,z,rot=0,parent=office){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=rot;parent.add(g);cyl(.045,.045,.4,0,.32,0,metal,g);box(.57,.12,.57,0,.59,0,fabric,g,.07);box(.59,.64,.12,0,.94,.26,fabric,g,.07);for(let i=0;i<5;i++){const a=i*Math.PI*2/5;const leg=box(.065,.06,.43,Math.sin(a)*.16,.12,Math.cos(a)*.16,black,g);leg.rotation.y=a;ball(Math.sin(a)*.34,.085,Math.cos(a)*.34,.055,black,g);}return g;}
+const screenMat=new THREE.MeshStandardMaterial({color:'#182621',emissive:'#213b30',emissiveIntensity:.32,roughness:.6});
+function monitor(x,y,z,parent=office){box(.88,.58,.075,x,y+.48,z,black,parent);box(.79,.48,.012,x,y+.48,z+.044,screenMat,parent,.01);cyl(.035,.035,.18,x,y+.1,z,black,parent);box(.35,.035,.2,x,y+.018,z,black,parent);for(let i=0;i<10;i++){box(.15+(i%4)*.11,.009,.003,x-.21+(i%3)*.035,y+.65-i*.038,z+.053,mat(['#9aa479','#71988c','#c6ad73'][i%3]),parent,0);}box(.67,.035,.24,x,y+.025,z+.42,black,parent,.015);for(let i=0;i<3;i++)for(let j=0;j<9;j++)box(.045,.005,.036,x-.26+j*.064,y+.045,z+.35+i*.064,gray,parent,.001);const mouse=ball(x+.53,y+.035,z+.43,.07,black,parent);mouse.scale.set(.75,.4,1.2);}
+function laptop(x,y,z,parent){box(.54,.035,.38,x,y+.02,z,metal,parent);const lid=box(.54,.36,.025,x,y+.21,z-.16,edge,parent);lid.rotation.x=-.15;box(.47,.3,.008,x,y+.21,z-.14,screenMat,parent);}
+
+// Five exact finished-floor levels. Every furniture group uses the same data.
+// ground 原来是 0：大厅比 studio 平台低 .8，会议桌那一片和工作区之间横着一道坎。
+// 抬到和 studio 同高之后，这一层就是一整块地面——studio 那条楼板也就不用单列了
+// （两块同高又重叠，画出来是 z-fighting），下面 floorPlans 里只留 ground 一条。
+// pit：前排那条带（会议桌和它前面那片空地）比整层地面低 .125——半步。
+// 不是另起一层，是同一层里凹下去一块：高度差只要看得出来就够了，
+// 原来 .25 是整一步，走过去像下台阶，这一片就被切得太开。
+const LEVELS={ground:.8,studio:.8,window:1.6,focus:2.4,landing:3.2,pit:.675};
+const floorPlans=[
+ // 南边 z>2.83 那条让给下沉区和它西边的平台（见下面两块 pad）——
+ // 整块铺满的话，.8 的面会盖在下沉块上面，凹进去就看不见了。
+ {id:'ground',name:'Commons',height:LEVELS.ground,x:0,z:-1.66,w:12.2,d:8.98},
+ // 原来这一层是两块平台中间留条缝。缝无论放在正中还是 7:3，
+ // 都把这一层切成了两段；干脆拉通成一块横贯的大平台。
+ // 北边界推到 -.65，正好搭上 focus 的南边。原来停在 0，两块平台之间
+ // 就露出一条 .65 米宽的 ground——俯视下就是一道沟，像没做完。
+ // 南边倒是跟 window 的南边界（-1.0）叠上了 .35，不要紧：
+ // 两块都是实心的同色体，叠在一起看着就是连的，总比留缝强。
+ {id:'window',name:'Window bay',height:1.6,x:3.875,z:-2.6,w:4.45,d:3.2},
+ {id:'focus',name:'Focus room',height:2.4,x:-3.425,z:-2.3,w:5.35,d:3.3},
+ {id:'landing',name:'Back lounge',height:3.2,x:0,z:-5,w:12.2,d:2.4}
+];
+const architecture=new THREE.Group();architecture.name='Five connected floor elevations';office.add(architecture);
+for(const f of floorPlans){
+ const thickness=f.height===0?.38:f.height+.3;
+ box(f.w,thickness,f.d,f.x,f.height-thickness/2-.06,f.z,cream,architecture,.04);
+ const slab=box(f.w,.12,f.d,f.x,f.height-.06,f.z,edge,architecture,.025);
+ slab.name='Floor '+f.id;slab.userData.floor={...f};
+ // A thin continuous warm edge makes the height changes readable.
+ if(f.height>0)box(f.w,.045,.04,f.x,f.height-.14,f.z+f.d/2,woodLight,architecture,.008);
+}
+box(12.3,6.3,.17,0,3.15,-6.27,wall);
+// Floor-to-ceiling window and a restrained exterior skyline.
+const glass=new THREE.MeshPhysicalMaterial({color:'#d2e9e9',transparent:true,opacity:.13,roughness:.08,metalness:.05,depthWrite:false,side:THREE.DoubleSide});
+box(.04,7.7,8.85,6.18,3.95,-1.85,glass,office,0);
+for(const z of [-6.25,-3.3,-.35,2.55])box(.1,7.9,.09,6.2,3.95,z,metal);
+for(const y of [0,2.75,5.4,7.85])box(.11,.07,8.85,6.2,y,-1.85,metal);
+const exterior=new THREE.Group();exterior.name='Exterior skyline';office.add(exterior);
+for(let i=0;i<9;i++){const x=8+(i%3)*1.8,z=-9+i*1.45,h=2+(i%4)*.8;box(.9,h,.8,x,h/2-.7,z,mat(i%2?'#bfccd0':'#b6c5c6'),exterior,.02);}
+for(let i=0;i<8;i++)ball(7.8+(i%2)*2,-.1,-7+i*1.4,.7,mat('#a7b487'),exterior);
+// Furniture on the upper landing is measured from the finished 3.2 m surface.
+const back=group(0,LEVELS.landing,0);back.name='Landing furniture';
+box(1.5,2.5,.07,-4.85,1.25,-6.13,metal,back);box(1.34,2.34,.08,-4.85,1.25,-6.07,gray,back);ball(-4.35,1.23,-6.0,.045,mat('#b89a56'),back);
+box(3.7,.83,.69,-1.9,.415,-5.7,wood,back);for(let i=0;i<5;i++){box(.68,.71,.04,-3.3+i*.7,.415,-5.33,woodLight,back);ball(-3.3+i*.7,.46,-5.29,.026,darkWood,back);}
+for(let i=0;i<5;i++){box(.17,.63,.41,-2.8+i*.2,1.145,-5.7,mat(['#d9cbb0','#a29b88','#cfaa50'][i%3]),back);ball(-2.8+i*.2,.995,-5.47,.032,black,back);}
+const cooler=group(2.1,LEVELS.landing,-5.55);box(.65,1.22,.61,0,.61,0,edge,cooler);box(.43,.39,.025,0,.75,.32,gray,cooler);for(let i=0;i<2;i++)box(.08,.09,.08,-.12+i*.24,.87,.36,mat(i?'#769ca3':'#ae7061'),cooler);cyl(.25,.22,.62,0,1.58,0,new THREE.MeshPhysicalMaterial({color:'#80a9b1',transparent:true,opacity:.7,roughness:.3}),cooler);for(let i=0;i<3;i++)cyl(.253,.253,.025,0,1.38+i*.16,0,mat('#8eafb4'),cooler);
+plant(-5.55,LEVELS.landing,-4.7,.85);
+
+const stairways=[];
+function tube(points,r,m,parent=office){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,Math.max(12,points.length*4),r,8,false),m);mesh.castShadow=true;parent.add(mesh);return mesh;}
+// A half-turn rises toward the REAR platform, rather than ending over the void.
+// The terminal tread, bridge and landing all share exactly y = 3.2.
+// 半圈爬 3.2 米，踏步就被挤成了一叠刀片：原来内半径才 .24，踏面在内侧
+// 几乎收成一个尖，20 级挤在半圈里又密又陟，整根柱子看着像一堵螺旋的墙。
+// 内径放到 .52（踏面内侧有实际宽度）、外径 1.55、级数降到 16，
+// 坐标终点角度没变，所以顶上那座桥不用跟着改。外径 1.55 是上限：
+// 再大就撞上 focus 平台的边（x 到 -0.75）。
+// 真正的毛病是「半圈爬 3.2 米」——不管踏步怎么调，180° 内升 3.2 米都是天梯，
+// 走行线上每级只有 20 厘米踏深却要抬 20 厘米。改成转 270°、18 级：
+// 级高 .178、走行线（r≈1.2）踏深 .31、坡度 30°，这才是真楼梯的尺寸。
+// 终点角度因此从 3π/2 转到 2π，落在圆的东侧，桥也得跟着挪。
+// sweep 只能是 180° 或 270° 这类让终点朝着 landing 的角度，不能随便填。
+// 下到哪儿：原来落在 0 米的地面上，而紧挨着的 studio 平台是 .8——
+// 走下来最后一步还要再跨一个 .8 的坎。改成从 .8 起步，落地就和 ISFP 那块平台齐平。
+// 级数跟着降到 14：爬 2.4 米而不是 3.2 米，18 级会把级高压到 .133，比踏步本身还薄。
+const spiral={id:'spiral',from:'ground',to:'landing',center:{x:.8,z:-2.45},inner:.52,outer:1.55,sweep:Math.PI*1.5,count:14,low:LEVELS.studio,high:LEVELS.landing,waypoints:[],treads:[]};
+for(let i=0;i<spiral.count;i++){
+ const a=Math.PI/2+i*spiral.sweep/spiral.count,b=a+spiral.sweep/spiral.count,h=spiral.low+(i+1)*(spiral.high-spiral.low)/spiral.count;
+ const vertices=[];for(let k=0;k<=6;k++){const t=a+(b-a)*k/6;vertices.push(new THREE.Vector2(Math.cos(t)*spiral.outer,-Math.sin(t)*spiral.outer));}
+ for(let k=6;k>=0;k--){const t=a+(b-a)*k/6;vertices.push(new THREE.Vector2(Math.cos(t)*spiral.inner,-Math.sin(t)*spiral.inner));}
+ // 踏步厚度是关键：原来厚 .17 而级高只有 .16，上下两级直接粘成一体，
+  // 从外面根本看不到台阶的分界，整根柱子就是一堵螺旋的墙。
+  // 厚 .13 对级高 .178，空隙 .048——踏步是实的，但两级之间看得见缝。
+  // 原来厚 .17 而级高 .16，两级直接粘成一体，外面根本看不到台阶。
+  const geo=new THREE.ExtrudeGeometry(new THREE.Shape(vertices),{depth:.12,bevelEnabled:false});geo.rotateX(-Math.PI/2);
+ const step=new THREE.Mesh(geo,edge);step.position.set(spiral.center.x,h-.12,spiral.center.z);step.castShadow=true;step.receiveShadow=true;step.name='Spiral tread '+(i+1);office.add(step);
+ const angle=(a+b)/2;spiral.waypoints.push([spiral.center.x+Math.cos(angle)*1.05,h,spiral.center.z+Math.sin(angle)*1.05]);spiral.treads.push({height:h,a,b});
+}
+// A supported, generously overlapping landing bridge fixes the old disconnected top.
+const bridge={x:2.35,z:-3.25,w:1.0,d:1.7,height:LEVELS.landing};
+box(bridge.w,.18,bridge.d,bridge.x,bridge.height-.09,bridge.z,edge).name='Spiral top landing bridge';
+// 桥的支撑柱从 window 平台顶面（1.6）起，不是从地面——从地面起会穿过那块平台。
+cyl(.12,.14,1.6,2.35,2.4,-2.6,cream);
+spiral.waypoints.push([2.35,LEVELS.landing,-2.9],[2.35,LEVELS.landing,-3.6],[2.1,LEVELS.landing,-4.1]);
+spiral.bridge=bridge;stairways.push(spiral);
+/** 和 floorPlans 里的平台画法一样（薄面板 + 下面的实体），但不进 floorPlans——
+ *  这两块是把现有平台补齐的填充块，不是独立的一层楼。 */
+function pad(name,w,d,x,z,h){const t=h+.3;box(w,t,d,x,h-t/2-.06,z,cream,architecture,.04);const sl=box(w,.12,d,x,h-.06,z,edge,architecture,.025);sl.name=name;return sl;}
+// 梯脚不用再补板了：整层地面都抬到了 .8，螺旋梯直接落在上面。
+// 南边那条带：西半截（玻璃隔间南面那块）保持 .8，东半截沉下去 .25。
+// 两块和北边的 ground 只碰边不重叠；高差自然露出一圈 .125 的踢面。
+pad('Commons south strip',4.45,3.32,-3.875,4.49,LEVELS.ground);  // x -6.1…-1.65
+pad('Sunken commons',7.75,3.32,2.225,4.49,LEVELS.pit);           // x -1.65…6.1, z 2.83…6.15
+// 扶手和竖杆去掉了，只留踏步下面那根抬梁——它是承踏步外缘的结构件，
+// 不是栏杆；拆了整段楼梯就成了一叠完全悬空的板。
+const stringer=[];
+const RN=spiral.count;
+for(let i=0;i<=RN;i++){const a=Math.PI/2+i*spiral.sweep/RN,y=spiral.low+(i/RN)*(spiral.high-spiral.low);const x=spiral.center.x+Math.cos(a)*(spiral.outer+.02),z=spiral.center.z+Math.sin(a)*(spiral.outer+.02);stringer.push([x,y-.12,z]);}
+tube(stringer,.065,cream);
+// 中柱：内径放大后中间空出一个洞，踏步看上去没有着力点。
+// 中柱只能细。试过 .48（贴着内径，想让踏步从柱面伸出），结果它把
+// 整段楼梯都挡成了一个大圆筒，台阶全看不见了。开放式螺旋梯本来
+// 就是踏步内侧悬空的，留根细柱做个中心就够了。
+cyl(.2,.2,LEVELS.landing,spiral.center.x,LEVELS.landing/2,spiral.center.z,cream).name='Spiral newel post';
+// Keep the entrance/exit clear: handrail terminates on the outer side only.
+function straightStair(id,from,to,start,end,width,count){
+ const low=floorPlans.find(f=>f.id===from).height,high=floorPlans.find(f=>f.id===to).height;
+ const dx=end[0]-start[0],dz=end[1]-start[1],length=Math.hypot(dx,dz),angle=Math.atan2(dx,dz),waypoints=[[start[0],low,start[1]]];
+ for(let i=0;i<count;i++){const t=(i+.5)/count,h=low+(i+1)*(high-low)/count;const step=box(width,h-low,length/count+.012,start[0]+dx*t,low+(h-low)/2,start[1]+dz*t,edge);step.rotation.y=angle;step.name=id+' tread '+i;waypoints.push([start[0]+dx*t,h,start[1]+dz*t]);}
+ waypoints.push([end[0],high,end[1]]);stairways.push({id,from,to,low,high,width,start,end,waypoints,count});
+}
+straightStair('rear-right','window','landing',[5.55,-1.95],[5.55,-3.86],.95,10);
+// 梯宽从 .95 拉到 1.175：focus 平台的东边界在 x=-.75，原来梯子东侧只到 -.975，
+// 中间剩一条 .22 宽的楼板连同那截木压条孤零零探在外面，上不去也走不通。
+// 西侧 -1.925 不动，往东拉齐到平台角，踢面和平台边成一条线。
+straightStair('left-terrace','ground','focus',[-1.3375,1.12],[-1.3375,-.72],1.175,10);
+straightStair('right-terrace','ground','window',[5.45,.4],[5.45,-1.06],.95,5);
+// 原来还有两段 entry 梯（大厅 0 → 平台 .8）。大厅抬平之后它们高差为零，
+// 留着就是两块贴在地上的板子，删掉。
+const railGlass=new THREE.MeshPhysicalMaterial({color:'#e7e8db',transparent:true,opacity:.22,roughness:.12,side:THREE.DoubleSide,depthWrite:false});
+box(3.55,.5,.025,-4.25,3.46,-3.78,railGlass);box(3.55,.025,.035,-4.25,3.72,-3.78,metal);
+// window 平台的西边和南边都是对着下面 .8 落差的开口边，两条都要栏板。
+// 西边原来就有，长度从 2.2 拉到 2.6，接到南边那条的拐角上，不然角上缺一截。
+// 南边从西角（x=1.65）排到右侧直梯的梯口（x≈4.95）为止——梯口不能挡。
+box(.03,.48,2.6,1.65,1.84,-2.3,railGlass);box(.035,.025,2.6,1.65,2.09,-2.3,metal);
+box(3.3,.48,.03,3.3,1.84,-1.0,railGlass);box(3.3,.025,.035,3.3,2.09,-1.0,metal);
+// Partitions now follow their respective finished-floor elevations.
+// ISFJ 脚下原来还戳着一块矮隔板（上面贴着白板和折线图）。那一角已经被玻璃隔间罩住了，
+// 下沉区东边那块光板隔断拆了：ISFP 搬走之后它谁也不隔，只剩一块灰板立在那儿。
+box(1.65,.7,.1,3.95,LEVELS.pit+.35,3.48,gray);
+// 隔板在里面只是又挡一道，站在 ISFJ 脚边像块没搬走的板子——连同白板和折线图一起去掉。
+
+for(let i=0;i<3;i++)box(.22,.27,.012,3.5+i*.31,LEVELS.pit+.42+(i%2)*.12,3.54,mat('#d3b86d'));
+const shelf=group(-5.65,.8,-.55);box(.5,.85,1.2,0,.425,0,woodLight,shelf);for(let i=0;i<2;i++)box(.52,.035,1.12,0,.26+i*.28,0,edge,shelf);papers(0,.87,.1,shelf);
+// 打印机原来在 (5.55,-1.35)，正骑在 right-terrace 的梯顶和 rear-right 的梯底之间——
+// 两段楼梯在那儿接头，它就站在路中间。挪到西北角，那儿本来就是空的。
+const printer=group(3.6,1.6,-3.75);box(.68,.65,.65,0,.325,0,edge,printer);box(.66,.17,.62,0,.73,0,gray,printer);box(.52,.04,.35,0,.85,-.03,edge,printer);box(.5,.1,.15,0,.48,.33,black,printer);papers(0,.86,-.03,printer);
+// 花箱贴着幕墙放，长边顺着墙走（原来是横着摆在 x=5.65，正卡在去右侧直梯的通道中间，
+// 两边只剩 .41 和 .11，等于把路堵死）。现在占 x 5.78…6.08，通道净宽 .9。
+box(.3,.32,.64,5.93,.96,1.7,mat('#aa4b2c'));box(.34,.055,.68,5.93,1.14,1.7,mat('#d78948'));box(.07,.1,.24,5.93,1.24,1.7,darkWood);
+
+// Five work areas, thirteen chairs — and three stars who don't sit anywhere.
+// 办公室不该是一人一桌：有的桌子围着三四个人，有的人干脆端着水站在那儿。
+const seats=[],pickables=[],labels=[];
+function label(text){const cv=document.createElement('canvas');cv.width=192;cv.height=80;const ctx=cv.getContext('2d');ctx.fillStyle='#faf8f0';ctx.beginPath();ctx.roundRect(4,4,184,70,18);ctx.fill();ctx.fillStyle='#58654c';ctx.font='500 30px sans-serif';ctx.textAlign='center';ctx.fillText(text,96,49);const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false,toneMapped:false}));sprite.scale.set(.83,.35,1);sprite.visible=false;office.add(sprite);labels.push(sprite);return sprite;}
+// 座位相对桌心的偏移：[dx, dz, 朝向增量]。几个人一桌，就用哪一组。
+// 桌子两侧对坐，四人桌是两侧各两个——比一人一张小桌更像一间真办公室。
+const SEAT_OFFSETS={
+ 1:[[0,1.1,0]],
+ 2:[[-.42,1.1,0],[.42,-1.1,Math.PI]],
+ 3:[[-.62,1.12,0],[.62,1.12,0],[0,-1.12,Math.PI]],
+ 4:[[-.66,1.15,0],[.66,1.15,0],[-.66,-1.15,Math.PI],[.66,-1.15,Math.PI]]
+};
+// seatIds 显式给，不再按工位编号推：座位和人格的对应写在 assignments 里，
+// 也写在回放层的 MBTI_SEAT 里，两边得对得上，推出来的编号一改布局就全错位。
+function desk(id,x,y,z,rot,kind,seatIds){
+ const n=seatIds.length,W=n>=3?2.5:2.0,D=n>=4?1.2:1.0,k=W/2.0;
+ const g=group(x,y,z,rot);g.name='Workstation '+id;const top=box(W,.12,D,0,.84,0,woodLight,g,.045);top.userData.station=id;pickables.push(top);
+ for(const dx of [-(W/2-.15),W/2-.15])for(const dz of [-(D/2-.14),D/2-.14])box(.075,.79,.075,dx,.4,dz,wood,g);
+ if(kind==='computer'){monitor(-.28,.91,-.2,g);book(.7*k,.91,-.2,.16,.38,'#c8b77e',g);papers(.55*k,.91,.22,g);}
+ if(kind==='dual'){monitor(-.48,.91,-.16,g);monitor(.48,.91,-.16,g);box(.38,.64,.57,-.69,.33,.0,black,g);}
+ if(kind==='laptop'){laptop(-.25,.91,-.05,g);papers(.5*k,.91,.1,g);}
+ if(kind==='meeting'){papers(-.78*k,.91,.3,g);papers(.78*k,.91,-.3,g);mug(.5*k,.91,.3,g);mug(-.5*k,.91,-.3,g);box(.28,.075,.24,.08,.94,.02,mat('#cda65a'),g);laptop(-.95*k,.91,-.02,g);}
+ if(kind==='quiet'){mug(-.6*k,.91,.15,g);papers(.1,.91,.1,g);book(.45*k,.91,.3,.16,.34,'#b58b6a',g);plant(.78*k,.91,-.22,.42,g);}
+ const marker=label(String(id).padStart(2,'0'));marker.position.set(x,y+1.9,z);
+ SEAT_OFFSETS[n].forEach(([dx,dz,dr],j)=>{
+  chair(dx,0,dz*.93,dr,g);
+  const v=new THREE.Vector3(dx,0,dz).applyAxisAngle(new THREE.Vector3(0,1,0),rot).add(new THREE.Vector3(x,y,z));
+  seats.push({id:seatIds[j],station:id,position:{x:v.x,y:v.y,z:v.z},facing:rot+dr});
+ });
+ return g;
+}
+/** 不坐班的那几位：没桌子也没椅子，就站在那儿。station 0 表示「不属于任何工位」，
+ *  所以楼层得自己带上——导航图是按工位查楼层的。 */
+function stand(seatId,floor,x,y,z,facing){seats.push({id:seatId,station:0,floor,standing:true,position:{x,y,z},facing});}
+
+desk(1,-3.1,LEVELS.focus,-2.3,0,'dual',['seat-11','seat-12']);                      // INTJ · INTP
+desk(2,3.85,LEVELS.window,-2.65,0,'computer',['seat-04']);                        // ESTP 一个人（ISTP 下去修复印机了）
+// 坐在哪儿按性格分，不按工位编号：
+//   四人会议桌是屋里最热闹的位置，给四个 EJ——他们就是要围着人说话的。
+//   I 人挤在一张大桌子上是折磨，所以 ISTJ 从会议桌换到安静区，
+//   和 ISFJ、INFJ 做伴（都是 J，各坐各的互不打扰）；ISFP 干脆一个人一张桌。
+//   ENFP 是坐不住的那个，把它从工位上拿下来，赶到饮水机那儿找 ESFP 聊天。
+desk(3,1.15,LEVELS.pit,4.45,Math.PI,'meeting',['seat-05','seat-09','seat-15','seat-10']);   // ENTJ · ESTJ · ENFJ · ESFJ
+desk(4,-4.0,LEVELS.studio,1.35,0,'quiet',['seat-02','seat-13','seat-01']);          // ISFJ · INFJ · ISTJ
+desk(5,3.1,LEVELS.studio,-.35,0,'laptop',['seat-07']);                              // ISFP：一人一桌
+// 平台拉通之后，螺旋梯底落在平台北侧的凹里，站那儿会被平台边挡住半个身子。
+// 挂纸板在地面层西边那条 commons 上。那块地原来只有两盆绿植，是屋里最空的一角。
+//
+// 朝向是算出来的，不是摆出来的。facingCamera() 按脸向和视线 (-.6,.8) 的点积判断，
+// 点积为负就把人整个转 180°，所以「人站在板和镜头之间、回头看板」必定被翻回来：
+// 板面朝镜头和人正对板子这两件事，在同一条直线上凑不到一起。
+// 解法是让两个人站在板子的**侧后方**（和板面法线成 ±120°，偏移 .95 m）往板子看：
+// 这时脸和视线的点积是 +.5，不翻转，于是板面朝着镜头、两张脸也都朝着镜头，
+// 而他们的朝向确实指着板子。±120° 是下限，角度再小人就转到板子背面去了。
+// 板面法线取 (-.6,.8)（正对镜头），对应 group 的 rot = atan2(-.6,.8) = -.6435。
+flipchart(-3.9,LEVELS.ground,4.6,-.6435);
+// ENFP 的东缘落在 -2.46，下沉区的边在 -1.65：从玻璃隔间出来往南那条路还剩 .81。
+stand('seat-06','ground',-4.27,LEVELS.ground,3.73,.404);    // ENTP：在板前讲
+stand('seat-16','ground',-2.96,LEVELS.ground,4.71,-1.691);  // ENFP：在另一侧接话
+// 复印机和 ISTP 在后廊（landing, 3.2 m）。挪上来是为了分布：
+// 16 个人原来地面 9 / 后廊 3，后廊这头只有饮水机和沙发；换上这一组之后
+// 是地面 9 / window 2 / focus 2 / 后廊 3，而且后廊有了一件要动手的事。
+// 背靠北墙。墙心在 z=-6.27、厚 .17，南面就是 -6.185；机身深 .6，
+// 背面贴上去，中心落在 -5.88——留 5 mm 空，贴死了两个面会打架。
+// rot=0：正面（纸盘和面板那头）朝南对着屋里，开着的侧门朝西，
+// 默认相机在西南，两面都看得到。
+copier(3.2,LEVELS.landing,-5.88,0);
+toolbox(2.6,LEVELS.landing,-5.35,.4);
+// 机器靠墙之后人就不能站它正北了——那儿只剩 .3 m，人会插进墙里。
+// 改站东侧，朝向仍是 -1.691（脸向 (-.993,-.12)，正指着机器），
+// 点积 +.5 不翻转。关键是**横向**要错开：先试过正后方，朝向没问题，
+// 可沿屏幕横向只差 .24 m，人整个藏在机身后面只露两个角；
+// 现在横向差 .97 m，机器横向半宽 .58、人半宽 .5，几乎不压。
+// 东缘 4.7，右后方直梯的梯口在 5.075，踏上后廊不挡人。
+stand('seat-03','landing',4.2,LEVELS.landing,-5.6,-1.691); // ISTP：在开着的侧门那儿修复印机
+stand('seat-08','landing',1.3,LEVELS.landing,-4.95,.6);   // ESFP：饮水机旁边
+// ESFP 留在饮水机边上，一个人接水也是一件在做的事；现在后廊上是三个人。
+stand('seat-14','window',4.4,LEVELS.window,-1.55,.8);     // INFP：窗边那头，自己待着
+// 玻璃隔间：把 quiet 区那三位（ISFJ / INFJ / ISTJ）罩起来。
+// 四面玻璃、不封顶，跟真办公室里的 focus room 一样：隔了声音，
+// 又不会把那一角变成一个看不进去的黑箱。东面留一道门洞，
+// 不然整圈封死，这间屋子看着像个标本罐。
+// 东墙原来停在 x=-2.45，左边那段直梯的西侧面在 x=-1.925，中间空出 .52 的一条缝——
+// 俯视下隔间和楼梯像是两件没放稳的家具。西墙不动（x=-5.55），把东墙推到 -1.925，
+// 玻璃（厚 .03）正好骑在梯侧面上，出门就是梯口。桌子仍在 -4.0，离新中心差 .26，看不出来。
+const booth={x:-3.7375,z:1.35,w:3.625,d:3.3,h:2.05};
+{
+ const g=group(booth.x,LEVELS.studio,booth.z);g.name='Quiet booth';
+ const pane=(w,h,d,x,y,z)=>box(w,h,d,x,y,z,railGlass,g,0);
+ pane(booth.w,booth.h,.03,0,booth.h/2,-booth.d/2);
+ pane(booth.w,booth.h,.03,0,booth.h/2, booth.d/2);
+ pane(.03,booth.h,booth.d,-booth.w/2,booth.h/2,0);
+ const side=(booth.d-.95)/2;   // 东面两扇，中间留 .95 的门洞
+ pane(.03,booth.h,side,booth.w/2,booth.h/2,-(booth.d-side)/2);
+ pane(.03,booth.h,side,booth.w/2,booth.h/2, (booth.d-side)/2);
+ // 上框：玻璃没有边就飘，四条细梁把它收住
+ for(const [w,d,x,z] of [[booth.w,.05,0,-booth.d/2],[booth.w,.05,0,booth.d/2],
+                         [.05,booth.d,-booth.w/2,0],[.05,booth.d,booth.w/2,0]])
+  box(w,.05,d,x,booth.h,z,metal,g,.01);
+}
+// ISFP 这一角不再围玻璃：北面有 window 平台的实体立面和它上面那道栏板，
+// 东面是幕墙，两面现成的边已经把座位圈出来了，再补两面反而把人关起来。
+// 桌子从 8 张减到 5 张之后，大厅右前角空出来一块。补两盆绿植，不然那块地板看着像没做完。
+for(const p of [[-5.75,LEVELS.ground,3.6,.85],[-5.8,LEVELS.ground,5.8,.95],[5.65,1.6,-3.25,.7],[4.5,LEVELS.ground,.9,.65],[-5.65,2.4,-3.25,.65],[5.5,LEVELS.pit,4.3,.9],[4.6,LEVELS.pit,5.6,.7]])plant(...p);
+// Puffy star characters. Colour + finish per MBTI; the pairing is an artistic choice.
+// Colours are read off the reference frames, lifted a notch because that footage is dim
+// and this scene is lit much brighter.
+const MBTI_CATALOG=[
+ {type:'INTJ',name:'Midnight Navy',color:'#2b3650',accent:'#8e9bbd',finish:'matte',family:'Analyst'},
+ {type:'INTP',name:'Violet Fuzz',color:'#6c518a',accent:'#b9a6d4',finish:'fur',family:'Analyst'},
+ {type:'ENTJ',name:'Ink Black',color:'#32302e',accent:'#8d8a84',finish:'matte',family:'Analyst'},
+ {type:'ENTP',name:'Bright Yellow',color:'#e0ae1d',accent:'#f2d470',finish:'matte',family:'Analyst'},
+ {type:'INFJ',name:'Chrome Silver',color:'#dcd9d3',accent:'#ffffff',finish:'metal',family:'Diplomat'},
+ {type:'INFP',name:'Sky Blue',color:'#9fc8dd',accent:'#d8ecf7',finish:'glass',family:'Diplomat'},
+ {type:'ENFJ',name:'Sage Green',color:'#87986d',accent:'#b6c49c',finish:'matte',family:'Diplomat'},
+ {type:'ENFP',name:'Rainbow',color:'#d9544a',accent:'#f0e2c0',finish:'rainbow',family:'Diplomat'},
+ {type:'ISTJ',name:'Caramel Brown',color:'#9c6f3e',accent:'#c9a070',finish:'matte',family:'Sentinel'},
+ {type:'ISFJ',name:'Cream White',color:'#ece4d9',accent:'#f8f4ec',finish:'fur',family:'Sentinel'},
+ {type:'ESTJ',name:'Deep Burgundy',color:'#5e2420',accent:'#a4615a',finish:'matte',family:'Sentinel'},
+ {type:'ESFJ',name:'Blush Pink',color:'#e8a79c',accent:'#f6cfc6',finish:'fur',family:'Sentinel'},
+ {type:'ISTP',name:'Orange',color:'#d4701d',accent:'#f0a860',finish:'matte',family:'Explorer'},
+ {type:'ISFP',name:'Oatmeal Beige',color:'#c0a176',accent:'#e0cdae',finish:'matte',family:'Explorer'},
+ {type:'ESTP',name:'Vermilion Red',color:'#d33318',accent:'#f27a5c',finish:'matte',family:'Explorer'},
+ {type:'ESFP',name:'Metallic Gold',color:'#d9ab4c',accent:'#f4dc9a',finish:'metal',family:'Explorer'}
+];
+const RAINBOW=['#e0453a','#ef8d33','#f0cd3c','#5fae57','#3d7fc1','#7a53a8'];   // top -> bottom
+// One five-point star, extruded with a fat bevel so the tips read as puffy rather than sharp.
+const STAR_GEO=(()=>{const shape=new THREE.Shape();
+ for(let i=0;i<10;i++){const a=Math.PI/2+i*Math.PI/5,r=i%2?.26:.62,x=Math.cos(a)*r,y=Math.sin(a)*r;i?shape.lineTo(x,y):shape.moveTo(x,y);}
+ shape.closePath();
+ const g=new THREE.ExtrudeGeometry(shape,{depth:.1,curveSegments:8,bevelEnabled:true,bevelThickness:.16,bevelSize:.13,bevelOffset:0,bevelSegments:5});
+ g.center();g.computeVertexNormals();return g;})();
+function ellipsoid(parent,x,y,z,sx,sy,sz,m){const o=ball(x,y,z,1,m,parent);o.scale.set(sx,sy,sz);return o;}
+function rainbowGeometry(){const g=STAR_GEO.clone(),pos=g.attributes.position,bands=RAINBOW.map(c=>new THREE.Color(c)),tmp=new THREE.Color(),col=[];
+ let lo=Infinity,hi=-Infinity;for(let i=0;i<pos.count;i++){const y=pos.getY(i);if(y<lo)lo=y;if(y>hi)hi=y;}
+ for(let i=0;i<pos.count;i++){const t=(hi-pos.getY(i))/(hi-lo)*(bands.length-1),k=Math.min(bands.length-2,Math.floor(t));
+  tmp.copy(bands[k]).lerp(bands[k+1],t-k);col.push(tmp.r,tmp.g,tmp.b);}
+ g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));return g;}
+// Metal needs something to reflect: with no environment a metalness:.95 surface renders black.
+// A two-stop gradient probe (bright ceiling, warm floor) is enough for chrome and gold to read.
+// Drawn on a canvas rather than a float DataTexture: the float path came through black here.
+const STAR_ENV=(()=>{const cv=document.createElement('canvas');cv.width=64;cv.height=32;
+ const ctx=cv.getContext('2d'),grad=ctx.createLinearGradient(0,0,0,32);
+ grad.addColorStop(0,'#ffffff');grad.addColorStop(.55,'#e8e2d6');grad.addColorStop(1,'#6d6557');
+ ctx.fillStyle=grad;ctx.fillRect(0,0,64,32);
+ const tex=new THREE.CanvasTexture(cv);tex.mapping=THREE.EquirectangularReflectionMapping;
+ tex.colorSpace=THREE.SRGBColorSpace;tex.needsUpdate=true;
+ const pmrem=new THREE.PMREMGenerator(renderer),env=pmrem.fromEquirectangular(tex).texture;
+ pmrem.dispose();tex.dispose();return env;})();
+function starMaterial(spec){
+ if(spec.finish==='metal')return new THREE.MeshStandardMaterial({color:spec.color,roughness:.15,metalness:.95,envMap:STAR_ENV,envMapIntensity:1.25});
+ if(spec.finish==='glass')return new THREE.MeshStandardMaterial({color:spec.color,roughness:.26,metalness:.08,envMap:STAR_ENV,envMapIntensity:.7,transparent:true,opacity:.82});
+ if(spec.finish==='fur')return new THREE.MeshStandardMaterial({color:spec.color,roughness:1,metalness:0});
+ if(spec.finish==='rainbow')return new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9,metalness:0});
+ return new THREE.MeshStandardMaterial({color:spec.color,roughness:.93,metalness:0});}
+function createMBTIStar(type){
+ const spec=MBTI_CATALOG.find(a=>a.type===type);if(!spec)throw Error('Unknown MBTI type');
+ const root=new THREE.Group();root.name=type+' · '+spec.name;root.userData={mbti:type,finish:spec.finish,kind:'mbti-star'};
+ const ink=mat('#2f2c28'),white=mat('#fbf7f0',.55),blush=mat('#e09a8c',.95);
+ // Named 'head' because the idle wobble in the render loop tilts whatever carries that name.
+ const head=new THREE.Group();head.name='head';head.position.y=.64;root.add(head);
+ const body=new THREE.Mesh(spec.finish==='rainbow'?rainbowGeometry():STAR_GEO,starMaterial(spec));
+ body.name='star';body.castShadow=true;body.receiveShadow=true;head.add(body);
+ // Fuzzy ones get a second, slightly larger translucent shell — cheap stand-in for fur.
+ if(spec.finish==='fur'){const fuzz=new THREE.Mesh(STAR_GEO,new THREE.MeshStandardMaterial({color:spec.accent,roughness:1,transparent:true,opacity:.36,depthWrite:false}));
+  fuzz.scale.setScalar(1.1);fuzz.name='fuzz';head.add(fuzz);}
+ // Face sits on the front bevel (the body is ~.42 deep, so its front surface is near z=.2).
+ for(const s of [-1,1]){
+  ellipsoid(head,s*.148,.055,.175,.075,.092,.055,white);
+  ellipsoid(head,s*.148,.05,.215,.046,.058,.032,ink);
+  ball(s*.148-.018,.082,.238,.016,white,head);
+  if(spec.finish==='fur'||spec.finish==='glass')ellipsoid(head,s*.275,-.045,.15,.06,.032,.025,blush);}
+ tube([[-.052,-.055,.205],[0,-.088,.218],[.052,-.055,.205]],.013,ink,head);
+ // Stubby legs and shoes: the star's own points do the job of arms.
+ for(const s of [-1,1]){cyl(.042,.048,.3,s*.125,.15,0,ink,root);ellipsoid(root,s*.135,.045,.055,.08,.05,.125,ink);}
+ return root;
+}
+const createMBTIAnimal=createMBTIStar;   // kept so anything written against the old API still runs
+const cast=new THREE.Group();cast.name='16 MBTI star models';office.add(cast);
+const gallery=new THREE.Group();gallery.name='MBTI star gallery';gallery.visible=false;scene.add(gallery);
+const officeAnimals=[],galleryAnimals=[],animalPicks=[],animalLabels=new Map();
+// A star is flat: from behind it is a blank silhouette with no eyes. Half the seats look away
+// from the default camera, so turn those stars round — they sit on the chair facing the room.
+// Default camera sits off to -x/+z, so a star is seen face-on when its facing has a positive
+// dot product with that direction.
+const VIEW_X=-.6,VIEW_Z=.8;
+// 摇摆幅度跟性格走：E 晃得大，I 几乎不动；P 的节奏快一点，J 规规矩矩。
+// 不是为了好看才分开：一屋子星星用同一条正弦摆，看着像一排机械钟，反而更假。
+const SWAY=new Map(MBTI_CATALOG.map(({type:t})=>[t,{
+ amp:(t[0]==='E'?.085:.03)*(t[3]==='P'?1.3:1),
+ spd:(t[0]==='E'?1.15:.72)*(t[3]==='P'?1.2:1),
+}]));
+const facingCamera=(yaw)=>yaw+(Math.sin(yaw)*VIEW_X+Math.cos(yaw)*VIEW_Z<0?Math.PI:0);
+const assignments=[['INTJ','seat-11'],['INTP','seat-12'],['ENTJ','seat-05'],['ENTP','seat-06'],['INFJ','seat-13'],['INFP','seat-14'],['ENFJ','seat-15'],['ENFP','seat-16'],['ISTJ','seat-01'],['ISFJ','seat-02'],['ESTJ','seat-09'],['ESFJ','seat-10'],['ISTP','seat-03'],['ISFP','seat-07'],['ESTP','seat-04'],['ESFP','seat-08']];
+for(let i=0;i<MBTI_CATALOG.length;i++){
+ const spec=MBTI_CATALOG[i],seat=seats.find(s=>s.id===assignments[i][1]);const animal=createMBTIStar(spec.type);animal.position.set(seat.position.x,seat.position.y+(seat.standing?.02:.61),seat.position.z);animal.rotation.y=facingCamera(seat.facing);animal.scale.setScalar(.82);animal.userData.seatId=seat.id;animal.userData.station=seat.station;animal.userData.standing=Boolean(seat.standing);cast.add(animal);officeAnimals.push(animal);animalPicks.push(animal);
+ const tag=label(spec.type);tag.position.copy(animal.position).add(new THREE.Vector3(0,1.37,0));tag.scale.set(.7,.29,1);animalLabels.set(animal,tag);
+ const x=(i%4-1.5)*2.15,z=(Math.floor(i/4)-1.5)*3.1;
+ const g=createMBTIStar(spec.type);g.position.set(x,.16,z);g.rotation.y=-.12;gallery.add(g);galleryAnimals.push(g);animalPicks.push(g);
+ cyl(.72,.76,.16,x,.08,z,mat('#d8d0bd'),gallery);
+ const plaque=label(spec.type);office.remove(plaque);gallery.add(plaque);labels.splice(labels.indexOf(plaque),1);plaque.visible=true;plaque.position.set(x,.24,z+.86);plaque.scale.set(.95,.4,1);animalLabels.set(g,plaque);
+}
+let galleryMode=false,animalsVisible=true,selectedAnimal=null;
+
+// Warm daylight with broad soft shadowing.
+scene.add(new THREE.HemisphereLight('#fff4de','#b4b09e',1.9));const sun=new THREE.DirectionalLight('#fff1da',2.5);sun.position.set(9,14,-3);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-13;sun.shadow.camera.right=13;sun.shadow.camera.top=13;sun.shadow.camera.bottom=-13;sun.shadow.normalBias=.035;sun.shadow.bias=-.0001;scene.add(sun);scene.add(sun.target);
+const fill=new THREE.DirectionalLight('#f7ede0',.9);fill.position.set(-8,6,9);scene.add(fill);
+box(200,.12,200,0,-.6,0,mat('#141416'),scene,0);
+
+// Runtime navigation is generated from the very same stair geometry data.
+const agents=new Map(),animations=new Map(),nodes=[];
+function node(id,x,y,z){const n={id,position:{x,y,z},neighbors:[]};nodes.push(n);return n;}
+const floorCenters={ground:[0,LEVELS.ground,2.9],window:[4.9,1.6,-1.4],focus:[-1.45,2.4,-1.2],landing:[.55,3.2,-4.6]};
+for(const [id,p]of Object.entries(floorCenters))node(id,...p);
+function link(a,b){const na=nodes.find(n=>n.id===a),nb=nodes.find(n=>n.id===b);if(!na||!nb)throw Error('Invalid graph link');if(!na.neighbors.includes(b))na.neighbors.push(b);if(!nb.neighbors.includes(a))nb.neighbors.push(a);}
+for(const stair of stairways){let previous=stair.from;stair.waypoints.forEach((p,i)=>{const id=stair.id+'-'+i;node(id,...p);link(previous,id);previous=id;});link(previous,stair.to);}
+const stationFloors={1:'focus',2:'window',3:'ground',4:'ground',5:'ground'};
+for(const seat of seats){node(seat.id,seat.position.x,seat.position.y,seat.position.z);link(seat.id,seat.floor??stationFloors[seat.station]);}
+const nodeMap=new Map(nodes.map(n=>[n.id,n]));
+function findRoute(from,to){const queue=[[from]],visited=new Set([from]);while(queue.length){const path=queue.shift(),last=path.at(-1);if(last===to)return path.map(id=>nodeMap.get(id));for(const id of nodeMap.get(last)?.neighbors??[]){if(!visited.has(id)){visited.add(id);queue.push([...path,id]);}}}throw Error('No navigation route');}
+function nearestNode(p){let best=nodes[0],distance=Infinity;for(const n of nodes){const q=n.position,d=(p.x-q.x)**2+(p.y-q.y)**2+(p.z-q.z)**2;if(d<distance){best=n;distance=d;}}return best;}
+function updateCount(){document.getElementById('count').textContent=galleryMode?'16 standalone 3D star models':agents.size?agents.size+' agents connected':animalsVisible?'16 MBTI stars · model showcase':'5 desks · 11 seats · 5 standing';}
+window.office={
+ scene,camera,renderer,controls,root:office,gallery,
+ getSeats:()=>structuredClone(seats),getNavigationGraph:()=>structuredClone(nodes),
+ getFloorPlans:()=>structuredClone(floorPlans),getStairways:()=>structuredClone(stairways),
+ getStarCatalog:()=>structuredClone(MBTI_CATALOG),createMBTIStar,getStarModels:()=>galleryAnimals,
+ getAnimalCatalog:()=>structuredClone(MBTI_CATALOG),createMBTIAnimal,getAnimalModels:()=>galleryAnimals,
+ findRoute:(from,to)=>structuredClone(findRoute(from,to)),
+ addAgent({id,seatId,object3D,mbti,color='#89a477'}){if(!id||agents.has(id))throw Error('Agent ID missing or duplicated');const seat=seats.find(s=>s.id===seatId);if(!seat)throw Error('Unknown seat');if([...agents.values()].some(a=>a.seatId===seatId||a.destination===seatId))throw Error('Seat occupied');const avatar=object3D??(mbti?createMBTIStar(mbti):new THREE.Group());if(!object3D&&!mbti){cyl(.15,.2,.5,0,.25,0,mat(color),avatar);ball(0,.65,0,.16,mat(color),avatar);}office.add(avatar);avatar.position.set(seat.position.x,seat.position.y,seat.position.z);avatar.rotation.y=seat.facing;agents.set(id,{object:avatar,seatId,status:'idle'});updateCount();return avatar;},
+ removeAgent(id){const agent=agents.get(id);if(!agent)return;const anim=animations.get(id);if(anim)anim.reject(new Error('Agent removed'));animations.delete(id);office.remove(agent.object);agents.delete(id);updateCount();},
+ setStatus(id,status){const a=agents.get(id);if(!a)throw Error('Unknown agent');a.status=String(status);a.object.userData.status=a.status;},
+ moveAgent(id,destinationNodeId,{speed=1.2}={}){const agent=agents.get(id);if(!agent)throw Error('Unknown agent');if(!nodeMap.has(destinationNodeId))throw Error('Unknown destination');if(!(speed>0&&Number.isFinite(speed)))throw Error('Speed must be positive');if(animations.has(id))throw Error('Agent already moving');if([...agents.entries()].some(([other,a])=>other!==id&&(a.seatId===destinationNodeId||a.destination===destinationNodeId)))throw Error('Destination seat occupied');const route=findRoute(nearestNode(agent.object.position).id,destinationNodeId);agent.seatId=null;agent.destination=destinationNodeId;agent.status='moving';return new Promise((resolve,reject)=>animations.set(id,{route,index:0,speed,resolve,reject,destinationNodeId}));},
+ getAgentState:()=>[...agents.entries()].map(([id,a])=>({id,seatId:a.seatId,status:a.status,position:a.object.position.toArray()}))
+};
+const clock=new THREE.Clock();
+function render(){requestAnimationFrame(render);const dt=Math.min(clock.getDelta(),.08),time=clock.elapsedTime;for(const [id,a] of animations){const agent=agents.get(id),n=a.route[a.index];if(!n){animations.delete(id);agent.status='idle';agent.seatId=seats.some(s=>s.id===a.destinationNodeId)?a.destinationNodeId:null;delete agent.destination;a.resolve();continue;}const target=new THREE.Vector3(n.position.x,n.position.y,n.position.z),delta=target.clone().sub(agent.object.position);if(delta.length()<a.speed*dt){agent.object.position.copy(target);a.index++;}else{agent.object.position.addScaledVector(delta.normalize(),a.speed*dt);agent.object.rotation.y=Math.atan2(delta.x,delta.z);}}
+ (galleryMode?galleryAnimals:officeAnimals).forEach((animal,i)=>{
+  const s=SWAY.get(animal.userData.mbti)||{amp:.05,spd:.8},ph=time*s.spd+i*1.7;
+  const head=animal.getObjectByName('head');if(head)head.rotation.z=Math.sin(ph)*s.amp;
+  // 坐着的人只有脖子以上在动——屁股在椅子上，整个身子晃就穿模了。
+  // 站着的那四个没这个顾虑，让他们身子跨着晃，还蹮一点脚。
+  if(animal.userData.standing){
+   animal.rotation.z=Math.sin(ph*.6+1.1)*s.amp*.6;
+   animal.position.y=(animal.userData.baseY??=animal.position.y)+Math.abs(Math.sin(ph*.9))*s.amp*.14;
+  }
+ });
+ // 咖啡的热气：每颗小球走完 0→1 就回到杯口重来，四颗错开相位。
+ for(const st of steams)st.puffs.forEach((m,i)=>{
+  const t=(time*.4+i/st.puffs.length)%1;
+  m.position.set(st.x+Math.sin(t*5+i*2)*.024,st.y+t*.32,st.z+Math.cos(t*4+i*2)*.019);
+  m.scale.setScalar(.55+t*1.6);
+  m.material.opacity=Math.sin(t*Math.PI)*.28;
+ });
+ controls.update();renderer.render(scene,camera);}render();
+function reference(){const fit=Math.max(1,.95/camera.aspect);controls.maxDistance=Math.max(44,50*fit);if(galleryMode){camera.position.set(-1.5*fit,13.5*fit,15.2*fit);controls.target.set(0,.25,0);}else{camera.position.set(-15*fit,1.8+13.2*fit,20*fit);controls.target.set(0,1.8,0);}camera.lookAt(controls.target);controls.update();}
+function stopRotate(){controls.autoRotate=false;document.getElementById('rotate').classList.remove('active');}
+function setGallery(on){galleryMode=on;selectedAnimal=null;office.visible=!on;gallery.visible=on;document.getElementById('gallery').classList.toggle('active',on);document.getElementById('gallery').textContent=on?'Back to office':'Gallery';document.getElementById('subtitle').textContent=on?'16 personalities · 16 standalone star models':'Four split-level floors · 16 MBTI star coworkers';document.getElementById('detail').style.display='none';stopRotate();reference();updateCount();}
+reference();updateCount();
+window.office.showGallery=setGallery;
+window.office.showAnimals=on=>{animalsVisible=Boolean(on);cast.visible=animalsVisible;officeAnimals.forEach(a=>animalLabels.get(a).visible=animalsVisible&&document.getElementById('labels').classList.contains('active'));document.getElementById('animals').classList.toggle('active',animalsVisible);updateCount();};
+window.office.selectAnimal=type=>{const model=galleryAnimals.find(a=>a.userData.mbti===type);if(!model)throw Error('Unknown MBTI');showAnimal(model);};
+function showAnimal(model){selectedAnimal=model;const spec=MBTI_CATALOG.find(a=>a.type===model.userData.mbti),panel=document.getElementById('detail');panel.style.display='block';panel.replaceChildren();const title=document.createElement('strong');title.textContent=spec.type+' · '+spec.name;panel.append(title);const description=document.createElement('p');description.textContent=spec.family+' / '+spec.finish+' finish / standalone 3D geometry';panel.append(description);const note=document.createElement('div');note.textContent='Model showcase; no autonomous agent attached yet. The colour/personality pairing is an artistic choice.';panel.append(note);if(galleryMode){const download=document.createElement('button');download.textContent='Download this star · GLB';download.onclick=()=>downloadModel(model,spec.type.toLowerCase()+'.glb');panel.append(download);}}
+async function downloadModel(target,filename){const hidden=[],copy=target.clone(true);copy.visible=true;copy.traverse(n=>{if(n.isSprite){hidden.push(n);n.visible=false;}});if(target.userData.kind==='mbti-star'){copy.position.set(0,0,0);copy.rotation.set(0,0,0);copy.scale.setScalar(1);}const result=await new GLTFExporter().parseAsync(copy,{binary:true,onlyVisible:true});const url=URL.createObjectURL(new Blob([result],{type:'model/gltf-binary'}));const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),15000);return result.byteLength;}
+window.office.exportModel=downloadModel;
+window.office.exportGLB=async target=>{const copy=(target??office).clone(true);copy.visible=true;copy.traverse(n=>{if(n.isSprite)n.visible=false;});return new GLTFExporter().parseAsync(copy,{binary:true,onlyVisible:true});};
+// Handoff convenience: download all sixteen as an editable collection.
+window.office.exportAnimals=()=>downloadModel(gallery,'persona-space-16-stars.glb');
+window.office.exportOffice=()=>downloadModel(office,'persona-space-office.glb');
+
+document.getElementById('reset').onclick=()=>{stopRotate();reference();};
+ document.getElementById('top').onclick=()=>{stopRotate();camera.position.set(0,25,.1);controls.target.set(0,0,0);controls.update();};
+ document.getElementById('rotate').onclick=e=>{controls.autoRotate=!controls.autoRotate;controls.autoRotateSpeed=.6;e.target.classList.toggle('active',controls.autoRotate);};
+ document.getElementById('labels').onclick=e=>{const on=!e.target.classList.contains('active');labels.forEach(s=>s.visible=on);if(!animalsVisible)officeAnimals.forEach(a=>animalLabels.get(a).visible=false);e.target.classList.toggle('active',on);};
+ document.getElementById('animals').onclick=()=>window.office.showAnimals(!animalsVisible);
+ document.getElementById('gallery').onclick=()=>setGallery(!galleryMode);
+ document.getElementById('export').onclick=async e=>{const button=e.target;button.disabled=true;button.textContent='Exporting…';try{await downloadModel(galleryMode?gallery:office,galleryMode?'persona-space-16-stars.glb':'persona-space-office.glb');}catch(error){alert('Export failed: '+error.message);}finally{button.disabled=false;button.textContent='Export';}};
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let down=null;
+renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;pointer.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);raycaster.setFromCamera(pointer,camera);
+ const activeAnimals=galleryMode?galleryAnimals:(animalsVisible?officeAnimals:[]);const hits=raycaster.intersectObjects([...activeAnimals,...(galleryMode?[]:pickables)],true).filter(hit=>!hit.object.isSprite);
+ const hit=hits[0],panel=document.getElementById('detail');if(!hit){panel.style.display='none';selectedAnimal=null;return;}
+ let animal=hit.object;while(animal&&!animal.userData.mbti)animal=animal.parent;if(animal){showAnimal(animal);return;}
+ const id=hit.object.userData.station;selectedAnimal=null;panel.style.display='block';panel.replaceChildren();const strong=document.createElement('strong');strong.textContent='Desk '+String(id).padStart(2,'0');panel.append(strong,document.createElement('br'));const info=document.createElement('div');info.textContent=seats.filter(s=>s.station===id).map(s=>s.id).join(' / ');panel.append(info);const status=document.createElement('div');status.textContent=floorPlans.find(f=>f.id===stationFloors[id]).name+' · '+seats.find(s=>s.station===id).position.y.toFixed(1)+' m';panel.append(status);
+});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+window.officeReady=true;document.getElementById('loading').remove();
+</script>
+<script type="module" src="./player.js"></script>
+</body></html>

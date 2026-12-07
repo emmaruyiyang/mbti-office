@@ -11,15 +11,18 @@ If you only want to publish Replay, the first section is enough. The Live toggle
 stay; it will not error. With `api` empty it calls same-origin, and on failure the panel
 shows "Could not reach the server".
 
-Paths below are written relative to two checkouts: `personspace/` (this repository) and
-`office-3d/` (the 3D scene and replay layer, a separate project).
+Every path below is relative to the root of this repository. The 3D scene and the replay
+layer live in `site/`; the simulator that produces the runs they replay is everything else.
+They are one repository on purpose: `site/runs` is a symlink to `../runs`, so a single
+checkout has both the viewer and the data it replays, and the Pages build needs no second
+checkout.
 
 ---
 
 ## 1 · Replay on GitHub Pages
 
 ```bash
-cd office-3d && BASE_PATH=/<repo-name> npm run build
+cd site && BASE_PATH=/<repo-name> npm run build
 ```
 
 `dist/` is what you publish (about 34M). The script does three things for you that are
@@ -91,7 +94,7 @@ curl https://personspace-api.fly.dev/healthz
 ### Build the frontend again, pointed at the backend
 
 ```bash
-cd office-3d && BASE_PATH=/<repo-name> API_URL=https://personspace-api.fly.dev API_TOKEN=<the string from above> npm run build
+cd site && BASE_PATH=/<repo-name> API_URL=https://personspace-api.fly.dev API_TOKEN=<the string from above> npm run build
 ```
 
 ---
@@ -140,10 +143,10 @@ cd personspace && ALLOW_ORIGIN=http://localhost:4178 ACCESS_TOKEN=testtok .venv/
 ```
 
 ```bash
-cd personspace && python3 serve.py 4178 ../office-3d
+python3 serve.py 4178 site
 ```
 
-Temporarily set `window.PERSONSPACE` in `office-3d/index.html` to
+Temporarily set `window.PERSONSPACE` in `site/index.html` to
 `{ base: '', api: 'http://localhost:8099', token: 'testtok' }`, open
 http://localhost:4178/index.html, and run a round from the Live panel with **Dry**
 selected — that uses the stub and costs nothing. Set the line back to empty when you are

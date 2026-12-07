@@ -15,5 +15,5 @@ data/
 # third-party character art, not needed to reproduce any result
 assets/
 
-# 3D source assets live in the viewer repo, not here
+# Blender/working sources for the scene; the exported GLBs in site/ are what the page loads
 source/

@@ -167,7 +167,9 @@ supervisor sweep, kept for the record and excluded from all analysis.
 - [`DEPLOY.md`](DEPLOY.md) — publishing the replay as a static site, with the live mode
   behind a container backend. `/api/run` triggers paid model calls; it has a daily
   quota and a shared-secret gate and should not be exposed without both.
-- The 3D replay viewer is a separate project; it reads `analysis.json` from `runs/`.
+- [`site/`](site/) — the 3D office that replays a run step by step, and
+  [`site/PLAYER.md`](site/PLAYER.md) for how an event maps to what you see on screen.
+  `site/runs` is a symlink to `runs/`, so the viewer reads the logs in place.
 
 ## 📚 Citation
 
