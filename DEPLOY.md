@@ -1,70 +1,80 @@
-# 公开部署
+# Public deployment
 
-站点拆成两半，因为它们对宿主的要求不一样：
+The site splits in two, because the halves ask different things of a host:
 
-| | 放哪儿 | 为什么 |
+| | Where | Why |
 | --- | --- | --- |
-| **Replay**（3D 场景 + 173 局回放） | GitHub Pages | 纯静态文件，Pages 原样托管就行 |
-| **Live**（现场跑一局） | Fly.io 之类的容器 | 要起子进程、要 API key、要几分钟的长连接，Pages 一样都做不到 |
+| **Replay** (3D scene + every recorded run) | GitHub Pages | static files; Pages serves them as they are |
+| **Live** (run a round on the spot) | a container, e.g. Fly.io | needs a subprocess, an API key, and a connection held open for minutes — Pages can do none of these |
 
-只想发 Replay 的话，做第一节就够了，Live 那个开关留着也不会报错——
-`api` 为空时它打的是同源，失败了面板上会显示 "Could not reach the server"。
+If you only want to publish Replay, the first section is enough. The Live toggle can
+stay; it will not error. With `api` empty it calls same-origin, and on failure the panel
+shows "Could not reach the server".
 
----
-
-## 一、Replay 发到 GitHub Pages
-
-```bash
-cd "/Users/ruyiyang/Documents/New project/office-3d" && BASE_PATH=/<仓库名> npm run build
-```
-
-`dist/` 就是要发的东西（约 34M）。三件事是这个脚本替你做的，手工发的话会踩：
-
-1. **`player.js` 拷进去了。** 开发时它和 `index.html` 同目录，`build-site.mjs` 原来不管它。
-2. **`runs/` 实拷了一份。** 开发机上那是一条指向 `personspace/runs` 的软链，
-   git 存的是软链本身，Pages 不跟着走，浏览器会拿到一个几十字节的文本文件。
-   只拷回放真正要读的两样：`index.json` 和每局的 `events.jsonl`。
-3. **写了 `.nojekyll`。** 不写的话 Pages 会跑 Jekyll，把 `_` 开头的目录整个丢掉
-   （`runs/_superseded-supSUP-misaligned/` 正好是）。
-
-`BASE_PATH` 必须给对。Pages 挂在 `用户名.github.io/<仓库名>/` 下时，
-页面里的 `/runs/index.json` 会打到 `用户名.github.io/runs/` 上去，404。
-用自定义域名挂在根目录才能留空。
-
-### 体积
-
-`persona-space-office.glb` 一个就 19M，首屏要等它。Pages 仓库上限 1G，放得下，
-但手机上会很难受。要治就压 GLB（Draco / meshopt 一般能到三分之一）。
-
-**不要用 Git LFS。** Pages 不解 LFS 指针，会把那个几百字节的指针文件直接丢给
-浏览器，模型变成打不开，而且错误信息毫无提示性。
+Paths below are written relative to two checkouts: `personspace/` (this repository) and
+`office-3d/` (the 3D scene and replay layer, a separate project).
 
 ---
 
-## 二、Live 的后端
-
-### 它到底要做什么
-
-页面上点 Run 之后发生的事：
-
-```
-浏览器 ──POST /api/run──→ 后端 ──起子进程──→ python -m sim.run --live
-                                                      │ 读 ANTHROPIC_API_KEY，调模型
-                                                      ↓ 逐行 flush
-浏览器 ←─SSE /api/stream─ 后端 ←──tail────── runs/<名>/events.jsonl
-```
-
-所以后端必须能**起子进程**、能**保持几分钟的长连接**。
-Vercel / Cloudflare Workers 这类 serverless 两样都不行——函数超时在秒级，
-而且根本没有进程模型。要的是一个真容器：Fly.io、Render、Railway 都可以。
-
-### 部署（以 Fly.io 为例）
+## 1 · Replay on GitHub Pages
 
 ```bash
-cd /Users/ruyiyang/Documents/project/side_project/personspace && fly launch --no-deploy --name personspace-api
+cd office-3d && BASE_PATH=/<repo-name> npm run build
 ```
 
-改 `fly.toml` 里的 `ALLOW_ORIGIN`，换成你 Pages 的域名。然后：
+`dist/` is what you publish (about 34M). The script does three things for you that are
+easy to get wrong by hand:
+
+1. **It copies `player.js` in.** In development it sits next to `index.html`, and
+   `build-site.mjs` did not originally handle it.
+2. **It copies `runs/` for real.** On a development machine that is a symlink to
+   `personspace/runs`; git stores the symlink itself, Pages does not follow it, and the
+   browser gets a text file of a few dozen bytes. Only what the replay actually reads is
+   copied: `index.json` and each run's `events.jsonl`.
+3. **It writes `.nojekyll`.** Without it, Pages runs Jekyll and drops every directory
+   starting with `_` — which `runs/_superseded-supSUP-misaligned/` is.
+
+`BASE_PATH` has to be right. When Pages serves from `<username>.github.io/<repo-name>/`,
+a page-level `/runs/index.json` resolves to `<username>.github.io/runs/` and 404s. It can
+only be left empty when a custom domain puts you at the root.
+
+### Size
+
+`persona-space-office.glb` alone is 19M, and the first paint waits on it. The Pages repo
+limit is 1G, so it fits, but it is painful on a phone. The fix is to compress the GLB —
+Draco or meshopt will usually get it to a third.
+
+**Do not use Git LFS.** Pages does not resolve LFS pointers; it hands the browser the
+few-hundred-byte pointer file instead, the model simply fails to open, and the error
+message tells you nothing.
+
+---
+
+## 2 · The Live backend
+
+### What it actually has to do
+
+What happens after Run is clicked:
+
+```
+browser ──POST /api/run──→ backend ──spawns──→ python -m sim.run --live
+                                                      │ reads ANTHROPIC_API_KEY, calls the model
+                                                      ↓ flushes line by line
+browser ←─SSE /api/stream─ backend ←──tail──── runs/<name>/events.jsonl
+```
+
+So the backend must be able to **spawn a subprocess** and **hold a connection open for
+minutes**. Serverless platforms like Vercel and Cloudflare Workers can do neither —
+function timeouts are in seconds and there is no process model at all. You need a real
+container: Fly.io, Render and Railway all work.
+
+### Deploying (Fly.io as the example)
+
+```bash
+cd personspace && fly launch --no-deploy --name personspace-api
+```
+
+Set `ALLOW_ORIGIN` in `fly.toml` to your Pages domain. Then:
 
 ```bash
 fly secrets set ANTHROPIC_API_KEY=sk-ant-xxxx ACCESS_TOKEN=$(openssl rand -hex 12)
@@ -78,57 +88,63 @@ fly deploy
 curl https://personspace-api.fly.dev/healthz
 ```
 
-### 再 build 一次前端，把后端接上
+### Build the frontend again, pointed at the backend
 
 ```bash
-cd "/Users/ruyiyang/Documents/New project/office-3d" && BASE_PATH=/<仓库名> API_URL=https://personspace-api.fly.dev API_TOKEN=<上一步那串> npm run build
+cd office-3d && BASE_PATH=/<repo-name> API_URL=https://personspace-api.fly.dev API_TOKEN=<the string from above> npm run build
 ```
 
 ---
 
-## 三、钱和滥用
+## 3 · Money and abuse
 
-**这是整件事里唯一真正危险的地方。** `/api/run` 背后是按 token 计费的模型调用，
-裸露在公网等于请全网喝酒。`api.py` 里有四道闸，默认值都偏保守：
+**This is the one genuinely dangerous part.** Behind `/api/run` are model calls billed
+by the token; exposed on the open internet, it buys the whole world a drink. `api.py`
+has four gates, all defaulting to the conservative side:
 
-| 闸 | 在哪儿 | 默认 |
+| Gate | Where | Default |
 | --- | --- | --- |
-| 每 IP 日额度 | `DAILY_LIVE_PER_IP` | 2 局 |
-| 全局日额度 | `DAILY_LIVE_TOTAL` | 20 局 |
-| 同时只许一局真跑 | `serve.py` 的 `_live_running()` | 写死 |
-| 轮数 / 人数上限 | `serve.py` 的 `MAX_TICKS` / `MAX_AGENTS` | 12 / 16 |
+| Daily quota per IP | `DAILY_LIVE_PER_IP` | 2 runs |
+| Global daily quota | `DAILY_LIVE_TOTAL` | 20 runs |
+| Only one live run at a time | `_live_running()` in `serve.py` | hard-coded |
+| Tick and agent caps | `MAX_TICKS` / `MAX_AGENTS` in `serve.py` | 12 / 16 |
 
-**`ACCESS_TOKEN` 不是安全边界。** EventSource 发不了自定义头，所以口令只能走
-query string，而且它会被 build 进前端源码——看一眼 view-source 就有。
-它挡的是顺手点的人，真正的闸是上面那两条日额度。要真挡住，得换成登录态。
+**`ACCESS_TOKEN` is not a security boundary.** EventSource cannot send custom headers, so
+the token has to travel in the query string, and it gets built into the frontend source —
+one look at view-source and it is yours. It stops casual clicking; the real gates are the
+two daily quotas above. To actually stop someone you need a login.
 
-额度是内存里的计数，机器重启就清零。`fly.toml` 里 `min_machines_running = 0`
-意味着没人用时机器会停——也就是说**停一次等于重置额度**。
-如果这一点让你不放心，把它调成 1（每月几美元），或者把计数写到磁盘上。
+The quotas are in-memory counters and reset when the machine restarts. In `fly.toml`,
+`min_machines_running = 0` means the machine stops when nobody is using it — which means
+**a stop is a quota reset**. If that bothers you, set it to 1 (a few dollars a month) or
+persist the counter to disk.
 
-key 永远只在后端的环境变量里，不进前端，也不进 git（`.env` 已经在 `.gitignore` 里）。
+The key lives only in the backend's environment. It never reaches the frontend and never
+reaches git — `.env` is already in `.gitignore`.
 
-### 跑之前先算一笔
+### Do the arithmetic first
 
-一局真跑 = 人数 × 轮数 次模型调用。16 人 × 12 轮封顶是 192 次，
-按当前这批 sweep 的实际用量大概是几毛到一块多美元一局。
-`DAILY_LIVE_TOTAL=20` 的意思就是**每天最多烧 20 块左右**。按你能接受的数字改它。
+One live run = agents × ticks model calls. 16 agents × 12 ticks caps at 192 calls, which
+at this sweep's observed usage is somewhere between a few cents and a dollar or so per
+run. `DAILY_LIVE_TOTAL=20` therefore means **about $20 a day, maximum**. Set it to a
+number you are willing to lose.
 
 ---
 
-## 四、本地怎么验
+## 4 · Checking it locally
 
-两个服务器分开起，就是线上那个跨域的样子：
+Run the two servers separately, which is the cross-origin shape you get in production:
 
 ```bash
-cd /Users/ruyiyang/Documents/project/side_project/personspace && ALLOW_ORIGIN=http://localhost:4178 ACCESS_TOKEN=testtok .venv/bin/python -m api 8099
+cd personspace && ALLOW_ORIGIN=http://localhost:4178 ACCESS_TOKEN=testtok .venv/bin/python -m api 8099
 ```
 
 ```bash
-cd /Users/ruyiyang/Documents/project/side_project/personspace && python3 serve.py 4178 "/Users/ruyiyang/Documents/New project/office-3d"
+cd personspace && python3 serve.py 4178 ../office-3d
 ```
 
-把 `office-3d/index.html` 里的 `window.PERSONSPACE` 临时改成
-`{ base: '', api: 'http://localhost:8099', token: 'testtok' }`，
-开 http://localhost:4178/index.html ，Live 面板选 **Dry**（走桩，不花钱）跑一局。
-验完记得把那行改回全空。
+Temporarily set `window.PERSONSPACE` in `office-3d/index.html` to
+`{ base: '', api: 'http://localhost:8099', token: 'testtok' }`, open
+http://localhost:4178/index.html, and run a round from the Live panel with **Dry**
+selected — that uses the stub and costs nothing. Set the line back to empty when you are
+done.
