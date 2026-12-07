@@ -1,0 +1,80 @@
+# 把 site/ 构建成 Pages 能服务的 dist/ 并发布。
+#
+# 为什么非要构建一步、不能让 Pages 直接服务 site/：
+#   1. site/runs 是一条指向 ../runs 的软链，目标在发布目录之外。静态服务器
+#      把 site/ 当根，就不可能服务到根目录上面去。build-site.mjs 把它解引用
+#      成真文件拷进 dist/。
+#   2. 页面里的静态路径要带仓库名前缀。项目站点发在 <用户>.github.io/<仓库>/，
+#      不带前缀的 /runs/... 会打到用户根上去，404。
+#   3. runs/_superseded-… 以下划线开头，Jekyll 会整个丢掉，所以要 .nojekyll。
+# 三件都是 build 做的，手工摆文件摆不出来。
+name: Deploy the replay site to Pages
+
+on:
+  push:
+    branches: [main]
+    # 只有站点或回放数据变了才重发。改 sim/ 或后端不影响页面，
+    # 没必要为此搬一次 34M 的产物。
+    paths:
+      - 'site/**'
+      - 'runs/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 连着推几次时，让最后一次赢；但不打断正在发布的那次，
+# 否则 Pages 可能停在一个发了一半的状态。
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          # 没有 npm install 这一步：build-site.mjs 只用 node 内置模块，
+          # package.json 里一个依赖都没有。
+
+      - name: Build dist/
+        working-directory: site
+        env:
+          # 跟着仓库名走，改名不用回来改这里。
+          # 换成自定义域名挂在根目录时，把它设成空串。
+          BASE_PATH: /${{ github.event.repository.name }}
+        run: node build-site.mjs
+
+      - name: Check the build produced what the page needs
+        working-directory: site
+        # 构建脚本对缺失的 run 是容忍的（跳过并继续），所以它成功退出
+        # 不等于产物是完整的。这里把「页面打开后第一批要的东西」逐个确认，
+        # 免得发上去才发现白屏。
+        run: |
+          for f in index.html player.js runs/index.json .nojekyll \
+                   persona-space-office.glb vendor/three.module.js; do
+            test -e "dist/$f" || { echo "::error::dist/$f 缺失"; exit 1; }
+          done
+          test ! -L dist/runs || { echo "::error::dist/runs 还是软链，没被解引用"; exit 1; }
+          echo "回放局数：$(find dist/runs -name events.jsonl | wc -l)"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
