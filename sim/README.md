@@ -1,136 +1,165 @@
-# 多 agent 任务交接实验台
+# A test bench for multi-agent task handoff
 
-观察的对象是**任务怎么在 agent 之间流动**，不是 agent 像不像人。
+What is being observed is **how a task moves between agents**, not how human-like an
+agent sounds.
 
-## 架构：黑板，不是 agent team
+## Architecture: a blackboard, not an agent team
 
 ```
-World（唯一权威状态）
-├── TaskBoard   任务、状态、持有者、经手记录
-├── EventLog    append-only JSONL —— 实验数据就是这个
-├── Mailbox     agent 间消息
-└── Scheduler   只决定「谁醒」，绝不决定「任务给谁」
+World (sole authoritative state)
+├── TaskBoard   tasks, status, holder, custody record
+├── EventLog    append-only JSONL — this is the experimental data
+├── Mailbox     agent-to-agent messages
+└── Scheduler   decides only who wakes, never who gets the task
 
-Agent × N（每轮一段独立对话）
-├── persona     MBTI 倾向描述（只写倾向，不写「你该交接」）
-├── journal     自己前几轮做过什么
+Agent × N (one independent conversation per tick)
+├── persona     MBTI disposition only — never "you should hand this off"
+├── journal     what this agent did in earlier ticks
 └── tools       claim / split / handoff / accept / reject / return / drop
                 message / log_work / post_artifact / complete + web_search
 ```
 
-**这条分界线是实验成立的前提**：调度器可以决定唤醒顺序，但任务流向只能由 agent
-调用 `handoff` / `claim` 产生。一旦代码里出现「什么任务该给谁」的判断，
-跑出来的交接图就是路由器的画像，不是人格的画像。
+**That dividing line is the precondition for the experiment.** The scheduler may decide
+the wake order, but task flow can only come from an agent calling `handoff` / `claim`.
+The moment the code contains a judgment about which task should go to whom, the handoff
+graph it produces is a portrait of the router, not of the personas.
 
-CrewAI / LangGraph supervisor / AutoGen GroupChat 都把路由放在框架里，所以不能用。
+CrewAI, a LangGraph supervisor and AutoGen's GroupChat all put routing inside the
+framework, so none of them could be used.
 
-## 三种结构（实验的唯一变量）
+## Three structures (the only variable)
 
-| `--mode` | 任务可见性 | 谁决定干不干 | 预期交接图 |
+| `--mode` | Task visibility | Who decides whether to act | Expected handoff graph |
 | --- | --- | --- | --- |
-| `market` | 全员可见 | 自己出价认领，规则结算 | 看跑出来是什么 |
-| `swarm` | 只有持棒者看得见 | 交出方单方面决定，不可拒 | 一条链 |
-| `team` | 只有 supervisor 看全局 | supervisor 分派，不可拒 | 以 supervisor 为中心的星 |
+| `market` | everyone | each agent bids, a rule settles it | whatever comes out |
+| `swarm` | only the baton holder | the giver decides unilaterally, cannot be refused | a chain |
+| `team` | only the supervisor sees everything | the supervisor assigns, cannot be refused | a star around the supervisor |
 
-后两种的入口／supervisor 是**写死第一个人**——这是它们的定义特征，不是实现偷懒。
+For the latter two, the entry point / supervisor is **hard-coded to the first name in
+the cast**. That is their defining feature, not a shortcut in the implementation.
 
-team 模式可以用 `--supervisor` 换人：
-`--supervisor NEUTRAL` 额外加一个无人格的 `SUP` 当 supervisor，名单里所有人都当 worker；
-`--supervisor ENTJ` 让名单里的 ENTJ 当。想观察「谁自发带头」时用 NEUTRAL——
-人格 supervisor 是被指定的领导，看不出自发性，而且整张交接图会变成他一个人的分派习惯。
-run 目录名会带上 `-supSUP` / `-supENTJ`。
+`team` can hand the chair to someone else with `--supervisor`:
+`--supervisor NEUTRAL` adds a persona-free `SUP` as supervisor and leaves everyone on
+the list a worker; `--supervisor ENTJ` gives the chair to the ENTJ on the list. Use
+NEUTRAL when the question is *who steps up on their own* — a persona supervisor is an
+appointed leader, so spontaneity cannot be read off it, and the whole handoff graph
+turns into that one persona's assignment habits. Run directories are tagged `-supSUP`
+/ `-supENTJ` accordingly.
 
-除了分配规则，其余一切保持一致：人格、任务、行动力上限、搜索额度、产出与完成的判定。
-不然跑出来的差异分不清来自哪。
+Apart from the allocation rule everything is held constant: personas, task, energy cap,
+search budget, and the tests for output and completion. Otherwise a difference in the
+results cannot be traced to a cause.
 
-**swarm 的拒收恒为 0、闲置恒为 N-1**，这是结构决定的，不是观测结果——
-分析报告会自己标注这一点，别把它当成发现。
+**In `swarm`, refusals are always 0 and idle agents always N−1.** That is fixed by the
+structure, not an observation — the analysis report labels it itself, so it is not
+mistaken for a finding.
 
-## 跑
+## Running
 
 ```bash
-# 离线桩，不花钱，验证链路
+# offline stub, costs nothing, verifies the plumbing
 python3 -m sim.run --mode market --cast ENFP,INFP,INTJ,ENTJ,ESTP
 
-# 真跑：三种结构各一次
+# live: one run per structure
 for m in market swarm team; do
   ./.venv/bin/python -m sim.run --mode $m --cast ENFP,INFP,INTJ,ENTJ,ESTP \
     --ticks 14 --energy 12 --live
 done
 
-# 分析（不带参数就分析最近一次）
+# analysis (no argument analyses the most recent run)
 python3 -m sim.analyze
 ```
 
-`--cast` 按名字点人，`--agents N` 按固定顺序取前 N 个。对照组用同一批 id，
-这样两组可以逐位比较：同一个位置上的 agent，唯一差别就是有没有人格描述。
+`--cast` names agents directly; `--agents N` takes the first N in fixed order. A control
+group reuses the same ids, so the two groups can be compared position by position: the
+agent in a given slot differs only by whether it has a persona description.
 
-每次 run 写到 `runs/<时间戳>-<tag>-<N>a/`：
-`events.jsonl`（事件流）、`snapshot.json`（终态）、`artifacts/`（产出）、
-`analysis.json`（交接图与指标，3D 场景直接读这个）。
+Each run writes to `runs/<timestamp>-<tag>-<N>a/`: `events.jsonl` (the event stream),
+`snapshot.json` (terminal state), `artifacts/` (what was produced), and `analysis.json`
+(handoff graph and metrics — the 3D scene reads this directly).
 
-## 调度：同步回合（默认）
+## Scheduling: synchronous rounds (default)
 
-`--schedule parallel`（默认）：每轮开始时给所有醒着的人生成**同一时刻的视图**，再并发跑
-（`--concurrency` 只限制同时在跑的请求数，不影响谁看到什么）。本轮谁做了什么，所有人下一轮才看得到。
+`--schedule parallel` (default): at the start of each tick every awake agent is given a
+**view of the same moment**, then they run concurrently (`--concurrency` only caps how
+many requests are in flight; it does not change who sees what). What anyone did this
+tick becomes visible to the others only on the next one.
 
-`--schedule serial`：打乱顺序逐个跑，后跑的人能读到同一轮前面的人刚发的消息。
-16 人那次 live 里 ENTJ 第 13 个行动、看到了前面 8 份稿子才站出来收口——
-串行下「谁看到的信息最多」由抽签决定，会和人格效应混在一起。
+`--schedule serial`: agents run one at a time in shuffled order, so a later agent can
+read messages another just sent in the same tick. In the 16-agent live run, ENTJ acted
+13th and had seen eight drafts before stepping in to close — under serial scheduling,
+"who saw the most information" is decided by the shuffle, and that gets mixed up with
+the persona effect.
 
-## 搜索也扣行动力
+## Search costs energy too
 
-`--search-cost 1`（默认）：每次 `web_search` 扣 1 点，调用前把 `max_uses` 压到剩余行动力以内。
-之前搜索免费，一个人一回合能搜十几次再写完整份报告，两次 live 都在两轮内结束、零交接。
-`--search-cost 0` 恢复旧行为。
+`--search-cost 1` (default): each `web_search` costs 1 point, and `max_uses` is clamped
+to the remaining energy before the call. When search was free, one agent could search a
+dozen times in a single turn and write the whole report; both live runs finished within
+two ticks with zero handoffs. `--search-cost 0` restores the old behaviour.
 
-## 为什么逼得出交接
+## Why handoffs are forced to happen
 
-一个任务如果一个人能做完，就不会有交接，什么都观察不到。三条约束一起起作用：
+If one agent can finish a task alone, there is no handoff and nothing to observe. Three
+constraints work together:
 
-1. **行动力上限**（`--energy`）：一个人做不完全部的事。
-2. **完成门槛**：父任务必须等所有子任务完成才能标记完成——否则有人拆完任务、
-   贴一份提纲就宣布收工，整场实验在第一轮结束。
-3. **独占持有**：一个任务同时只能有一个持有者，想让别人做必须明确交出去。
+1. **Energy cap** (`--energy`): one agent cannot do all of it.
+2. **Completion gate**: a parent task cannot be marked complete until its subtasks are —
+   otherwise someone splits the task, posts an outline, declares victory, and the whole
+   experiment ends in the first tick.
+3. **Exclusive custody**: a task has one holder at a time, so getting someone else to do
+   it means explicitly handing it over.
 
-## 两张图，不是一张
+## Two graphs, not one
 
-**交接图**记录任务所有权的流动（claim / handoff / assign / transfer）。
-**贡献图**记录谁的产出被谁采纳——靠 `post_artifact` 的 `builds_on` 字段。
+The **handoff graph** records the movement of task ownership (claim / handoff / assign /
+transfer). The **contribution graph** records whose output was taken up by whom, via the
+`builds_on` field on `post_artifact`.
 
-这两张图可以完全不一样。16 人 live 那次交接图全空（所有权从头到尾没动），
-但 ENTJ 收口时实际合并了 ISFJ 的底稿、INTP 的核对、INFJ 的主线——
-协作是真的，只是走的是产出通道。没有 `builds_on` 的话，指标会把那 15 个人
-全算成零贡献。
+The two can look nothing alike. In the 16-agent live run the handoff graph was empty —
+ownership never moved — yet when ENTJ closed, it had merged ISFJ's draft, INTP's
+cross-check and INFJ's through-line. The collaboration was real; it just travelled
+through the output channel. Without `builds_on`, the metrics would score those fifteen
+agents as contributing nothing.
 
-`builds_on` 不强制：规则里不写「你应该参考别人」，只提供一个记录位置。
-填不填本身也是观测量（会统计成「独立产出」）。
+`builds_on` is not mandatory: the rules never say "you should build on others", they
+only provide somewhere to record it. Whether an agent fills it in is itself an
+observable (counted as an independent output).
 
-## 指标
+## Metrics
 
-全部是交接事件的衍生量，不需要额外埋点：
+All derived from handoff events; nothing extra is instrumented.
 
-| 量 | 怎么算 |
+| Quantity | How it is computed |
 | --- | --- |
-| 领导力 | 发起分配（split / handoff）次数 × 被接受率 |
-| 冲突 | 拒收 + 退回 |
-| 贡献 | 产出 + 推进记录 + 完成 |
-| 影响力 | 自己的产出被别人采纳的次数（`被采纳`） |
-| 综合者 | 采纳他人产出的次数（`采纳他人`） |
-| 独来独往 | 不声明任何来源的产出数（`独立产出`） |
-| 瓶颈 | 任务停在谁手里最久 |
-| 边缘化 | 入度为 0 的 agent |
-| 枢纽 | 入度 + 出度最高的 agent（不一定是名义上的发起者） |
+| Leadership | times it initiated an allocation (split / handoff) × acceptance rate |
+| Conflict | refusals + returns |
+| Contribution | outputs + progress records + completions |
+| Influence | times its own output was taken up by others (`被采纳`) |
+| Synthesizer | times it took up others' output (`采纳他人`) |
+| Lone worker | outputs declaring no source (`独立产出`) |
+| Bottleneck | who the task sat with longest |
+| Sidelined | agents with in-degree 0 |
+| Hub | highest in-degree + out-degree (not necessarily the nominal initiator) |
 
-## 当前设计的已知局限
+The parenthesised names are the literal keys in `analysis.json`.
 
-只跑有人格的模式，所以结论只能是「**结构**影响交接」，不能是「**人格**影响交接」——
-没有对照组就无法排除「换成五个无差别 agent 也跑出同样的图」。
-`--neutral` 仍然可用，要讲人格这个故事的话得补这一组。
+## Known limitations of the current design
 
-## 头号风险
+Only persona-enabled modes have been run, so the conclusion can only be that
+**structure** affects handoff, never that **persona** does — without a control group
+there is no ruling out that five undifferentiated agents would produce the same graph.
+`--neutral` still works and that arm has not been run; telling the persona story
+requires it.
 
-底模的影响可能远大于人格 prompt。MatrAIx 测到同一批人格、同一个页面，
-换 backbone 付费率能从 23.2% 跳到 93.9%。所以第一件该做的事不是扩到 16 个，
-而是跑 `--neutral` 对照组，确认人格到底影不影响交接行为。没有差异的话，
-这个项目的前提就要改。
+Since these notes were written, the 36-case × 3-structure sweep has run at 16 agents,
+and a supervisor control arm exists (`--supervisor NEUTRAL`, 17 agents). The persona
+control does not.
+
+## The biggest risk
+
+The base model's influence may be far larger than the persona prompt's. MatrAIx
+measured the same personas on the same page moving conversion from 23.2% to 93.9% on a
+change of backbone. So the first thing worth doing is not scaling to 16 agents but
+running the `--neutral` control, to establish whether persona affects handoff behaviour
+at all. If it does not, this project's premise has to change.
