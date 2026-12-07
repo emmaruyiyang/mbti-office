@@ -127,9 +127,12 @@ Then the statistics reported in the write-up:
 
 This prints role-verdict accuracy with 95% cluster-bootstrap intervals, Cochran's Q,
 pairwise paired-permutation and McNemar tests, error direction, participation
-concentration and cost. It reads `runs/` directly; the runs behind every published
-number are committed to this repository, so `sim.stats` reproduces the table without
-spending anything.
+concentration and cost. It reads `runs/` directly, and the runs behind every published
+number are committed to this repository — so once the benchmark data is in place,
+`sim.stats` reproduces the whole table with no API calls and no cost. (The data is
+needed because the error-direction analysis compares each verdict against the
+benchmark's ground truth; accuracy itself comes from the committed
+`checkpoints.json`.)
 
 Aggregate handoff graphs and the standalone comparison page:
 
