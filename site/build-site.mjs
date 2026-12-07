@@ -14,10 +14,17 @@
  *   BASE_PATH=/personspace API_URL=https://xxx.fly.dev npm run build
  */
 import {cp, mkdir, readdir, readFile, writeFile, stat} from 'node:fs/promises';
+import {existsSync} from 'node:fs';
 import {resolve, join} from 'node:path';
 
 const destination = resolve('dist');
-const RUNS_SRC = resolve('runs');            // 软链；fs 会自动跟过去
+/* 回放数据在仓库根的 runs/。site/runs 是指过去的软链，开发时 serve.py 把
+ * site/ 当站点根，页面请求的 /runs/... 全靠它。但软链不是到处都成立——
+ * Windows 上 clone 可能根本不生成它，CI 的 checkout 也不保证——所以这里
+ * 先试软链，不通就直接退回 ../runs。 */
+const RUNS_SRC = existsSync(resolve('runs', 'index.json'))
+  ? resolve('runs')
+  : resolve('..', 'runs');
 const BASE = (process.env.BASE_PATH || '').replace(/\/$/, '');
 const API = (process.env.API_URL || '').replace(/\/$/, '');
 const TOKEN = process.env.API_TOKEN || '';
