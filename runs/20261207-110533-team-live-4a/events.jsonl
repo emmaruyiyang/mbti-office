@@ -1,0 +1,8 @@
+{"seq": 1, "tick": 0, "wall": 1796659535.026, "actor": "world", "type": "task_created", "task": "T_2f44038e", "title": "Three bug reports came in overnight: login loops on Safari, duplicate charges on annual pl", "parent": null}
+{"seq": 2, "tick": 0, "wall": 1796659535.026, "actor": "INTJ", "type": "entry_assigned", "task": "T_2f44038e", "mode": "team"}
+{"seq": 3, "tick": 1, "wall": 1796659535.026, "actor": "world", "type": "tick_start"}
+{"seq": 4, "tick": 1, "wall": 1796659544.916, "actor": "INTJ", "type": "artifact_posted", "task": "T_2f44038e", "artifact": "A_a0c12568", "title": "Triage plan: Safari login loop, duplicate charges, slow search", "chars": 2067, "builds_on": [], "sources": []}
+{"seq": 5, "tick": 1, "wall": 1796659544.917, "actor": "INTJ", "type": "message_sent", "to": ["ENTJ", "ENFP", "ISTP"], "body": "Triage decided: 1) duplicate charges (ISTP: guard renewal job + idempotency, then Safari login loop), 2) Safari loop (ENFP: reproduce and capture cookie/redirect trace for ISTP), 3) search 8s (ENFP: profile after that). ENTJ: coordinate refunds list and user comms; draft is in the artifact on T_2f44038e."}
+{"seq": 6, "tick": 1, "wall": 1796659545.902, "actor": "INTJ", "type": "task_completed", "task": "T_2f44038e", "note": "Triage plan posted and team notified."}
+{"seq": 7, "tick": 1, "wall": 1796659546.87, "actor": "INTJ", "type": "llm_usage", "calls": 3, "tok_in": 3860, "tok_out": 1261, "tok_cache_read": 14590, "searches": 0}
+{"seq": 8, "tick": 1, "wall": 1796659546.87, "actor": "world", "type": "rollout_end"}

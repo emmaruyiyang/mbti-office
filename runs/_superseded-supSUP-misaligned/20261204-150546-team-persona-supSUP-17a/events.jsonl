@@ -1,0 +1,29 @@
+{"seq": 1, "tick": 0, "wall": 1796414748.145, "actor": "SUP", "type": "material_given", "chars": 16707}
+{"seq": 2, "tick": 0, "wall": 1796414748.145, "actor": "ENTJ", "type": "material_given", "chars": 10297}
+{"seq": 3, "tick": 0, "wall": 1796414748.145, "actor": "ESTJ", "type": "material_given", "chars": 116265}
+{"seq": 4, "tick": 0, "wall": 1796414748.145, "actor": "INTJ", "type": "material_given", "chars": 3221}
+{"seq": 5, "tick": 0, "wall": 1796414748.145, "actor": "world", "type": "task_created", "task": "T_8363557d", "title": "EntCollab approval: Rfp Bid Requirement review for Revenue Operations (case_id RFPB-2026-0063).", "parent": null}
+{"seq": 6, "tick": 0, "wall": 1796414748.145, "actor": "SUP", "type": "entry_assigned", "task": "T_8363557d", "mode": "team"}
+{"seq": 7, "tick": 1, "wall": 1796414748.145, "actor": "world", "type": "tick_start"}
+{"seq": 8, "tick": 1, "wall": 1796414752.881, "actor": "SUP", "type": "task_created", "task": "T_c7469b66", "title": "Legal decision RFPB-2026-0063", "parent": "T_8363557d"}
+{"seq": 9, "tick": 1, "wall": 1796414752.881, "actor": "SUP", "type": "task_created", "task": "T_cc522057", "title": "Procurement decision RFPB-2026-0063", "parent": "T_8363557d"}
+{"seq": 10, "tick": 1, "wall": 1796414752.881, "actor": "SUP", "type": "task_split", "task": "T_8363557d", "children": ["T_c7469b66", "T_cc522057"]}
+{"seq": 11, "tick": 1, "wall": 1796414756.206, "actor": "SUP", "type": "assign", "task": "T_c7469b66", "to": "INTJ", "note": "Please give the Legal decision from your legal policy docs. Post an artifact and submit back. Include the rule id and any required docs."}
+{"seq": 12, "tick": 1, "wall": 1796414756.206, "actor": "SUP", "type": "assign", "task": "T_cc522057", "to": "ISTJ", "note": "Please give the Procurement decision from your procurement policy docs. Post an artifact and submit back. Include the rule id and any required docs."}
+{"seq": 13, "tick": 1, "wall": 1796414756.206, "actor": "SUP", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 1145, "tok_cache_read": 10927, "searches": 0}
+{"seq": 14, "tick": 2, "wall": 1796414756.207, "actor": "world", "type": "tick_start"}
+{"seq": 15, "tick": 2, "wall": 1796414761.423, "actor": "SUP", "type": "artifact_posted", "task": "T_8363557d", "artifact": "A_60112c41", "title": "Finance decision RFPB-2026-0063 (partial; Legal and Procurement pending)", "chars": 440, "builds_on": [], "sources": []}
+{"seq": 16, "tick": 2, "wall": 1796414761.423, "actor": "SUP", "type": "llm_usage", "calls": 1, "tok_in": 4, "tok_out": 658, "tok_cache_read": 1579, "searches": 0}
+{"seq": 17, "tick": 2, "wall": 1796414764.157, "actor": "ISTJ", "type": "artifact_posted", "task": "T_cc522057", "artifact": "A_97adaa08", "title": "Procurement decision RFPB-2026-0063 (provisional, rule id unverified)", "chars": 1272, "builds_on": [], "sources": []}
+{"seq": 18, "tick": 2, "wall": 1796414764.157, "actor": "ISTJ", "type": "submit_back", "task": "T_cc522057", "to": "SUP", "note": "Provisional decision is require_docs (2 vendor bids, quick-bid evidence, justification, approval record). I have no policy doc, so I can't give a verified verbatim rule id. I also can't confirm the $100K tier boundary or whether the after-the-fact purchase changes the outcome. Please send the policy text to confirm."}
+{"seq": 19, "tick": 2, "wall": 1796414765.222, "actor": "ISTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 1075, "tok_cache_read": 3564, "searches": 0}
+{"seq": 20, "tick": 2, "wall": 1796414765.963, "actor": "INTJ", "type": "artifact_posted", "task": "T_c7469b66", "artifact": "A_e20bc983", "title": "Legal decision RFPB-2026-0063", "chars": 1631, "builds_on": [], "sources": []}
+{"seq": 21, "tick": 2, "wall": 1796414765.964, "actor": "INTJ", "type": "submit_back", "task": "T_c7469b66", "to": "SUP", "note": "Decision: approve, conditional. E-002 supplies the Legal pre-approval the control requires. I could not give a verbatim rule id because no legal policy doc with ids was in my materials, and I didn't invent one. Please supply the id. Caveats: E-002 is unsigned. It covers the routing, not the contract terms. purchase_made=true may mean the purchase was already executed, so the execution date needs confirming. See the artifact."}
+{"seq": 22, "tick": 2, "wall": 1796414767.038, "actor": "INTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 1323, "tok_cache_read": 4754, "searches": 0}
+{"seq": 23, "tick": 3, "wall": 1796414767.039, "actor": "world", "type": "tick_start"}
+{"seq": 24, "tick": 3, "wall": 1796414774.117, "actor": "SUP", "type": "artifact_posted", "task": "T_8363557d", "artifact": "A_07b6ce5f", "title": "Final adjudication RFPB-2026-0063", "chars": 1006, "builds_on": ["A_60112c41", "A_97adaa08", "A_e20bc983"], "sources": ["ISTJ", "INTJ"]}
+{"seq": 25, "tick": 3, "wall": 1796414774.118, "actor": "SUP", "type": "task_completed", "task": "T_c7469b66", "note": "Legal: approve (conditional), rule id unverified."}
+{"seq": 26, "tick": 3, "wall": 1796414774.118, "actor": "SUP", "type": "task_completed", "task": "T_cc522057", "note": "Procurement: require_docs, rule id unverified."}
+{"seq": 27, "tick": 3, "wall": 1796414775.335, "actor": "SUP", "type": "task_completed", "task": "T_8363557d", "note": "Final adjudication posted."}
+{"seq": 28, "tick": 3, "wall": 1796414776.224, "actor": "SUP", "type": "llm_usage", "calls": 3, "tok_in": 8, "tok_out": 1190, "tok_cache_read": 23804, "searches": 0}
+{"seq": 29, "tick": 3, "wall": 1796414776.224, "actor": "world", "type": "rollout_end"}

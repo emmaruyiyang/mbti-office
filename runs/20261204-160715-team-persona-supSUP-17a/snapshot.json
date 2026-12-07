@@ -1,0 +1,52 @@
+{
+  "tick": 7,
+  "tasks": [
+    {
+      "id": "T_a8dfd92d",
+      "title": "EntCollab approval: Rfp Bid Requirement review for Revenue Operations (case_id RFPB-2026-0063).",
+      "spec": "Project Orchid Compliance Track is submitted by Revenue Operations on 2026-05-03. The intake covers a rfp bid requirement review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"$25K - $100K: Business led quick-bid, 2 vendor bids required\"\n\nBusiness parameters: case_id=RFPB-2026-0063; project_name=Orchid Compliance Track; applicant_department=Revenue Operations; application_date=2026-05-03; rfp_process_required=true; purchase_amount_usd=100000; purchase_made=true; forecast_cadence=quarterly; purchase_type=new_spend; purchase_frequency=one_time; purchase_purpose=individual_work_use; purchase_category=home_office_equipment.\n\nThis case needs a decision from each of these approval roles: Finance (finance), Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_bdd6dfc8"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_bdd6dfc8",
+      "task_id": "T_a8dfd92d",
+      "author": "SUP",
+      "title": "Final adjudication RFPB-2026-0063",
+      "content": "finance: not_applicable (no FIN rule fires; no card, expense, AOP or forecast facts present; per ENTJ)\nlegal: require_preapproval (LEG-PURCH-0001). E-002 GitLab Legal email does not qualify: no purchase or execution date, no named legal approver, no explicit approval of the purchase or its terms, and it says pre-approval is required prior to execution (per INTP). purchase_made=true suggests the pre-approval may be retroactive.\nprocurement: require_docs (PROC-RFP-0005). The amount is $100,000, within the $25K-$100K band, so a business-led quick-bid applies. Documents required: two vendor bids. PROC-TERMS-0001 is also cited for the contract terms. Procurement's own ruling was not received, so this rests on the controlling policy excerpt and ENTJ's rule references.\nData note: home_office_equipment, individual_work_use and $100k is an unusual combination and should get a data check.",
+      "tick": 7,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 3,
+    "ENTJ": 7,
+    "ESTJ": 7,
+    "INTJ": 9,
+    "INTP": 7,
+    "ENFJ": 8,
+    "INFJ": 8,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 8,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 8,
+    "ISTJ": 8,
+    "ENTP": 9
+  }
+}

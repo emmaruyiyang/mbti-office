@@ -1,0 +1,52 @@
+{
+  "tick": 1,
+  "tasks": [
+    {
+      "id": "T_10db1023",
+      "title": "调研：video understanding agent 目前是怎么做的",
+      "spec": "产出一份能直接给团队看的结构化调研报告，必须覆盖以下四块，缺一块不算完成：\n  A. 主流技术路线有哪几条，各自的核心思路是什么\n  B. 每条路线的代表性工作：名字 + 出处链接 + 一句话做法\n  C. 各路线的权衡：擅长什么、在什么情况下失效、成本如何\n  D. 目前公认没解决的问题有哪些\n要求：事实要有出处，查到的链接要写进报告；不确定的地方要标出来，不要编。\n最终报告用 post_artifact 登记在这个任务下。",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_e0630794"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_e0630794",
+      "task_id": "T_10db1023",
+      "author": "SUP",
+      "title": "调研报告：Video Understanding Agent 目前是怎么做的（技术路线 / 代表工作 / 权衡 / 未解问题）",
+      "content": "# Video Understanding Agent 调研报告\n\n说明：链接都是本轮 web_search 实际查到的。\"一句话做法\"是根据摘要和检索片段写的。凡是没有逐篇读全文就下的判断，都标了【待核实】。成本只做定性比较，没有给出具体数字，以免编造。\n\n## 总览：五条主流路线\n1. 以视频文本化为主的 LLM 推理：先把视频变成 caption 或文字，再交给 LLM 推理\n2. LLM 当控制器，迭代搜帧、取证据（agentic search）\n3. 工具调用和结构化记忆：编程式组合视觉工具，或调用多个专家模型，再加上 memory\n4. 结构化或检索式的视频表示：树、层次聚类、RAG\n5. 端到端 Video-LLM，加长上下文或 token 压缩，再用 RL 加强推理（这一条可以作为 agent 的\"眼睛\"或基线）\n\n另外有两篇综述可以当入口：\n- Agentic Video Understanding: A Survey — https://arxiv.org/html/2609.31713 【arXiv 编号看起来比较新，发表时间和作者待核实】\n- Towards training-free long video understanding: methods, benchmarks, and open challenges（Springer）— https://link.springer.com/article/10.1007/s44336-025-00017-w\n\n---\n## A+B：各路线的核心思路和代表工作\n\n### 路线1：以视频文本化为主的 LLM 推理（caption-then-reason）\n核心思路：用 VLM 把短片段逐段转成文字描述，再由 LLM 汇总这些描述，回答长视频问题。视觉理解和推理就此解耦。\n- **LLoVi**（UNC，EMNLP 2024）https://arxiv.org/abs/2312.17235 ／ https://aclanthology.org/2024.emnlp-main.1209/\n  一句话做法：用短片段 captioner 给 1–几秒的片段密集生成描述，再让 LLM 汇总这些描述并回答长程视频 QA。\n\n### 路线2：LLM 当控制器，迭代检索关键帧（agentic search / 多轮决策）\n核心思路：把视频 QA 建模成\"状态—动作—观测\"的循环。LLM 先粗看，判断信息是否够用；不够就决定再去看哪一段、哪几帧，直到有把握再作答。\n- **VideoAgent（Stanford, ECCV 2024）** https://arxiv.org/abs/2403.10517\n  一句话做法：以 LLM 为 agent，先看少量均匀采样帧的描述；如果自评置信度不够，就用 CLIP 检索补充帧，多轮迭代后作答。用的帧很少。\n- **Deep Video Discovery（Microsoft Research, 2025）** https://arxiv.org/abs/2505.18079 ／ 博客 https://www.microsoft.com/en-us/research/articles/deep-video-discovery-using-agentic-search-to-analyze-long-form-video/\n  一句话做法：先把长视频切段，建成多粒度数据库；推理型 LLM 自主规划，调用全局浏览、片段检索、帧级细查等搜索工具，按\"deep research\"的方式搜证据。\n- **VideoMind（ICLR 2026，据 GitHub 标注）** https://arxiv.org/abs/2503.13444 ／ https://github.com/yeliudev/VideoMind\n  一句话做法：设 Planner / Grounder / Verifier / Answerer 四种角色，它们共用一个底座模型，通过切换 LoRA（Chain-of-LoRA）分工，先做时间定位再推理。\n\n### 路线3：工具调用 + 结构化记忆（tool-use / program / memory）\n核心思路：LLM 不直接\"看\"视频，而是调用检测、跟踪、OCR、VQA 等专家模型，或者生成程序去调用它们。中间结果写进结构化记忆（数据库、符号表），之后再查询。\n- **ViperGPT（Columbia, ICCV 2023）** https://openaccess.thecvf.com/content/ICCV2023/papers/Suris_ViperGPT_Visual_Inference_via_Python_Execution_for_Reasoning_ICCV_2023_paper.pdf\n  一句话做法：代码 LLM 根据问题生成 Python 程序，调用视觉 API（如 VideoSegment、检测、VQA）后执行得到答案。是编程式视觉推理的代表。\n- **VideoAgent: Memory-augmented（ECCV 2024，与上面那篇同名）** https://arxiv.org/abs/2403.11481 ／ 代码 https://github.com/YueFan1014/VideoAgent\n  一句话做法：先离线构建统一记忆，包括时间维的片段描述和以物体跟踪为基础的物体记忆；LLM 再用 caption 检索、片段定位、VQA、数据库查询等工具，在记忆上做时空推理。\n- **DoraemonGPT（ICML 2024 / 曾投 ICLR 2024）** https://arxiv.org/abs/2401.08392 ／ 项目页 https://z-x-yang.github.io/doraemon-gpt/\n  一句话做法：把视频转成符号化的时空记忆（SQL 可查询的表），再用基于 MCTS 的规划器探索多条工具调用路径，求解动态场景问题。【会议归属待核实】\n\n### 路线4：结构化或检索式的视频表示（tree / hierarchy / RAG）\n核心思路：不做线性扫描，而是先为视频建一个可按问题导航的结构（层次聚类树、检索索引），只把相关部分交给 LLM 或 VLM。\n- **VideoTree（UNC, 2024，据称 CVPR 2025）** https://arxiv.org/abs/2405.19209\n  一句话做法：先对帧特征做聚类，再按问题相关性自适应地往下展开成层次树，形成由粗到细的表示，交给 LLM 推理。是 training-free 方法。【会议归属待核实】\n- **Video-RAG** https://arxiv.org/abs/2411.13093\n  一句话做法：training-free、即插即用。把 ASR、OCR、检测等与视觉对齐的辅助文本检索出来，和视频帧一起喂给开源 LVLM。\n- **VideoRAG（HKU & Baidu，据检索摘要）** https://arxiv.org/abs/2502.01549\n  一句话做法：面向\"极长\"视频甚至多视频语料，构建图结构的文本知识和多模态检索，做检索增强生成。【细节待核实】\n\n### 路线5：端到端 Video-LLM（长上下文 / token 压缩 / RL 推理）\n核心思路：视觉编码器直接把视频 token 输入 LLM，靠压缩 token 或拉长上下文来容纳长视频，近期再用 R1 式 RL 加强推理。它常被当作 agent 的感知模块或对比基线。\n- **LLaMA-VID** https://arxiv.org/abs/2311.17043\n  一句话做法：每帧只压成 2 个 token（context token + content token），以此支持小时级视频。\n- **VideoChat-Flash** https://arxiv.org/abs/2501.00574\n  一句话做法：在片段级和视频级做层次化 token 压缩，用于长上下文视频建模。\n- **Video-R1（CUHK MMLab 等）** https://arxiv.org/abs/2503.21776\n  一句话做法：把 DeepSeek-R1 式的规则奖励 RL 用到视频 MLLM 上，并加入时间敏感的奖励设计（T-GRPO），用来增强时序推理。\n- 新趋势：把\"agentic 思考\"内化进单个模型，在推理过程中主动做时间定位和取帧（\"thinking with videos\"）。例如 VideoTemp-o3 https://arxiv.org/html/2602.07801 。它的出发点是：均匀采样经常漏掉关键证据。【该方向尚新，代表作还没有定论】\n\n---\n## C：各路线的权衡\n（下面主要是基于方法机制的分析，不是逐篇实验比较；具体数值请回看原文。）\n\n| 路线 | 擅长 | 典型失效情形 | 成本 |\n|---|---|---|---|\n| 1 caption→LLM | 实现简单、免训练；可以直接用上最强的文本 LLM 做推理；适合叙事、事件级问答 | caption 会丢细节（细小物体、计数、空间关系、精确时刻）；caption 一出错，后面全错；问题和 caption 粒度不匹配 | 要对全视频密集生成 caption，离线成本随时长线性增长；推理阶段较便宜 |\n| 2 迭代搜索 agent | 只看很少的帧，长视频效率高；可解释，有搜索轨迹；能按问题自适应 | 早期判断错了会一直找错地方；依赖 LLM 自评置信度，自评可能不准；对需要全局统计的问题（如\"总共出现几次\"）很弱；多轮调用延迟高 | 要多次调用 LLM 或 VLM，在线延迟和 API 成本高；DVD 一类用推理模型的方案更贵【量级待核实】 |\n| 3 工具 + 记忆 | 能借检测、跟踪拿到精确的物体级、时空信息；可组合、可审计；适合计数、跟踪、属性类问题 | 工具链误差会累积（跟踪丢失、重识别错误）；问题如果超出工具覆盖面就答不了；编程式方法对 API 设计和代码正确性敏感 | 离线建记忆要跑多个专家模型，开销大；工程复杂度最高 |\n| 4 树 / RAG 表示 | 冗余大、需要大海捞针式定位的长视频；免训练；比线性扫描省 token | 聚类或检索粒度不合适时会漏掉关键证据；检索靠文本，对齐不好的视觉细节召回差；跨段的因果推理仍然难 | 要建索引；查询便宜；整体适中 |\n| 5 端到端 Video-LLM | 时延低、一次前向；保留原始视觉信号；短视频和细粒度感知强；RL 可以提升推理 | 上下文和显存的限制使长视频只能稀疏采样或强压缩，导致漏信息；出错时不可解释；幻觉问题 | 训练成本最高（数据 + 算力）；推理成本随帧数增长 |\n\n小结：路线 2、3、4 本质上都是绕开端到端模型的上下文和压缩瓶颈，代价是延迟和误差累积；路线 5 正在吸收 agent 能力（时间定位、主动取帧）。两边在合流（这是我的判断）。\n\n---\n## D：目前公认没解决的问题\n1. **超长视频与流式视频**：小时级到天级的视频、在线或流式场景下，什么时候该回答、相关事件还没发生怎么办（综述 2609.31713 明确提到 streaming 的问题）。\n2. **精确的时间定位与时序 / 因果推理**：LVBench 的相关总结指出，实体跟踪、时间定位、因果推理是明显短板（https://www.emergentmind.com/topics/lvbench-dataset ，二手总结，【建议回看 LVBench 原文】）。\n3. **关键证据漏检**：均匀采样或压缩会漏掉关键帧（VideoTemp-o3 等工作的出发点）；agent 搜索也可能搜错方向，目前缺少可靠的\"信息是否已足够\"判断。\n4. **幻觉与可验证性**：基于 caption 和工具的方法会传播错误，端到端模型会编造细节；怎样让答案附带可核对的时间戳或证据仍是开放问题（VideoMind 设置 Verifier 角色就是针对这一点）。\n5. **效率与成本**：agent 多轮调用延迟高，离线建记忆贵，难以满足实时需求。\n6. **评测**：很多基准是多选 QA，可能被语言先验或单帧\"捷径\"解掉，不足以衡量真正的长程理解；agentic 系统的过程（搜索路径、工具使用）缺少标准评测【属业内常见观点，本轮没有找到单一权威出处，标为待核实】。\n7. **agent 能力与模型能力怎么融合**：工具和外部记忆是外挂好，还是用 RL 内化进模型好，目前没有定论。\n\n---\n## 不确定 / 待补充\n- 2609.31713（综述）和 2602.07801 的 arXiv 编号比较新，作者和录用状态没有核实。\n- 各方法在 EgoSchema、NExT-QA、LVBench、Video-MME 等基准上的具体分数没有写入，以免误引。需要的话下一步补一张对比表。\n- VideoTree、DoraemonGPT 的会议归属来自记忆或检索片段，待核实。",
+      "tick": 1,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 4,
+    "ENTJ": 6,
+    "ESTJ": 6,
+    "INTJ": 6,
+    "INTP": 6,
+    "ENFJ": 6,
+    "INFJ": 6,
+    "ENFP": 6,
+    "INFP": 6,
+    "ESTP": 6,
+    "ESFP": 6,
+    "ISTP": 6,
+    "ISFP": 6,
+    "ESFJ": 6,
+    "ISFJ": 6,
+    "ISTJ": 6,
+    "ENTP": 6
+  }
+}

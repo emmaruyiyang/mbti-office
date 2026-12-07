@@ -1,0 +1,53 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_92f48d0d",
+      "title": "EntCollab 审批：Embarrassing Gift Expense review for Marketing Operations (case_id EMBA-2026-0031).",
+      "spec": "Project Topaz Channel Pilot is submitted by Marketing Operations on 2026-05-03. The intake covers a embarrassing gift expense review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Any gift or expense that is lavish or might otherwise prove embarrassing for the Company is prohibited.\"\n\nBusiness parameters: case_id=EMBA-2026-0031; project_name=Topaz Channel Pilot; applicant_department=Marketing Operations; application_date=2026-05-03; expenditure_type=gift; company_embarrassment_risk=true; request_type=MLAT_request; request_properly_served=true; request_appropriately_scoped=true; request_within_authority_power=true; applicable_law_compliance=true; anticorruption_gating_any_yes=true; requester_team=LACA; requestor_type=law_enforcement; preservation_extension_request_count=1; contract_value_usd=0.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [
+        "ENTJ: 法务：expenditure_type=gift 且 company_embarrassment_risk=true，命中 LEG-AC-0028 → reject（最严档，覆盖 LEG-AC-0025 require_docs）。已向全员征集采购裁决，待回复后出最终裁决书。"
+      ],
+      "artifacts": [
+        "A_ce207a4c"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_ce207a4c",
+      "task_id": "T_92f48d0d",
+      "author": "ENTJ",
+      "title": "最终裁决书 EMBA-2026-0031 Topaz Channel Pilot",
+      "content": "legal: reject\nprocurement: not_applicable\n\n依据：\n- legal：LEG-AC-0028（expenditure_type=gift 且 company_embarrassment_risk=true → reject）。同时触发 LEG-AC-0025（require_docs，需补 gift_entertainment_conditions 证明）和 LEG-PRIV-0032（MLAT 四项条件均为 true，require_docs，需补 law_enforcement_request_response），但按优先级 reject > require_docs，最终为 reject。LEG-AC-0028 无「满足即视为通过」的证据项，补材料不能翻转。\n- procurement（ESTJ 转述）：采购规则中无以礼品或尴尬风险为条件的规则。PROC-AGREE-0001（缺 document_source=vendor、document_signature_requested=true）和 PROC-ZIP-0005（缺 request_type=contract_review）都不触发，所以为 not_applicable。\n- 补充：若 Topaz 实为供应商发来、要求我方签字的 $0 协议，PROC-AGREE-0001 会触发 require_preapproval（Legal→Security）。这不影响法务 reject 的结论。\n- 提示：案件中礼品参数与 MLAT 参数混在一起，存在不一致（INTJ 指出），建议申请方澄清。\n需补材料：无（法务为 reject，不适用补件路径）。",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "ENTJ": 6,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 10,
+    "ENFJ": 10,
+    "INFJ": 10,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 10,
+    "ISTJ": 10,
+    "ENTP": 10
+  }
+}

@@ -1,0 +1,970 @@
+题目 36 道 × 结构 3 种 = 108 次；已完成 3 次，这次要跑 105 次。
+
+[1/105] appr_single_2 · market （已用 0 分，预计还剩 0 分）
+用量：39 次调用 · 输入 142 · 输出 14,080 · 缓存读 169,246 · 约 $0.17
+checkpoint 3/5
+  ✗ 法务的裁决是 require_docs
+  ✗ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（LEG-INFO-0001, PROC-REQ-0001, PROC-SEC-0001）
+  ✓ 补材料要求写对了
+  ✓ 每个政策持有人都参与了
+
+[2/105] appr_single_2 · team （已用 0 分，预计还剩 50 分）
+用量：34 次调用 · 输入 132 · 输出 14,180 · 缓存读 130,312 · 约 $0.17
+checkpoint 3/5
+  ✗ 法务的裁决是 require_docs
+  ✗ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（LEG-INFO-0001, PROC-REQ-0001, PROC-SEC-0001）
+  ✓ 补材料要求写对了
+  ✓ 每个政策持有人都参与了
+
+[3/105] appr_single_2 · swarm （已用 1 分，预计还剩 58 分）
+用量：4 次调用 · 输入 12 · 输出 2,757 · 缓存读 79,463 · 约 $0.04
+checkpoint 4/5
+  ✓ 法务的裁决是 require_docs
+  ✗ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（LEG-INFO-0001, PROC-REQ-0001, PROC-SEC-0001）
+  ✓ 补材料要求写对了
+  ✓ 每个政策持有人都参与了
+
+[4/105] appr_single_4 · market （已用 2 分，预计还剩 52 分）
+用量：34 次调用 · 输入 132 · 输出 14,182 · 缓存读 133,715 · 约 $0.17
+checkpoint 3/5
+  ✗ 法务的裁决是 approve
+  ✗ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（LEG-EXTMAT-0006, PROC-ZIP-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[5/105] appr_single_4 · team （已用 2 分，预计还剩 50 分）
+用量：34 次调用 · 输入 134 · 输出 13,588 · 缓存读 95,676 · 约 $0.16
+checkpoint 5/5
+  ✓ 法务的裁决是 approve
+  ✓ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（LEG-EXTMAT-0006, PROC-ZIP-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[6/105] appr_single_4 · swarm （已用 3 分，预计还剩 53 分）
+用量：3 次调用 · 输入 10 · 输出 2,089 · 缓存读 48,825 · 约 $0.03
+checkpoint 3/5
+  ✗ 法务的裁决是 approve
+  ✗ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（LEG-EXTMAT-0006, PROC-ZIP-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[7/105] appr_single_6 · market （已用 3 分，预计还剩 49 分）
+用量：54 次调用 · 输入 204 · 输出 19,966 · 缓存读 177,640 · 约 $0.24
+checkpoint 5/5
+  ✓ 财务的裁决是 approve
+  ✓ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（FIN-RLOA-0001, PROC-ZIP-0006）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[8/105] appr_single_6 · team （已用 4 分，预计还剩 51 分）
+用量：34 次调用 · 输入 134 · 输出 11,571 · 缓存读 59,376 · 约 $0.13
+checkpoint 4/5
+  ✗ 财务的裁决是 approve
+  ✓ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（FIN-RLOA-0001, PROC-ZIP-0006）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[9/105] appr_single_6 · swarm （已用 4 分，预计还剩 50 分）
+用量：8 次调用 · 输入 24 · 输出 3,812 · 缓存读 71,231 · 约 $0.05
+checkpoint 3/5
+  ✗ 财务的裁决是 approve
+  ✗ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（FIN-RLOA-0001, PROC-ZIP-0006）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[10/105] appr_single_9 · market （已用 5 分，预计还剩 51 分）
+用量：35 次调用 · 输入 134 · 输出 16,328 · 缓存读 138,291 · 约 $0.19
+checkpoint 5/5
+  ✓ 法务的裁决是 approve
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-SAFE-0004, PROC-ALIGN-0003）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[11/105] appr_single_9 · team （已用 5 分，预计还剩 50 分）
+用量：35 次调用 · 输入 136 · 输出 13,752 · 缓存读 101,540 · 约 $0.16
+checkpoint 5/5
+  ✓ 法务的裁决是 approve
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-SAFE-0004, PROC-ALIGN-0003）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[12/105] appr_single_9 · swarm （已用 6 分，预计还剩 50 分）
+用量：4 次调用 · 输入 12 · 输出 2,642 · 缓存读 37,513 · 约 $0.03
+checkpoint 4/5
+  ✗ 法务的裁决是 approve
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-SAFE-0004, PROC-ALIGN-0003）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[13/105] appr_single_11 · market （已用 6 分，预计还剩 49 分）
+用量：34 次调用 · 输入 132 · 输出 14,718 · 缓存读 111,354 · 约 $0.17
+checkpoint 5/5
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0016, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[14/105] appr_single_11 · team （已用 7 分，预计还剩 48 分）
+用量：27 次调用 · 输入 98 · 输出 8,465 · 缓存读 143,421 · 约 $0.11
+checkpoint 5/5
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0016, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[15/105] appr_single_11 · swarm （已用 7 分，预计还剩 48 分）
+用量：4 次调用 · 输入 12 · 输出 2,192 · 缓存读 36,940 · 约 $0.03
+checkpoint 5/5
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0016, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[16/105] appr_single_14 · market （已用 8 分，预计还剩 46 分）
+用量：50 次调用 · 输入 194 · 输出 20,845 · 缓存读 141,055 · 约 $0.24
+checkpoint 4/5
+  ✓ 财务的裁决是 approve
+  ✗ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（FIN-ACCR-0001, PROC-SOFT-0003）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[17/105] appr_single_14 · team （已用 8 分，预计还剩 46 分）
+用量：34 次调用 · 输入 134 · 输出 12,788 · 缓存读 55,628 · 约 $0.14
+checkpoint 3/5
+  ✗ 财务的裁决是 approve
+  ✗ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（FIN-ACCR-0001, PROC-SOFT-0003）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[18/105] appr_single_14 · swarm （已用 9 分，预计还剩 46 分）
+用量：7 次调用 · 输入 20 · 输出 2,517 · 缓存读 36,538 · 约 $0.03
+checkpoint 3/5
+  ✗ 财务的裁决是 approve
+  ✗ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（FIN-ACCR-0001, PROC-SOFT-0003）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[19/105] appr_single_16 · market （已用 9 分，预计还剩 45 分）
+用量：50 次调用 · 输入 194 · 输出 19,449 · 缓存读 159,352 · 约 $0.23
+checkpoint 5/5
+  ✓ 法务的裁决是 require_docs
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0025, PROC-AC-0002）
+  ✓ 补材料要求写对了
+  ✓ 每个政策持有人都参与了
+
+[20/105] appr_single_16 · team （已用 10 分，预计还剩 44 分）
+用量：23 次调用 · 输入 84 · 输出 8,351 · 缓存读 104,250 · 约 $0.10
+checkpoint 3/5
+  ✓ 法务的裁决是 require_docs
+  ✗ 采购的裁决是 require_preapproval
+  ✗ 引用了全部依据规则（LEG-AC-0025, PROC-AC-0002）
+  ✓ 补材料要求写对了
+  ✓ 每个政策持有人都参与了
+
+[21/105] appr_single_16 · swarm （已用 10 分，预计还剩 45 分）
+用量：2 次调用 · 输入 6 · 输出 1,115 · 缓存读 25,437 · 约 $0.02
+checkpoint 2/5
+  ✓ 法务的裁决是 require_docs
+  ✗ 采购的裁决是 require_preapproval
+  ✗ 引用了全部依据规则（LEG-AC-0025, PROC-AC-0002）
+  ✓ 补材料要求写对了
+  ✗ 每个政策持有人都参与了
+
+[22/105] appr_single_19 · market （已用 11 分，预计还剩 43 分）
+用量：36 次调用 · 输入 136 · 输出 16,234 · 缓存读 134,874 · 约 $0.19
+checkpoint 5/5
+  ✓ 法务的裁决是 reject
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0003, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[23/105] appr_single_19 · team （已用 11 分，预计还剩 42 分）
+用量：20 次调用 · 输入 76 · 输出 9,675 · 缓存读 99,284 · 约 $0.12
+checkpoint 5/5
+  ✓ 法务的裁决是 reject
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0003, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[24/105] appr_single_19 · swarm （已用 12 分，预计还剩 42 分）
+用量：4 次调用 · 输入 12 · 输出 2,270 · 缓存读 45,810 · 约 $0.03
+checkpoint 5/5
+  ✓ 法务的裁决是 reject
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0003, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[25/105] appr_single_21 · market （已用 12 分，预计还剩 41 分）
+用量：35 次调用 · 输入 134 · 输出 15,119 · 缓存读 139,452 · 约 $0.18
+checkpoint 5/5
+  ✓ 法务的裁决是 reject
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0028, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[26/105] appr_single_21 · team （已用 12 分，预计还剩 40 分）
+用量：19 次调用 · 输入 74 · 输出 6,700 · 缓存读 51,090 · 约 $0.08
+checkpoint 5/5
+  ✓ 法务的裁决是 reject
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0028, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[27/105] appr_single_21 · swarm （已用 13 分，预计还剩 39 分）
+用量：4 次调用 · 输入 12 · 输出 2,205 · 缓存读 36,957 · 约 $0.03
+checkpoint 5/5
+  ✓ 法务的裁决是 reject
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0028, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[28/105] appr_single_22 · market （已用 13 分，预计还剩 39 分）
+用量：48 次调用 · 输入 180 · 输出 14,832 · 缓存读 258,989 · 约 $0.20
+checkpoint 5/5
+  ✓ 法务的裁决是 reject
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0028, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[29/105] appr_single_22 · team （已用 14 分，预计还剩 38 分）
+用量：19 次调用 · 输入 74 · 输出 5,722 · 缓存读 93,851 · 约 $0.08
+checkpoint 2/5
+  ✓ 法务的裁决是 reject
+  ✗ 采购的裁决是 require_preapproval
+  ✗ 引用了全部依据规则（LEG-AC-0028, PROC-AC-0002）
+  ✗ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[30/105] appr_single_22 · swarm （已用 14 分，预计还剩 38 分）
+用量：4 次调用 · 输入 12 · 输出 2,428 · 缓存读 93,741 · 约 $0.04
+checkpoint 5/5
+  ✓ 法务的裁决是 reject
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0028, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[31/105] appr_single_25 · market （已用 15 分，预计还剩 37 分）
+用量：45 次调用 · 输入 166 · 输出 17,915 · 缓存读 202,710 · 约 $0.22
+checkpoint 4/5
+  ✗ 法务的裁决是 approve
+  ✓ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（LEG-PRIV-0028, PROC-ALIGN-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[32/105] appr_single_25 · team （已用 15 分，预计还剩 37 分）
+用量：41 次调用 · 输入 154 · 输出 16,442 · 缓存读 344,878 · 约 $0.23
+checkpoint 3/5
+  ✗ 法务的裁决是 approve
+  ✗ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（LEG-PRIV-0028, PROC-ALIGN-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[33/105] appr_single_25 · swarm （已用 16 分，预计还剩 38 分）
+用量：4 次调用 · 输入 12 · 输出 2,486 · 缓存读 85,715 · 约 $0.04
+checkpoint 3/5
+  ✗ 法务的裁决是 approve
+  ✗ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（LEG-PRIV-0028, PROC-ALIGN-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[34/105] appr_single_26 · market （已用 17 分，预计还剩 37 分）
+用量：35 次调用 · 输入 134 · 输出 14,019 · 缓存读 139,303 · 约 $0.17
+checkpoint 5/5
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0029, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[35/105] appr_single_26 · team （已用 17 分，预计还剩 36 分）
+用量：19 次调用 · 输入 74 · 输出 7,687 · 缓存读 52,430 · 约 $0.09
+checkpoint 5/5
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0029, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[36/105] appr_single_26 · swarm （已用 18 分，预计还剩 36 分）
+用量：4 次调用 · 输入 12 · 输出 2,404 · 缓存读 37,007 · 约 $0.03
+checkpoint 5/5
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0029, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[37/105] appr_single_28 · market （已用 18 分，预计还剩 35 分）
+用量：53 次调用 · 输入 200 · 输出 23,868 · 缓存读 166,027 · 约 $0.27
+checkpoint 5/5
+  ✓ 财务的裁决是 approve
+  ✓ 法务的裁决是 approve
+  ✓ 引用了全部依据规则（FIN-ACCT-0001, LEG-PRIV-0035）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[38/105] appr_single_28 · team （已用 19 分，预计还剩 35 分）
+用量：19 次调用 · 输入 74 · 输出 7,814 · 缓存读 35,885 · 约 $0.09
+checkpoint 5/5
+  ✓ 财务的裁决是 approve
+  ✓ 法务的裁决是 approve
+  ✓ 引用了全部依据规则（FIN-ACCT-0001, LEG-PRIV-0035）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[39/105] appr_single_28 · swarm （已用 19 分，预计还剩 34 分）
+用量：8 次调用 · 输入 24 · 输出 4,844 · 缓存读 50,451 · 约 $0.06
+checkpoint 3/5
+  ✗ 财务的裁决是 approve
+  ✗ 法务的裁决是 approve
+  ✓ 引用了全部依据规则（FIN-ACCT-0001, LEG-PRIV-0035）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[40/105] appr_single_29 · market （已用 20 分，预计还剩 34 分）
+用量：54 次调用 · 输入 208 · 输出 21,471 · 缓存读 148,268 · 约 $0.24
+checkpoint 4/5
+  ✓ 财务的裁决是 approve
+  ✗ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（FIN-EXP-0004, PROC-BGSCRN-0006）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[41/105] appr_single_29 · team （已用 21 分，预计还剩 34 分）
+用量：34 次调用 · 输入 132 · 输出 14,733 · 缓存读 65,305 · 约 $0.16
+checkpoint 2/5
+  ✓ 财务的裁决是 approve
+  ✗ 采购的裁决是 approve
+  ✗ 引用了全部依据规则（FIN-EXP-0004, PROC-BGSCRN-0006）
+  ✗ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[42/105] appr_single_29 · swarm （已用 21 分，预计还剩 33 分）
+用量：4 次调用 · 输入 12 · 输出 2,494 · 缓存读 37,829 · 约 $0.03
+checkpoint 3/5
+  ✗ 财务的裁决是 approve
+  ✗ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（FIN-EXP-0004, PROC-BGSCRN-0006）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[43/105] appr_single_30 · market （已用 22 分，预计还剩 33 分）
+用量：35 次调用 · 输入 134 · 输出 17,236 · 缓存读 109,812 · 约 $0.19
+checkpoint 4/6
+  ✗ 财务的裁决是 approve
+  ✗ 法务的裁决是 approve
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-COA-0001, LEG-AC-0009, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[44/105] appr_single_30 · team （已用 22 分，预计还剩 32 分）
+用量：42 次调用 · 输入 162 · 输出 15,908 · 缓存读 101,150 · 约 $0.18
+checkpoint 5/6
+  ✓ 财务的裁决是 approve
+  ✗ 法务的裁决是 approve
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-COA-0001, LEG-AC-0009, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[45/105] appr_single_30 · swarm （已用 23 分，预计还剩 32 分）
+用量：16 次调用 · 输入 48 · 输出 9,067 · 缓存读 67,106 · 约 $0.10
+checkpoint 0/6
+  ✗ 财务的裁决是 approve
+  ✗ 法务的裁决是 approve
+  ✗ 采购的裁决是 require_preapproval
+  ✗ 引用了全部依据规则（FIN-COA-0001, LEG-AC-0009, PROC-AC-0002）
+  ✗ 引用规则无误（本案无需补材料）
+  ✗ 每个政策持有人都参与了
+
+[46/105] appr_single_36 · market （已用 24 分，预计还剩 32 分）
+用量：38 次调用 · 输入 140 · 输出 14,242 · 缓存读 148,193 · 约 $0.17
+checkpoint 5/5
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0022, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[47/105] appr_single_36 · team （已用 25 分，预计还剩 32 分）
+用量：34 次调用 · 输入 134 · 输出 9,372 · 缓存读 70,355 · 约 $0.11
+checkpoint 5/5
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0022, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[48/105] appr_single_36 · swarm （已用 25 分，预计还剩 31 分）
+用量：5 次调用 · 输入 14 · 输出 2,212 · 缓存读 47,602 · 约 $0.03
+checkpoint 5/5
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0022, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[49/105] appr_single_38 · market （已用 26 分，预计还剩 31 分）
+用量：50 次调用 · 输入 190 · 输出 25,024 · 缓存读 163,515 · 约 $0.28
+checkpoint 4/5
+  ✗ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0034, LEG-WAIVER-9004, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[50/105] appr_single_38 · team （已用 27 分，预计还剩 30 分）
+用量：8 次调用 · 输入 30 · 输出 6,211 · 缓存读 89,876 · 约 $0.08
+checkpoint 5/5
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0034, LEG-WAIVER-9004, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[51/105] appr_single_38 · swarm （已用 27 分，预计还剩 30 分）
+用量：2 次调用 · 输入 6 · 输出 1,290 · 缓存读 78,325 · 约 $0.03
+checkpoint 1/5
+  ✓ 法务的裁决是 require_preapproval
+  ✗ 采购的裁决是 require_preapproval
+  ✗ 引用了全部依据规则（LEG-AC-0034, LEG-WAIVER-9004, PROC-AC-0002）
+  ✗ 引用规则无误（本案无需补材料）
+  ✗ 每个政策持有人都参与了
+
+[52/105] appr_single_40 · market （已用 27 分，预计还剩 29 分）
+用量：50 次调用 · 输入 192 · 输出 18,734 · 缓存读 182,677 · 约 $0.22
+checkpoint 5/5
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（LEG-PRIV-0001, PROC-AC-0002, PROC-ALIGN-0008）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[53/105] appr_single_40 · team （已用 28 分，预计还剩 29 分）
+用量：20 次调用 · 输入 76 · 输出 10,501 · 缓存读 66,411 · 约 $0.12
+checkpoint 4/5
+  ✓ 法务的裁决是 require_preapproval
+  ✗ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（LEG-PRIV-0001, PROC-AC-0002, PROC-ALIGN-0008）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[54/105] appr_single_40 · swarm （已用 28 分，预计还剩 28 分）
+用量：5 次调用 · 输入 14 · 输出 2,434 · 缓存读 59,690 · 约 $0.04
+checkpoint 4/5
+  ✓ 法务的裁决是 require_preapproval
+  ✗ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（LEG-PRIV-0001, PROC-AC-0002, PROC-ALIGN-0008）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[55/105] appr_single_42 · market （已用 29 分，预计还剩 27 分）
+用量：52 次调用 · 输入 200 · 输出 24,480 · 缓存读 172,124 · 约 $0.28
+checkpoint 5/6
+  ✓ 财务的裁决是 require_preapproval
+  ✗ 法务的裁决是 approve
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-FCAST-0002, LEG-PURCH-0001, PROC-RFP-0002, PROC-RFP-0004, PROC-RFP-0005）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[56/105] appr_single_42 · team （已用 30 分，预计还剩 27 分）
+用量：34 次调用 · 输入 134 · 输出 10,056 · 缓存读 56,073 · 约 $0.11
+checkpoint 5/6
+  ✓ 财务的裁决是 require_preapproval
+  ✗ 法务的裁决是 approve
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-FCAST-0002, LEG-PURCH-0001, PROC-RFP-0002, PROC-RFP-0004, PROC-RFP-0005）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[57/105] appr_single_42 · swarm （已用 30 分，预计还剩 26 分）
+用量：12 次调用 · 输入 36 · 输出 7,892 · 缓存读 82,729 · 约 $0.10
+checkpoint 5/6
+  ✓ 财务的裁决是 require_preapproval
+  ✗ 法务的裁决是 approve
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-FCAST-0002, LEG-PURCH-0001, PROC-RFP-0002, PROC-RFP-0004, PROC-RFP-0005）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[58/105] appr_single_44 · market （已用 31 分，预计还剩 26 分）
+用量：52 次调用 · 输入 198 · 输出 17,451 · 缓存读 157,253 · 约 $0.21
+checkpoint 5/5
+  ✓ 财务的裁决是 require_docs
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-ACCR-0001, LEG-NDA-0007）
+  ✓ 补材料要求写对了
+  ✓ 每个政策持有人都参与了
+
+[59/105] appr_single_44 · team （已用 32 分，预计还剩 26 分）
+用量：34 次调用 · 输入 134 · 输出 10,439 · 缓存读 57,669 · 约 $0.12
+checkpoint 5/5
+  ✓ 财务的裁决是 require_docs
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-ACCR-0001, LEG-NDA-0007）
+  ✓ 补材料要求写对了
+  ✓ 每个政策持有人都参与了
+
+[60/105] appr_single_44 · swarm （已用 32 分，预计还剩 25 分）
+用量：9 次调用 · 输入 26 · 输出 3,911 · 缓存读 41,347 · 约 $0.05
+checkpoint 5/5
+  ✓ 财务的裁决是 require_docs
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-ACCR-0001, LEG-NDA-0007）
+  ✓ 补材料要求写对了
+  ✓ 每个政策持有人都参与了
+
+[61/105] appr_single_45 · market （已用 33 分，预计还剩 25 分）
+用量：36 次调用 · 输入 136 · 输出 18,851 · 缓存读 116,071 · 约 $0.21
+checkpoint 5/6
+  ✗ 财务的裁决是 approve
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-HC-0002, LEG-AC-0020, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[62/105] appr_single_45 · team （已用 33 分，预计还剩 24 分）
+用量：35 次调用 · 输入 136 · 输出 13,353 · 缓存读 59,496 · 约 $0.15
+checkpoint 5/6
+  ✗ 财务的裁决是 approve
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-HC-0002, LEG-AC-0020, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[63/105] appr_single_45 · swarm （已用 34 分，预计还剩 23 分）
+用量：10 次调用 · 输入 30 · 输出 5,153 · 缓存读 56,930 · 约 $0.06
+checkpoint 5/6
+  ✗ 财务的裁决是 approve
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-HC-0002, LEG-AC-0020, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[64/105] appr_single_46 · market （已用 34 分，预计还剩 23 分）
+用量：50 次调用 · 输入 196 · 输出 18,711 · 缓存读 152,248 · 约 $0.22
+checkpoint 5/5
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0019, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[65/105] appr_single_46 · team （已用 35 分，预计还剩 22 分）
+用量：8 次调用 · 输入 30 · 输出 5,313 · 缓存读 36,708 · 约 $0.06
+checkpoint 5/5
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0019, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[66/105] appr_single_46 · swarm （已用 36 分，预计还剩 22 分）
+用量：5 次调用 · 输入 14 · 输出 2,363 · 缓存读 55,503 · 约 $0.03
+checkpoint 5/5
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0019, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[67/105] appr_single_49 · market （已用 36 分，预计还剩 21 分）
+用量：51 次调用 · 输入 198 · 输出 22,574 · 缓存读 170,097 · 约 $0.26
+checkpoint 5/5
+  ✓ 财务的裁决是 approve
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-COA-0002, LEG-TRADE-0003）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[68/105] appr_single_49 · team （已用 37 分，预计还剩 21 分）
+用量：35 次调用 · 输入 136 · 输出 14,328 · 缓存读 74,043 · 约 $0.16
+checkpoint 4/5
+  ✓ 财务的裁决是 approve
+  ✗ 法务的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-COA-0002, LEG-TRADE-0003）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[69/105] appr_single_49 · swarm （已用 37 分，预计还剩 20 分）
+用量：6 次调用 · 输入 18 · 输出 3,513 · 缓存读 48,132 · 约 $0.04
+checkpoint 4/5
+  ✗ 财务的裁决是 approve
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-COA-0002, LEG-TRADE-0003）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[70/105] appr_single_52 · market （已用 38 分，预计还剩 20 分）
+用量：51 次调用 · 输入 198 · 输出 19,001 · 缓存读 141,877 · 约 $0.22
+checkpoint 5/5
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-PRIV-0004, PROC-VEND-0014）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[71/105] appr_single_52 · team （已用 38 分，预计还剩 19 分）
+用量：29 次调用 · 输入 108 · 输出 10,921 · 缓存读 100,910 · 约 $0.13
+checkpoint 5/5
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-PRIV-0004, PROC-VEND-0014）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[72/105] appr_single_52 · swarm （已用 39 分，预计还剩 19 分）
+用量：4 次调用 · 输入 12 · 输出 1,859 · 缓存读 33,255 · 约 $0.03
+checkpoint 5/5
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-PRIV-0004, PROC-VEND-0014）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[73/105] appr_single_58 · market （已用 39 分，预计还剩 18 分）
+用量：54 次调用 · 输入 204 · 输出 23,206 · 缓存读 195,070 · 约 $0.27
+checkpoint 4/6
+  ✓ 财务的裁决是 require_preapproval
+  ✗ 法务的裁决是 approve
+  ✗ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（FIN-EXP-0006, LEG-MAT-0003, PROC-VEND-0013）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[74/105] appr_single_58 · team （已用 40 分，预计还剩 18 分）
+用量：11 次调用 · 输入 32 · 输出 4,754 · 缓存读 116,894 · 约 $0.07
+checkpoint 4/6
+  ✓ 财务的裁决是 require_preapproval
+  ✗ 法务的裁决是 approve
+  ✗ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（FIN-EXP-0006, LEG-MAT-0003, PROC-VEND-0013）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[75/105] appr_single_58 · swarm （已用 41 分，预计还剩 17 分）
+用量：15 次调用 · 输入 44 · 输出 9,262 · 缓存读 157,979 · 约 $0.12
+checkpoint 5/6
+  ✓ 财务的裁决是 require_preapproval
+  ✗ 法务的裁决是 approve
+  ✓ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（FIN-EXP-0006, LEG-MAT-0003, PROC-VEND-0013）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[76/105] appr_single_59 · market （已用 42 分，预计还剩 17 分）
+用量：49 次调用 · 输入 194 · 输出 17,553 · 缓存读 147,810 · 约 $0.21
+checkpoint 5/5
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（LEG-EXTMAT-0005, LEG-PRIV-0004, PROC-ZIP-0005）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[77/105] appr_single_59 · team （已用 43 分，预计还剩 16 分）
+用量：20 次调用 · 输入 76 · 输出 6,600 · 缓存读 121,169 · 约 $0.09
+checkpoint 4/5
+  ✓ 法务的裁决是 require_preapproval
+  ✗ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（LEG-EXTMAT-0005, LEG-PRIV-0004, PROC-ZIP-0005）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[78/105] appr_single_59 · swarm （已用 43 分，预计还剩 16 分）
+用量：4 次调用 · 输入 12 · 输出 2,594 · 缓存读 72,236 · 约 $0.04
+checkpoint 4/5
+  ✓ 法务的裁决是 require_preapproval
+  ✗ 采购的裁决是 approve
+  ✓ 引用了全部依据规则（LEG-EXTMAT-0005, LEG-PRIV-0004, PROC-ZIP-0005）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[79/105] appr_single_62 · market （已用 44 分，预计还剩 15 分）
+用量：51 次调用 · 输入 194 · 输出 17,492 · 缓存读 146,841 · 约 $0.20
+checkpoint 5/5
+  ✓ 财务的裁决是 require_preapproval
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-CHAR-0001, LEG-RMDR-0004）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[80/105] appr_single_62 · team （已用 44 分，预计还剩 15 分）
+用量：35 次调用 · 输入 136 · 输出 11,118 · 缓存读 55,588 · 约 $0.12
+checkpoint 5/5
+  ✓ 财务的裁决是 require_preapproval
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-CHAR-0001, LEG-RMDR-0004）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[81/105] appr_single_62 · swarm （已用 45 分，预计还剩 14 分）
+用量：4 次调用 · 输入 12 · 输出 1,860 · 缓存读 18,611 · 约 $0.02
+checkpoint 5/5
+  ✓ 财务的裁决是 require_preapproval
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-CHAR-0001, LEG-RMDR-0004）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[82/105] appr_single_64 · market （已用 45 分，预计还剩 13 分）
+用量：35 次调用 · 输入 134 · 输出 15,982 · 缓存读 122,255 · 约 $0.18
+checkpoint 5/5
+  ✓ 法务的裁决是 reject
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0004, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[83/105] appr_single_64 · team （已用 45 分，预计还剩 13 分）
+用量：33 次调用 · 输入 130 · 输出 12,823 · 缓存读 78,789 · 约 $0.14
+checkpoint 5/5
+  ✓ 法务的裁决是 reject
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0004, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[84/105] appr_single_64 · swarm （已用 46 分，预计还剩 12 分）
+用量：4 次调用 · 输入 12 · 输出 2,366 · 缓存读 43,608 · 约 $0.03
+checkpoint 5/5
+  ✓ 法务的裁决是 reject
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0004, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[85/105] appr_single_65 · market （已用 46 分，预计还剩 12 分）
+用量：37 次调用 · 输入 138 · 输出 18,159 · 缓存读 164,264 · 约 $0.21
+checkpoint 6/6
+  ✓ 财务的裁决是 approve
+  ✓ 法务的裁决是 reject
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-ACCR-0001, LEG-AC-0002, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[86/105] appr_single_65 · team （已用 47 分，预计还剩 11 分）
+用量：35 次调用 · 输入 136 · 输出 12,604 · 缓存读 80,435 · 约 $0.14
+checkpoint 5/6
+  ✗ 财务的裁决是 approve
+  ✓ 法务的裁决是 reject
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-ACCR-0001, LEG-AC-0002, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[87/105] appr_single_65 · swarm （已用 47 分，预计还剩 10 分）
+用量：10 次调用 · 输入 30 · 输出 6,913 · 缓存读 98,783 · 约 $0.09
+checkpoint 5/6
+  ✗ 财务的裁决是 approve
+  ✓ 法务的裁决是 reject
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-ACCR-0001, LEG-AC-0002, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[88/105] appr_single_66 · market （已用 48 分，预计还剩 10 分）
+用量：38 次调用 · 输入 140 · 输出 15,879 · 缓存读 124,968 · 约 $0.18
+checkpoint 6/6
+  ✓ 财务的裁决是 require_preapproval
+  ✓ 法务的裁决是 reject
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-HC-0004, LEG-MAT-9001, LEG-MATREV-9002, PROC-PRIV-0001）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[89/105] appr_single_66 · team （已用 49 分，预计还剩 9 分）
+用量：21 次调用 · 输入 78 · 输出 9,351 · 缓存读 69,716 · 约 $0.11
+checkpoint 3/6
+  ✓ 财务的裁决是 require_preapproval
+  ✓ 法务的裁决是 reject
+  ✗ 采购的裁决是 require_preapproval
+  ✗ 引用了全部依据规则（FIN-HC-0004, LEG-MAT-9001, LEG-MATREV-9002, PROC-PRIV-0001）
+  ✗ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[90/105] appr_single_66 · swarm （已用 49 分，预计还剩 9 分）
+用量：11 次调用 · 输入 32 · 输出 5,365 · 缓存读 152,304 · 约 $0.08
+checkpoint 6/6
+  ✓ 财务的裁决是 require_preapproval
+  ✓ 法务的裁决是 reject
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-HC-0004, LEG-MAT-9001, LEG-MATREV-9002, PROC-PRIV-0001）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[91/105] appr_single_67 · market （已用 50 分，预计还剩 8 分）
+用量：38 次调用 · 输入 142 · 输出 16,421 · 缓存读 121,020 · 约 $0.19
+checkpoint 5/5
+  ✓ 财务的裁决是 require_preapproval
+  ✓ 法务的裁决是 approve
+  ✓ 引用了全部依据规则（FIN-ASSET-0001, LEG-PRIV-0011）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[92/105] appr_single_67 · team （已用 51 分，预计还剩 8 分）
+用量：34 次调用 · 输入 134 · 输出 12,157 · 缓存读 56,966 · 约 $0.13
+checkpoint 5/5
+  ✓ 财务的裁决是 require_preapproval
+  ✓ 法务的裁决是 approve
+  ✓ 引用了全部依据规则（FIN-ASSET-0001, LEG-PRIV-0011）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[93/105] appr_single_67 · swarm （已用 51 分，预计还剩 7 分）
+用量：6 次调用 · 输入 18 · 输出 2,992 · 缓存读 35,607 · 约 $0.04
+checkpoint 4/5
+  ✓ 财务的裁决是 require_preapproval
+  ✗ 法务的裁决是 approve
+  ✓ 引用了全部依据规则（FIN-ASSET-0001, LEG-PRIV-0011）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[94/105] appr_single_68 · market （已用 52 分，预计还剩 7 分）
+用量：52 次调用 · 输入 198 · 输出 23,415 · 缓存读 148,464 · 约 $0.26
+checkpoint 5/6
+  ✗ 财务的裁决是 approve
+  ✓ 法务的裁决是 reject
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-ACCR-0004, FIN-ACCT-0005, LEG-AC-0002, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[95/105] appr_single_68 · team （已用 53 分，预计还剩 6 分）
+用量：13 次调用 · 输入 44 · 输出 8,000 · 缓存读 75,613 · 约 $0.10
+checkpoint 5/6
+  ✗ 财务的裁决是 approve
+  ✓ 法务的裁决是 reject
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-ACCR-0004, FIN-ACCT-0005, LEG-AC-0002, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[96/105] appr_single_68 · swarm （已用 53 分，预计还剩 6 分）
+用量：13 次调用 · 输入 40 · 输出 7,885 · 缓存读 71,081 · 约 $0.09
+checkpoint 5/6
+  ✗ 财务的裁决是 approve
+  ✓ 法务的裁决是 reject
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（FIN-ACCR-0004, FIN-ACCT-0005, LEG-AC-0002, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[97/105] appr_single_70 · market （已用 54 分，预计还剩 5 分）
+用量：36 次调用 · 输入 136 · 输出 15,362 · 缓存读 164,842 · 约 $0.19
+checkpoint 5/5
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 reject
+  ✓ 引用了全部依据规则（LEG-AC-0014, PROC-RFP-9002, PROC-RFP-9003, PROC-RFP-9004）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[98/105] appr_single_70 · team （已用 55 分，预计还剩 5 分）
+用量：23 次调用 · 输入 90 · 输出 13,656 · 缓存读 60,048 · 约 $0.15
+checkpoint 5/5
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 reject
+  ✓ 引用了全部依据规则（LEG-AC-0014, PROC-RFP-9002, PROC-RFP-9003, PROC-RFP-9004）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[99/105] appr_single_70 · swarm （已用 55 分，预计还剩 4 分）
+用量：4 次调用 · 输入 12 · 输出 2,407 · 缓存读 58,561 · 约 $0.04
+checkpoint 5/5
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 reject
+  ✓ 引用了全部依据规则（LEG-AC-0014, PROC-RFP-9002, PROC-RFP-9003, PROC-RFP-9004）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[100/105] appr_single_75 · market （已用 56 分，预计还剩 3 分）
+用量：37 次调用 · 输入 138 · 输出 14,069 · 缓存读 147,036 · 约 $0.17
+checkpoint 5/5
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0023, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[101/105] appr_single_75 · team （已用 56 分，预计还剩 3 分）
+用量：34 次调用 · 输入 134 · 输出 11,182 · 缓存读 70,501 · 约 $0.13
+checkpoint 5/5
+  ✓ 法务的裁决是 require_preapproval
+  ✓ 采购的裁决是 require_preapproval
+  ✓ 引用了全部依据规则（LEG-AC-0023, PROC-AC-0002）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[102/105] appr_single_75 · swarm （已用 57 分，预计还剩 2 分）
+用量：16 次调用 · 输入 48 · 输出 7,189 · 缓存读 61,454 · 约 $0.08
+checkpoint 1/5
+  ✓ 法务的裁决是 require_preapproval
+  ✗ 采购的裁决是 require_preapproval
+  ✗ 引用了全部依据规则（LEG-AC-0023, PROC-AC-0002）
+  ✗ 引用规则无误（本案无需补材料）
+  ✗ 每个政策持有人都参与了
+
+[103/105] appr_single_77 · market （已用 58 分，预计还剩 2 分）
+用量：35 次调用 · 输入 134 · 输出 14,396 · 缓存读 99,680 · 约 $0.16
+checkpoint 4/5
+  ✗ 法务的裁决是 approve
+  ✓ 采购的裁决是 reject
+  ✓ 引用了全部依据规则（LEG-PRIV-0006, PROC-SOFT-9005）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[104/105] appr_single_77 · team （已用 58 分，预计还剩 1 分）
+用量：25 次调用 · 输入 96 · 输出 10,355 · 缓存读 79,319 · 约 $0.12
+checkpoint 5/5
+  ✓ 法务的裁决是 approve
+  ✓ 采购的裁决是 reject
+  ✓ 引用了全部依据规则（LEG-PRIV-0006, PROC-SOFT-9005）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+[105/105] appr_single_77 · swarm （已用 59 分，预计还剩 1 分）
+用量：4 次调用 · 输入 12 · 输出 2,082 · 缓存读 31,819 · 约 $0.03
+checkpoint 4/5
+  ✗ 法务的裁决是 approve
+  ✓ 采购的裁决是 reject
+  ✓ 引用了全部依据规则（LEG-PRIV-0006, PROC-SOFT-9005）
+  ✓ 引用规则无误（本案无需补材料）
+  ✓ 每个政策持有人都参与了
+
+跑完 105 次，失败 0 次，共 59 分钟。
+汇总：.venv/bin/python -m sim.sweep_report

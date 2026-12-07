@@ -1,0 +1,7 @@
+{"seq": 1, "tick": 0, "wall": 1796615776.28, "actor": "world", "type": "task_created", "task": "T_427fb8a3", "title": "Design a 3-month onboarding plan for a new engineer joining a 10-person backend team. Cove", "parent": null}
+{"seq": 2, "tick": 0, "wall": 1796615776.28, "actor": "INTJ", "type": "entry_assigned", "task": "T_427fb8a3", "mode": "swarm"}
+{"seq": 3, "tick": 1, "wall": 1796615776.281, "actor": "world", "type": "tick_start"}
+{"seq": 4, "tick": 1, "wall": 1796615800.443, "actor": "INTJ", "type": "artifact_posted", "task": "T_427fb8a3", "artifact": "A_3be18944", "title": "3-Month Onboarding Plan: New Engineer, 10-Person Backend Team", "chars": 4539, "builds_on": [], "sources": []}
+{"seq": 5, "tick": 1, "wall": 1796615800.443, "actor": "INTJ", "type": "task_completed", "task": "T_427fb8a3", "note": "Plan posted as artifact."}
+{"seq": 6, "tick": 1, "wall": 1796615802.183, "actor": "INTJ", "type": "llm_usage", "calls": 2, "tok_in": 3033, "tok_out": 2087, "tok_cache_read": 7015, "searches": 0}
+{"seq": 7, "tick": 1, "wall": 1796615802.184, "actor": "world", "type": "rollout_end"}

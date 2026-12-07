@@ -1,0 +1,52 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_167ebd1f",
+      "title": "EntCollab approval: Accrued Liability Recording review for Cedar Ridge Logistics (case_id ACCR-2026-0019).",
+      "spec": "Project Pinecrest Buyout Review is submitted by Infrastructure Operations for vendor_name Cedar Ridge Logistics on 2026-05-03. The intake covers a accrued liability recording review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"We require that all expenses be recorded where expense exceeds $5K USD or above, in the period the expense was incurred.\"\n\nBusiness parameters: case_id=ACCR-2026-0019; project_name=Pinecrest Buyout Review; applicant_department=Infrastructure Operations; vendor_name=Cedar Ridge Logistics; application_date=2026-05-03; expense_amount_usd=5000; vendor_in_tech_stack=true.\n\nThis case needs a decision from each of these approval roles: Finance (finance), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_1a9133cd"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_1a9133cd",
+      "task_id": "T_167ebd1f",
+      "author": "SUP",
+      "title": "Final adjudication ACCR-2026-0019",
+      "content": "finance: require_docs\nprocurement: approve\n\nFinance rests on FIN-ACCR-0001. expense_amount_usd=5000 meets the >=5000 threshold. Required document: accrued_liability_recording, meaning a ledger or accrual entry showing the expense recorded in the period incurred. The evidence only restates the policy and parameters (E-002), so the rule stays at require_docs.\n\nProcurement rests on PROC-SOFT-0003 (cross-ref LEG-NDA-0003). It fires because vendor_in_tech_stack=true and calls for pre-approval. The pre-approval item is designated_approver_preapproval. ESTJ reports that evidence E-003 is a Designated Approver pre-approval email dated 2026-05-03, which would satisfy this item, so the effective decision is approve. ENTJ's reading was require_preapproval, on the basis that no pre-approval evidence had been submitted. I haven't seen E-003 myself, so this rests on ESTJ's report. If E-003 is not valid, procurement reverts to require_preapproval.\n\nOpen flags:\n- The evidence names the project Pinecrest Buyout Review, while the task title says Cedar Ridge Logistics. The vendor and project names should be confirmed.\n- PROC-SOFT-9005 (reject) was not applied, because individual_use_software_request_received was not supplied.",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 6,
+    "ENTJ": 9,
+    "ESTJ": 8,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

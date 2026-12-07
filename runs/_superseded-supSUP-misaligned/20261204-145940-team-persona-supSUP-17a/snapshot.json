@@ -1,0 +1,52 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_7537d712",
+      "title": "EntCollab approval: Rmdr Consultation review for Corporate Accounting (case_id RMDR-2026-0026).",
+      "spec": "Project Topaz Channel Pilot is submitted by Corporate Accounting on 2026-05-03. The intake covers a rmdr consultation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"GitLab team members must immediately consult with RMDR to ensure that GitLab is managing its legal risks effectively.\"\n\nBusiness parameters: case_id=RMDR-2026-0026; project_name=Topaz Channel Pilot; applicant_department=Corporate Accounting; application_date=2026-05-03; emergency_legal_implications=true; recipient_role=government_employee_or_official; payment_purpose=improper_purpose; payment_channel=direct; anticorruption_gating_any_yes=true; thing_of_value=true.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_ca05f3ca"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_ca05f3ca",
+      "task_id": "T_7537d712",
+      "author": "SUP",
+      "title": "Final adjudication RMDR-2026-0026 (Topaz Channel Pilot)",
+      "content": "legal: reject\nprocurement: require_preapproval\n\nLegal basis: LEG-AC-0003 (Anti Corruption Prohibited Payment). All three conditions hold: recipient_role=government_employee_or_official, payment_purpose=improper_purpose, payment_channel=direct. Reject is the top tier in the precedence order, so it overrides the other firing rule, LEG-RMDR-0004 (emergency_legal_implications=true, require_preapproval from RMDR, evidence rmdr_preapproval). LEG-AC-0002 does not fire, because its purpose value is wrongfully_influence_government_employee_or_official and not improper_purpose. The RMDR email E-002 pre-approves routing only, so it does not cure the prohibited payment. No additional documents are requested, because reject cannot be cured by documents.\n\nProcurement basis: PROC-AC-0002 (Anticorruption Compliance Review). It fires because anticorruption_gating_any_yes=true. The approver is the Ethics & Compliance team. Evidence needed to fold to approve: ethics_compliance_team_preapproval. No documents are required. This decision was reported by ENTJ, who evaluated the procurement rules. I have not verified the rule text myself.",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 6,
+    "ENTJ": 9,
+    "ESTJ": 8,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

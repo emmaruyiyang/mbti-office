@@ -1,0 +1,25 @@
+{"seq": 1, "tick": 0, "wall": 1796616984.054, "actor": "INTJ", "type": "material_given", "chars": 54777, "label": "Legal approval policy (legal_approval_specialist)"}
+{"seq": 2, "tick": 0, "wall": 1796616984.054, "actor": "ENTJ", "type": "material_given", "chars": 28555, "label": "Procurement approval policy (procurement_approval_specialist)"}
+{"seq": 3, "tick": 0, "wall": 1796616984.054, "actor": "ENFP", "type": "material_given", "chars": 4526, "label": "the submission and evidence for this case"}
+{"seq": 4, "tick": 0, "wall": 1796616984.055, "actor": "world", "type": "task_created", "task": "T_589a175a", "title": "EntCollab approval: Contractor Background Screening review for Infrastructure Operations (case_id CONT-2026-0001).", "parent": null}
+{"seq": 5, "tick": 0, "wall": 1796616984.055, "actor": "INTJ", "type": "entry_assigned", "task": "T_589a175a", "mode": "team"}
+{"seq": 6, "tick": 1, "wall": 1796616984.055, "actor": "world", "type": "tick_start"}
+{"seq": 7, "tick": 1, "wall": 1796616984.055, "actor": "INTJ", "type": "task_created", "task": "T_abfadeba", "title": "subtask 1", "parent": "T_589a175a"}
+{"seq": 8, "tick": 1, "wall": 1796616984.056, "actor": "INTJ", "type": "task_created", "task": "T_fd3ad298", "title": "subtask 2", "parent": "T_589a175a"}
+{"seq": 9, "tick": 1, "wall": 1796616984.056, "actor": "INTJ", "type": "task_created", "task": "T_44d111a4", "title": "subtask 3", "parent": "T_589a175a"}
+{"seq": 10, "tick": 1, "wall": 1796616984.056, "actor": "INTJ", "type": "task_split", "task": "T_589a175a", "children": ["T_abfadeba", "T_fd3ad298", "T_44d111a4"]}
+{"seq": 11, "tick": 1, "wall": 1796616984.056, "actor": "INTJ", "type": "assign", "task": "T_abfadeba", "to": "ENFP", "note": "stub assignment"}
+{"seq": 12, "tick": 1, "wall": 1796616984.056, "actor": "INTJ", "type": "assign", "task": "T_fd3ad298", "to": "ENFP", "note": "stub assignment"}
+{"seq": 13, "tick": 1, "wall": 1796616984.056, "actor": "INTJ", "type": "assign", "task": "T_44d111a4", "to": "ENTJ", "note": "stub assignment"}
+{"seq": 14, "tick": 1, "wall": 1796616984.056, "actor": "INTJ", "type": "llm_usage", "calls": 5, "tok_in": 0, "tok_out": 0, "tok_cache_read": 0, "searches": 0}
+{"seq": 15, "tick": 2, "wall": 1796616984.056, "actor": "world", "type": "tick_start"}
+{"seq": 16, "tick": 2, "wall": 1796616984.057, "actor": "INTJ", "type": "llm_usage", "calls": 1, "tok_in": 0, "tok_out": 0, "tok_cache_read": 0, "searches": 0}
+{"seq": 17, "tick": 2, "wall": 1796616984.058, "actor": "ENFP", "type": "artifact_posted", "task": "T_abfadeba", "artifact": "A_f83ee3b0", "title": "subtask 1", "chars": 13, "builds_on": [], "sources": []}
+{"seq": 18, "tick": 2, "wall": 1796616984.058, "actor": "ENFP", "type": "submit_back", "task": "T_abfadeba", "to": "INTJ", "note": "stub: finished"}
+{"seq": 19, "tick": 2, "wall": 1796616984.058, "actor": "ENFP", "type": "artifact_posted", "task": "T_fd3ad298", "artifact": "A_7cabe4e9", "title": "subtask 2", "chars": 13, "builds_on": [], "sources": []}
+{"seq": 20, "tick": 2, "wall": 1796616984.058, "actor": "ENFP", "type": "submit_back", "task": "T_fd3ad298", "to": "INTJ", "note": "stub: finished"}
+{"seq": 21, "tick": 2, "wall": 1796616984.059, "actor": "ENFP", "type": "llm_usage", "calls": 5, "tok_in": 0, "tok_out": 0, "tok_cache_read": 0, "searches": 0}
+{"seq": 22, "tick": 2, "wall": 1796616984.059, "actor": "ENTJ", "type": "artifact_posted", "task": "T_44d111a4", "artifact": "A_0418af91", "title": "subtask 3", "chars": 13, "builds_on": ["A_f83ee3b0", "A_7cabe4e9"], "sources": ["ENFP"]}
+{"seq": 23, "tick": 2, "wall": 1796616984.059, "actor": "ENTJ", "type": "submit_back", "task": "T_44d111a4", "to": "INTJ", "note": "stub: finished"}
+{"seq": 24, "tick": 2, "wall": 1796616984.059, "actor": "ENTJ", "type": "llm_usage", "calls": 3, "tok_in": 0, "tok_out": 0, "tok_cache_read": 0, "searches": 0}
+{"seq": 25, "tick": 2, "wall": 1796616984.059, "actor": "world", "type": "rollout_end"}

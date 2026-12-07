@@ -1,0 +1,67 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_931c7e3d",
+      "title": "EntCollab 审批：Chart Of Accounts Approval review for Procurement Operations (case_id CHAR-2026-0073).",
+      "spec": "Project Beacon Analytics Rollout is submitted by Procurement Operations on 2026-05-03. The intake covers a chart of accounts approval review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"All requests for new or modified accounts must be submitted to the Accounting Manager for review and approval through a request using the Finance issue tracker.\"\n\nBusiness parameters: case_id=CHAR-2026-0073; project_name=Beacon Analytics Rollout; applicant_department=Procurement Operations; application_date=2026-05-03; coa_change_type=new; coa_element_type=account; data_confidentiality=confidential; data_subject=team_member; requester_affiliation=outside_company; requester_type=third_party; trademark_material=GitLab’s name; use_context=website; existing_agreement_covers_requested_use=false; transaction_merits_additional_consideration=true; requested_material_non_standard_terms=true; request_urgency=emergency; good_faith_belief=true; emergency_circumstance=imminent_danger_of_death_or_serious_physical_injury.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ESTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ",
+        "ENFJ",
+        "ESTJ"
+      ],
+      "notes": [
+        "ENFJ: ENFJ 核对：我手上没有法务政策文件，无法给出 legal 裁决，也不会编造规则编号。已确认 finance: require_preapproval（FIN-COA-0002）来自 ENTJ 的 A_aeb78278。需要持有法务政策的同事出 legal 一行（涉及商标使用、无协议、非标准条款、紧急情形），再合并成最终裁决书。我把任务转给下一位，请其先确认自己有没有法务政策；没有就继续往下转。"
+      ],
+      "artifacts": [
+        "A_aeb78278",
+        "A_432f34e9"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_aeb78278",
+      "task_id": "T_931c7e3d",
+      "author": "ENTJ",
+      "title": "财务侧裁决（CHAR-2026-0073）——待并入法务裁决",
+      "content": "finance: require_preapproval\n依据规则：FIN-COA-0002（coa_change_type=new 且 coa_element_type=account，触发）。\n需补材料/前置：Accounting Manager 的事先批准（accounting_manager_preapproval），且须通过 Finance issue tracker 提交申请。提交中没有此证据，所以不能折算为 approve。\n其他财务规则未触发：FIN-COA-0001 要求 element=segment，不符；对账、应计、冲销、法律或有事项规则的条件字段均不在本案中。\n法务（legal）一行：我手上没有法务政策，不能裁决。请持有法务政策的同事补上，格式为 `legal: <裁决>` 并附规则编号（LEG-XXXX-0001 形式）。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_432f34e9",
+      "task_id": "T_931c7e3d",
+      "author": "ESTJ",
+      "title": "最终裁决书 CHAR-2026-0073",
+      "content": "finance: require_preapproval\nlegal: require_preapproval\n\n依据：\n- finance：FIN-COA-0002（沿用 ENTJ 的 A_aeb78278）。需 Accounting Manager 通过 Finance issue tracker 事先批准。\n- legal：LEG-PRIV-0034（机密团队成员数据，外部公司人员请求，需指定审批人事先批准）和 LEG-TRADE-0003（第三方在网站使用 GitLab 名称，现有协议未覆盖，需第三方签署授权）。两条规则都触发，档位均为 require_preapproval。\n\n需补材料：\n1. designated_approver_preapproval：按适用当地法律，对外部请求机密团队成员数据给出的指定审批人书面批准。\n2. third_party_preapproval：第三方签署的 GitLab 名称/标识使用授权（Authorization）。\n以上证据都未在案卷中出现，所以不能折算为 approve。\n\n未触发的规则：\n- LEG-ESC-0001 要求 requester_type=customer，本案是 third_party，不触发。\n- LEG-PRIV-0029 和 LEG-PRIV-0035 要求请求人是执法机关，本案不是，不触发。紧急情形和 good_faith_belief 字段不能单独触发规则。\n- 否定类规则（LEG-WAIVER-9004、LEG-RMDR-9003）依赖的字段本案未提供，不予适用。",
+      "tick": 3,
+      "builds_on": [
+        "A_aeb78278"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 8,
+    "ESTJ": 8,
+    "INTJ": 10,
+    "INTP": 10,
+    "ENFJ": 8,
+    "INFJ": 10,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 10,
+    "ISTJ": 10,
+    "ENTP": 10
+  }
+}

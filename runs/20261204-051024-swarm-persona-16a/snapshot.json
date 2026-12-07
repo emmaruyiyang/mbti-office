@@ -1,0 +1,64 @@
+{
+  "tick": 2,
+  "tasks": [
+    {
+      "id": "T_ba32a1db",
+      "title": "EntCollab 审批：Expenditure Request Preapproval review for Strategic Partnerships (case_id EXPE-2026-0045).",
+      "spec": "Project Cascade Identity Pilot is submitted by Strategic Partnerships on 2026-05-03. The intake covers a expenditure request preapproval review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"LACA team members must first communicate their intended request with their manager.\"\n\nBusiness parameters: case_id=EXPE-2026-0045; project_name=Cascade Identity Pilot; applicant_department=Strategic Partnerships; application_date=2026-05-03; requester_team=LACA; request_type=expenditure_request; employer_tprm_assessment_completed=true; employer_tprm_results=favorable; request_source=US federal agency; gitlab_documents_identified_for_release=true; request_appropriately_scoped=true; request_within_authority_power=true; request_properly_served=true; applicable_law_compliance=true; contract_value_usd=0; preservation_extension_request_count=1; requestor_type=law_enforcement.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ESTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ",
+        "ESTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_6b548643",
+        "A_de6b31a8"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_6b548643",
+      "task_id": "T_ba32a1db",
+      "author": "ENTJ",
+      "title": "财务裁决（finance）— EXPE-2026-0045",
+      "content": "finance: require_preapproval\n依据规则：FIN-EXP-0004（requester_team=LACA 且 request_type=expenditure_request，触发）。\n需补：经理（manager）事前批准的证据（manager_preapproval）——LACA 成员须先向其经理沟通并取得认可。提交材料中没有该证据，所以不能折算为 approve。\n未触发的规则：FIN-EXP-0005（未提供 manager_support_status）、FIN-EXP-0001/0002（无 payment_method=card）、FIN-EXP-0006（非 Navan）、FIN-EXP-0007（无 expense_age_days）、FIN-EXP-0003（非软件）、FIN-CARD-0001/0002/0003（非卡片相关）。\nprocurement 一行：我手上没有采购政策，待持有者补写。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_de6b31a8",
+      "task_id": "T_ba32a1db",
+      "author": "ESTJ",
+      "title": "最终裁决书 EXPE-2026-0045（Cascade Identity Pilot）",
+      "content": "finance: require_preapproval\n依据规则：FIN-EXP-0004（沿用 ENTJ 登记的财务裁决 A_6b548643）。需补：manager_preapproval（LACA 团队成员须先就拟议请求与其经理沟通并取得经理预批）。\n\nprocurement: require_docs\n依据规则：PROC-BGSCRN-0006（employer_tprm_assessment_completed=true 且 employer_tprm_results=favorable，规则触发；其 fulfilled-by 证据 contractor_background_screening 在提交材料中未见）。\n需补材料：contractor_background_screening（承包商背景审查证明）。\n未触发的规则说明：PROC-BGSCRN-0001/0003/0004/0007 需 worker_type=contingent_worker，本案未提供；PROC-BGSCRN-9001 因 TPRM 已完成不触发；PROC-ZIP-0005 要求 request_type=contract_review，本案为 expenditure_request；PROC-AGREE-0001 要求 document_source=vendor 且请求签署，本案无；PROC-LEGAL-0001 合同额 0 不超 10 万。无 reject 档规则触发。",
+      "tick": 2,
+      "builds_on": [
+        "A_6b548643"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 8,
+    "ESTJ": 8,
+    "INTJ": 10,
+    "INTP": 10,
+    "ENFJ": 10,
+    "INFJ": 10,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 10,
+    "ISTJ": 10,
+    "ENTP": 10
+  }
+}

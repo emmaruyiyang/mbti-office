@@ -1,0 +1,73 @@
+{
+  "tick": 2,
+  "tasks": [
+    {
+      "id": "T_0d9524d4",
+      "title": "EntCollab 审批：Gift Expense Clo Consultation review for People Ops Compliance (case_id GIFT-2026-0041).",
+      "spec": "Project Riverbend Marketing Reset is submitted by People Ops Compliance on 2026-05-03. The intake covers a gift expense clo consultation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If Team Members and Partners have any question regarding the appropriateness of any gift or expense, they should consult the CLO prior to giving the gift or incurring the expense.\"\n\nBusiness parameters: case_id=GIFT-2026-0041; project_name=Riverbend Marketing Reset; applicant_department=People Ops Compliance; application_date=2026-05-03; expenditure_type=gift; appropriateness_question_exists=true; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_aec70886",
+        "A_1db06378",
+        "A_47524755"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_aec70886",
+      "task_id": "T_0d9524d4",
+      "author": "ESTJ",
+      "title": "采购(procurement)裁决——GIFT-2026-0041",
+      "content": "procurement: require_preapproval\n\n依据规则：PROC-AC-0002（Anticorruption Compliance Review）。\n触发原因：本案 anticorruption_gating_any_yes=true，满足该规则的全部条件。\n需补材料：Ethics & Compliance team 的事先批准证据（ethics_compliance_team_preapproval）。本案现有证据中没有这项，所以不能折算为 approve。\n其他采购规则：本案没有对应字段（没有合同金额、承包商类型、紧急程度、供应商推荐等），均不触发。\n说明：法务(legal)一行不在我的政策范围内，由持有法务政策的同事裁决后填入，格式为 `legal: <裁决>`。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_1db06378",
+      "task_id": "T_0d9524d4",
+      "author": "ENTJ",
+      "title": "GIFT-2026-0041 最终裁决书（legal + procurement）",
+      "content": "案件：GIFT-2026-0041 Riverbend Marketing Reset（People Ops Compliance，2026-05-03）。事实：expenditure_type=gift；appropriateness_question_exists=true；anticorruption_gating_any_yes=true。\n\nlegal: require_preapproval\n依据规则：LEG-AC-0029（gift 且存在适当性疑问，须在送礼/发生支出前咨询并取得 CLO 事先批准；满足项 clo_preapproval）。\n同时触发：LEG-AC-0025（gift 通用条件，require_docs，需补 gift_entertainment_conditions 证据）。按优先级 require_preapproval > require_docs，最终取 require_preapproval。\n未触发：LEG-AC-0027/0028（表单无 lavish/尴尬风险事实，不能认定）；LEG-AC-0026（无政府官员收受方及不当目的事实）。\n需补材料：(1) CLO 事先书面批准（clo_preapproval）；(2) 礼品合规说明 gift_entertainment_conditions：合理不奢华、有正当商业目的、符合美国及当地习惯、非不当目的/不构成贿赂、不违反公司政策与法律、在费用报告和账簿中如实记录；另建议补充礼品金额与收受方信息。\n\nprocurement: require_preapproval\n依据规则：PROC-AC-0002（采购裁决由 ESTJ 登记，见 A_aec70886）；需补 Ethics & Compliance team 事先批准。",
+      "tick": 2,
+      "builds_on": [
+        "A_aec70886"
+      ]
+    },
+    {
+      "id": "A_47524755",
+      "task_id": "T_0d9524d4",
+      "author": "INTJ",
+      "title": "证据 E-001 原文要点：Approval Intake Form（GIFT-2026-0041）",
+      "content": "证据 E-001（kind=form）Approval Intake Form，case_id GIFT-2026-0041。\n项目：Riverbend Marketing Reset；申请部门：People Ops Compliance；申请日期：2026-05-03。\n经标准 approval-orchestrator 流水线提交，运营审查领域：Gift Expense Clo Consultation。\n上游业务系统直接捕获、未被改动的 gating 参数：\n- expenditure_type = gift\n- appropriateness_question_exists = True\n- anticorruption_gating_any_yes = True\n路由主题：Gift Expense Clo Consultation。\n表单要求：各专家依据本 intake 与附带证据，适用其参考政策文件中的条款，按参数实际触发的规则裁决；若规则所需的 gating 事实在 intake 中缺失，应标 require_docs 并列出缺失字段，不得推断或默认取值。申请方授权经 People Ops Compliance intake 队列补充澄清。\n说明：本案仅有 E-001 一份证据；三项 gating 参数齐全。我手上没有任何 legal/procurement 政策文件，因此无法给出规则编号，不会编造。裁决须由持有政策文件者给出规则编号；若无人持有，应如实写明“政策文件缺失”，不得杜撰编号。",
+      "tick": 2,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "ENTJ": 6,
+    "ESTJ": 7,
+    "INTJ": 6,
+    "INTP": 8,
+    "ENFJ": 7,
+    "INFJ": 8,
+    "ENFP": 7,
+    "INFP": 9,
+    "ESTP": 7,
+    "ESFP": 7,
+    "ISTP": 8,
+    "ISFP": 8,
+    "ESFJ": 8,
+    "ISFJ": 8,
+    "ISTJ": 7,
+    "ENTP": 8
+  }
+}

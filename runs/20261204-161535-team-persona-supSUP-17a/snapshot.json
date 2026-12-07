@@ -1,0 +1,112 @@
+{
+  "tick": 8,
+  "tasks": [
+    {
+      "id": "T_c5f96dfd",
+      "title": "EntCollab approval: Anti Corruption Red Flag Escalation review for Strategic Partnerships (case_id ANTI-2026-0103).",
+      "spec": "Project Summit Renewal Wave is submitted by Strategic Partnerships on 2026-05-03. The intake covers a anti corruption red flag escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"use of a shell or holding company that obscures ownership without credible explanation;\n\n6.\"\n\nBusiness parameters: case_id=ANTI-2026-0103; project_name=Summit Renewal Wave; applicant_department=Strategic Partnerships; application_date=2026-05-03; third_party_red_flag_type=shell_or_holding_company_obscures_ownership; rfp_process_required=2; anticorruption_gating_any_yes=true; purchase_amount_usd=100000.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_3e9e315e"
+      ]
+    },
+    {
+      "id": "T_bcfeefa1",
+      "title": "Legal decision ANTI-2026-0103",
+      "spec": "Using your Legal policy documents, decide for case ANTI-2026-0103 (shell/holding company obscuring ownership, purchase 100000 USD, rfp_process_required=2, anticorruption gating true). Return `legal: <approve/reject/require_docs/require_preapproval/not_applicable>`, verbatim rule id (LEG-XXXX-0001), and any required documents.",
+      "parent": "T_c5f96dfd",
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ISTJ",
+        "ENTJ"
+      ],
+      "notes": [
+        "SUP assigned to ISTJ: If you hold the Legal policy documents, decide and submit_back with the line `legal: <decision>`, the verbatim rule id (LEG-XXXX-0001) and any required docs. If you don't hold them, message me right away who does.",
+        "SUP assigned to ENTJ: Please post the legal artifact with legal: require_preapproval, rule LEG-AC-0014, and the required evidence (your_supervisor_preapproval, the_clo_preapproval). Then submit_back. Also paste the procurement decision line and rule id from A_6181755d into your submit note, since I can't read it."
+      ],
+      "artifacts": [
+        "A_ad1f244e"
+      ]
+    },
+    {
+      "id": "T_94bac7e0",
+      "title": "Procurement decision ANTI-2026-0103",
+      "spec": "Using your Procurement policy documents, decide for case ANTI-2026-0103 (shell/holding company obscuring ownership, purchase 100000 USD, rfp_process_required=2, anticorruption gating true). Return `procurement: <decision>`, verbatim rule id, and any required documents.",
+      "parent": "T_c5f96dfd",
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTJ"
+      ],
+      "notes": [
+        "SUP assigned to ESTJ: If you hold the Procurement policy documents, decide and submit_back with the line `procurement: <decision>`, the verbatim rule id and any required docs. If you don't hold them, message me right away who does."
+      ],
+      "artifacts": [
+        "A_6181755d"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_6181755d",
+      "task_id": "T_94bac7e0",
+      "author": "ESTJ",
+      "title": "Procurement decision ANTI-2026-0103",
+      "content": "procurement: reject\nRule ids (verbatim): PROC-RFP-9002 (also PROC-RFP-9003, PROC-RFP-9004). Trigger: rfp_process_required=2, which is not true, so the negation rules fire with decision reject. Precedence: reject > require_preapproval.\nAlso firing: PROC-AC-0002 (anticorruption_gating_any_yes=true). It is require_preapproval and needs Ethics & Compliance team sign-off (ethics_compliance_team_preapproval). No evidence of that sign-off was submitted. It is moot while the reject stands but applies to any resubmission.\nNot firing: PROC-RFP-0004 and PROC-RFP-0005 (they need rfp_process_required==true). PROC-LEGAL-0001 does not fire because 100000 is not >100000.\nRequired documents/actions to resubmit: complete the RFP process (a business-led RFP with 2-3 vendor bids at the $100K level) and set rfp_process_required=true. Also obtain Ethics & Compliance preapproval, including ownership disclosure for the shell/holding company. Flag: the value rfp_process_required=2 is malformed and should be clarified.",
+      "tick": 3,
+      "builds_on": []
+    },
+    {
+      "id": "A_ad1f244e",
+      "task_id": "T_bcfeefa1",
+      "author": "ENTJ",
+      "title": "Legal decision ANTI-2026-0103",
+      "content": "legal: require_preapproval\nRule: LEG-AC-0014 (Anti Corruption Red Flag Escalation). Trigger: third_party_red_flag_type == shell_or_holding_company_obscures_ownership.\nRequired evidence (all needed to fold to approve): your_supervisor_preapproval, the_clo_preapproval. Approver chain: supervisor -> CLO.\nBasis: policy says use of a shell or holding company that obscures ownership without credible explanation is a red flag. It must be escalated promptly to the supervisor or the CLO. No reject rule fires on the stated facts. Cross-domain ref: PROC-AC-0001.\nRequired documents: none beyond the two preapprovals.",
+      "tick": 7,
+      "builds_on": []
+    },
+    {
+      "id": "A_3e9e315e",
+      "task_id": "T_c5f96dfd",
+      "author": "SUP",
+      "title": "Final adjudication ANTI-2026-0103",
+      "content": "legal: require_preapproval\nprocurement: reject\n\nRule ids (verbatim from the role holders):\n- legal: LEG-AC-0014 (anti_corruption_red_flag_escalation, trigger third_party_red_flag_type == shell_or_holding_company_obscures_ownership). Cross-ref PROC-AC-0001. The approver chain is the supervisor, then the CLO. The rule is satisfied only by evidence of your_supervisor_preapproval and the_clo_preapproval. Neither approval is confirmed in the case file, so the decision is require_preapproval and not approve.\n- procurement: PROC-RFP-9002. PROC-RFP-9003 and PROC-RFP-9004 fire on the same condition. Basis: rfp_process_required is not true. Reject is the strictest tier, so it overrides any require_preapproval or require_docs rules that also fire.\n\nAdditional documents: none for procurement, because a reject has no fulfilment path. For legal, the required items are the supervisor pre-approval and the CLO pre-approval.\n\nCaveats: the LEG-XXXX-0001 form does not apply to this policy. The procurement line comes from ESTJ's submit_back note, and the text of A_6181755d was not independently re-read.",
+      "tick": 7,
+      "builds_on": [
+        "A_6181755d"
+      ]
+    }
+  ],
+  "energy": {
+    "SUP": 0,
+    "ENTJ": 5,
+    "ESTJ": 6,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 8,
+    "ENTP": 9
+  }
+}

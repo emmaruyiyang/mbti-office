@@ -1,0 +1,19 @@
+# secrets
+.env
+
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+dist/
+.claude/
+
+# third-party dataset: download it yourself, see README
+data/
+
+# third-party character art, not needed to reproduce any result
+assets/
+
+# 3D source assets live in the viewer repo, not here
+source/

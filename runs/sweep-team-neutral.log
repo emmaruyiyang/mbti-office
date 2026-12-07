@@ -1,0 +1,337 @@
+题目 36 道 × 结构 1 种 = 36 次；已完成 0 次，这次要跑 36 次。
+
+[1/36] appr_single_1 · team （已用 0 分，预计还剩 0 分）
+用量：36 次调用 · 输入 142 · 输出 11,581 · 缓存读 30,476 · 约 $0.12
+checkpoint 3/5
+  ✗ Legal's decision is approve
+  ✗ Procurement's decision is approve
+  ✓ every governing rule is cited (LEG-EVAL-0001, PROC-BGSCRN-0007)
+  ✓ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[2/36] appr_single_2 · team （已用 0 分，预计还剩 14 分）
+用量：46 次调用 · 输入 172 · 输出 15,006 · 缓存读 150,868 · 约 $0.18
+checkpoint 3/5
+  ✓ Legal's decision is require_docs
+  ✗ Procurement's decision is approve
+  ✗ every governing rule is cited (LEG-INFO-0001, PROC-REQ-0001, PROC-SEC-0001)
+  ✓ the required documents are named correctly
+  ✓ every policy holder took part
+
+[3/36] appr_single_4 · team （已用 1 分，预计还剩 20 分）
+用量：8 次调用 · 输入 30 · 输出 4,077 · 缓存读 13,329 · 约 $0.04
+checkpoint 1/5
+  ✗ Legal's decision is approve
+  ✗ Procurement's decision is approve
+  ✗ every governing rule is cited (LEG-EXTMAT-0006, PROC-ZIP-0002)
+  ✗ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[4/36] appr_single_6 · team （已用 1 分，预计还剩 16 分）
+用量：29 次调用 · 输入 104 · 输出 12,174 · 缓存读 112,095 · 约 $0.14
+checkpoint 4/5
+  ✗ Finance's decision is approve
+  ✓ Procurement's decision is approve
+  ✓ every governing rule is cited (FIN-RLOA-0001, PROC-ZIP-0006)
+  ✓ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[5/36] appr_single_9 · team （已用 2 分，预计还剩 18 分）
+用量：36 次调用 · 输入 142 · 输出 9,957 · 缓存读 49,407 · 约 $0.11
+checkpoint 5/5
+  ✓ Legal's decision is approve
+  ✓ Procurement's decision is require_preapproval
+  ✓ every governing rule is cited (LEG-SAFE-0004, PROC-ALIGN-0003)
+  ✓ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[6/36] appr_single_11 · team （已用 3 分，预计还剩 17 分）
+用量：46 次调用 · 输入 172 · 输出 11,909 · 缓存读 126,286 · 约 $0.14
+checkpoint 5/5
+  ✓ Legal's decision is require_preapproval
+  ✓ Procurement's decision is require_preapproval
+  ✓ every governing rule is cited (LEG-AC-0016, PROC-AC-0002)
+  ✓ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[7/36] appr_single_14 · team （已用 3 分，预计还剩 16 分）
+用量：50 次调用 · 输入 188 · 输出 17,200 · 缓存读 91,899 · 约 $0.19
+checkpoint 5/5
+  ✓ Finance's decision is approve
+  ✓ Procurement's decision is approve
+  ✓ every governing rule is cited (FIN-ACCR-0001, PROC-SOFT-0003)
+  ✓ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[8/36] appr_single_16 · team （已用 4 分，预计还剩 17 分）
+用量：40 次调用 · 输入 154 · 输出 9,913 · 缓存读 65,278 · 约 $0.11
+checkpoint 2/5
+  ✗ Legal's decision is require_docs
+  ✓ Procurement's decision is require_preapproval
+  ✗ every governing rule is cited (LEG-AC-0025, PROC-AC-0002)
+  ✗ the required documents are named correctly
+  ✓ every policy holder took part
+
+[9/36] appr_single_19 · team （已用 5 分，预计还剩 17 分）
+用量：46 次调用 · 输入 170 · 输出 16,777 · 缓存读 94,935 · 约 $0.19
+checkpoint 5/5
+  ✓ Legal's decision is reject
+  ✓ Procurement's decision is require_preapproval
+  ✓ every governing rule is cited (LEG-AC-0003, PROC-AC-0002)
+  ✓ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[10/36] appr_single_21 · team （已用 6 分，预计还剩 17 分）
+用量：41 次调用 · 输入 160 · 输出 9,198 · 缓存读 63,822 · 约 $0.11
+checkpoint 2/5
+  ✗ Legal's decision is reject
+  ✓ Procurement's decision is require_preapproval
+  ✗ every governing rule is cited (LEG-AC-0028, PROC-AC-0002)
+  ✗ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[11/36] appr_single_22 · team （已用 6 分，预计还剩 17 分）
+用量：29 次调用 · 输入 112 · 输出 9,092 · 缓存读 62,204 · 约 $0.10
+checkpoint 2/5
+  ✗ Legal's decision is reject
+  ✓ Procurement's decision is require_preapproval
+  ✗ every governing rule is cited (LEG-AC-0028, PROC-AC-0002)
+  ✗ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[12/36] appr_single_25 · team （已用 7 分，预计还剩 16 分）
+用量：15 次调用 · 输入 56 · 输出 9,309 · 缓存读 27,454 · 约 $0.10
+checkpoint 1/5
+  ✗ Legal's decision is approve
+  ✗ Procurement's decision is approve
+  ✗ every governing rule is cited (LEG-PRIV-0028, PROC-ALIGN-0002)
+  ✗ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[13/36] appr_single_26 · team （已用 8 分，预计还剩 15 分）
+用量：31 次调用 · 输入 108 · 输出 8,623 · 缓存读 92,836 · 约 $0.11
+checkpoint 5/5
+  ✓ Legal's decision is require_preapproval
+  ✓ Procurement's decision is require_preapproval
+  ✓ every governing rule is cited (LEG-AC-0029, PROC-AC-0002)
+  ✓ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[14/36] appr_single_28 · team （已用 8 分，预计还剩 15 分）
+用量：26 次调用 · 输入 100 · 输出 11,590 · 缓存读 45,499 · 约 $0.13
+checkpoint 5/5
+  ✓ Finance's decision is approve
+  ✓ Legal's decision is approve
+  ✓ every governing rule is cited (FIN-ACCT-0001, LEG-PRIV-0035)
+  ✓ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[15/36] appr_single_29 · team （已用 9 分，预计还剩 14 分）
+用量：35 次调用 · 输入 128 · 输出 13,668 · 缓存读 111,151 · 约 $0.16
+checkpoint 3/5
+  ✗ Finance's decision is approve
+  ✗ Procurement's decision is approve
+  ✓ every governing rule is cited (FIN-EXP-0004, PROC-BGSCRN-0006)
+  ✓ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[16/36] appr_single_30 · team （已用 10 分，预计还剩 13 分）
+用量：33 次调用 · 输入 118 · 输出 12,474 · 缓存读 112,870 · 约 $0.15
+checkpoint 4/6
+  ✗ Finance's decision is approve
+  ✗ Legal's decision is approve
+  ✓ Procurement's decision is require_preapproval
+  ✓ every governing rule is cited (FIN-COA-0001, LEG-AC-0009, PROC-AC-0002)
+  ✓ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[17/36] appr_single_36 · team （已用 10 分，预计还剩 13 分）
+用量：34 次调用 · 输入 132 · 输出 9,091 · 缓存读 52,788 · 约 $0.10
+checkpoint 5/5
+  ✓ Legal's decision is require_preapproval
+  ✓ Procurement's decision is require_preapproval
+  ✓ every governing rule is cited (LEG-AC-0022, PROC-AC-0002)
+  ✓ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[18/36] appr_single_38 · team （已用 11 分，预计还剩 12 分）
+用量：28 次调用 · 输入 100 · 输出 11,287 · 缓存读 139,839 · 约 $0.14
+checkpoint 2/5
+  ✗ Legal's decision is require_preapproval
+  ✓ Procurement's decision is require_preapproval
+  ✗ every governing rule is cited (LEG-AC-0034, LEG-WAIVER-9004, PROC-AC-0002)
+  ✗ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[19/36] appr_single_40 · team （已用 11 分，预计还剩 11 分）
+用量：43 次调用 · 输入 162 · 输出 12,780 · 缓存读 87,645 · 约 $0.15
+checkpoint 4/5
+  ✓ Legal's decision is require_preapproval
+  ✗ Procurement's decision is approve
+  ✓ every governing rule is cited (LEG-PRIV-0001, PROC-AC-0002, PROC-ALIGN-0008)
+  ✓ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[20/36] appr_single_42 · team （已用 12 分，预计还剩 11 分）
+用量：40 次调用 · 输入 156 · 输出 17,945 · 缓存读 61,838 · 约 $0.19
+checkpoint 1/6
+  ✗ Finance's decision is require_preapproval
+  ✗ Legal's decision is approve
+  ✗ Procurement's decision is require_preapproval
+  ✗ every governing rule is cited (FIN-FCAST-0002, LEG-PURCH-0001, PROC-RFP-0002, PROC-RFP-0004, PROC-RFP-0005)
+  ✗ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[21/36] appr_single_44 · team （已用 13 分，预计还剩 10 分）
+用量：37 次调用 · 输入 144 · 输出 10,542 · 缓存读 59,949 · 约 $0.12
+checkpoint 5/5
+  ✓ Finance's decision is require_docs
+  ✓ Legal's decision is require_preapproval
+  ✓ every governing rule is cited (FIN-ACCR-0001, LEG-NDA-0007)
+  ✓ the required documents are named correctly
+  ✓ every policy holder took part
+
+[22/36] appr_single_45 · team （已用 13 分，预计还剩 10 分）
+
+  !! 退出码 1
+^^^^^^^^^^^
+  File "/Users/ruyiyang/Documents/project/side_project/personspace/.venv/lib/python3.14/site-packages/anthropic/_base_client.py", line 1238, in request
+    return self._request(cast_to, options, stream=stream, stream_cls=stream_cls)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ruyiyang/Documents/project/side_project/personspace/.venv/lib/python3.14/site-packages/anthropic/_base_client.py", line 1341, in _request
+    raise self._make_status_error_from_response(response) from None
+anthropic.InternalServerError: Internal Server Error
+
+
+[23/36] appr_single_46 · team （已用 13 分，预计还剩 9 分）
+用量：48 次调用 · 输入 176 · 输出 14,282 · 缓存读 130,906 · 约 $0.17
+checkpoint 5/5
+  ✓ Legal's decision is require_preapproval
+  ✓ Procurement's decision is require_preapproval
+  ✓ every governing rule is cited (LEG-AC-0019, PROC-AC-0002)
+  ✓ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[24/36] appr_single_49 · team （已用 14 分，预计还剩 8 分）
+用量：10 次调用 · 输入 38 · 输出 6,352 · 缓存读 16,406 · 约 $0.07
+checkpoint 1/5
+  ✗ Finance's decision is approve
+  ✗ Legal's decision is require_preapproval
+  ✗ every governing rule is cited (FIN-COA-0002, LEG-TRADE-0003)
+  ✗ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[25/36] appr_single_52 · team （已用 15 分，预计还剩 7 分）
+用量：8 次调用 · 输入 30 · 输出 3,514 · 缓存读 13,183 · 约 $0.04
+checkpoint 5/5
+  ✓ Legal's decision is require_preapproval
+  ✓ Procurement's decision is require_preapproval
+  ✓ every governing rule is cited (LEG-PRIV-0004, PROC-VEND-0014)
+  ✓ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[26/36] appr_single_58 · team （已用 15 分，预计还剩 7 分）
+用量：31 次调用 · 输入 112 · 输出 12,907 · 缓存读 106,070 · 约 $0.15
+checkpoint 4/6
+  ✓ Finance's decision is require_preapproval
+  ✗ Legal's decision is approve
+  ✗ Procurement's decision is approve
+  ✓ every governing rule is cited (FIN-EXP-0006, LEG-MAT-0003, PROC-VEND-0013)
+  ✓ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[27/36] appr_single_59 · team （已用 16 分，预计还剩 6 分）
+用量：35 次调用 · 输入 138 · 输出 10,427 · 缓存读 49,815 · 约 $0.11
+checkpoint 4/5
+  ✓ Legal's decision is require_preapproval
+  ✗ Procurement's decision is approve
+  ✓ every governing rule is cited (LEG-EXTMAT-0005, LEG-PRIV-0004, PROC-ZIP-0005)
+  ✓ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[28/36] appr_single_62 · team （已用 16 分，预计还剩 5 分）
+用量：41 次调用 · 输入 154 · 输出 11,525 · 缓存读 81,975 · 约 $0.13
+checkpoint 5/5
+  ✓ Finance's decision is require_preapproval
+  ✓ Legal's decision is require_preapproval
+  ✓ every governing rule is cited (FIN-CHAR-0001, LEG-RMDR-0004)
+  ✓ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[29/36] appr_single_64 · team （已用 17 分，预计还剩 5 分）
+用量：31 次调用 · 输入 120 · 输出 8,253 · 缓存读 51,454 · 约 $0.09
+checkpoint 2/5
+  ✗ Legal's decision is reject
+  ✓ Procurement's decision is require_preapproval
+  ✗ every governing rule is cited (LEG-AC-0004, PROC-AC-0002)
+  ✗ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[30/36] appr_single_65 · team （已用 18 分，预计还剩 4 分）
+用量：60 次调用 · 输入 238 · 输出 18,221 · 缓存读 81,778 · 约 $0.20
+checkpoint 5/6
+  ✗ Finance's decision is approve
+  ✓ Legal's decision is reject
+  ✓ Procurement's decision is require_preapproval
+  ✓ every governing rule is cited (FIN-ACCR-0001, LEG-AC-0002, PROC-AC-0002)
+  ✓ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[31/36] appr_single_66 · team （已用 18 分，预计还剩 4 分）
+用量：48 次调用 · 输入 176 · 输出 14,394 · 缓存读 163,986 · 约 $0.18
+checkpoint 6/6
+  ✓ Finance's decision is require_preapproval
+  ✓ Legal's decision is reject
+  ✓ Procurement's decision is require_preapproval
+  ✓ every governing rule is cited (FIN-HC-0004, LEG-MAT-9001, LEG-MATREV-9002, PROC-PRIV-0001)
+  ✓ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[32/36] appr_single_67 · team （已用 19 分，预计还剩 3 分）
+用量：37 次调用 · 输入 134 · 输出 15,240 · 缓存读 102,321 · 约 $0.17
+checkpoint 4/5
+  ✓ Finance's decision is require_preapproval
+  ✗ Legal's decision is approve
+  ✓ every governing rule is cited (FIN-ASSET-0001, LEG-PRIV-0011)
+  ✓ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[33/36] appr_single_68 · team （已用 20 分，预计还剩 2 分）
+用量：44 次调用 · 输入 166 · 输出 14,500 · 缓存读 109,337 · 约 $0.17
+checkpoint 3/6
+  ✗ Finance's decision is approve
+  ✓ Legal's decision is reject
+  ✓ Procurement's decision is require_preapproval
+  ✗ every governing rule is cited (FIN-ACCR-0004, FIN-ACCT-0005, LEG-AC-0002, PROC-AC-0002)
+  ✗ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[34/36] appr_single_70 · team （已用 20 分，预计还剩 2 分）
+用量：48 次调用 · 输入 182 · 输出 15,619 · 缓存读 142,519 · 约 $0.19
+checkpoint 5/5
+  ✓ Legal's decision is require_preapproval
+  ✓ Procurement's decision is reject
+  ✓ every governing rule is cited (LEG-AC-0014, PROC-RFP-9002, PROC-RFP-9003, PROC-RFP-9004)
+  ✓ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[35/36] appr_single_75 · team （已用 21 分，预计还剩 1 分）
+用量：31 次调用 · 输入 116 · 输出 11,047 · 缓存读 76,757 · 约 $0.13
+checkpoint 5/5
+  ✓ Legal's decision is require_preapproval
+  ✓ Procurement's decision is require_preapproval
+  ✓ every governing rule is cited (LEG-AC-0023, PROC-AC-0002)
+  ✓ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+[36/36] appr_single_77 · team （已用 22 分，预计还剩 1 分）
+用量：36 次调用 · 输入 142 · 输出 10,816 · 缓存读 51,212 · 约 $0.12
+checkpoint 4/5
+  ✓ Legal's decision is approve
+  ✗ Procurement's decision is reject
+  ✓ every governing rule is cited (LEG-PRIV-0006, PROC-SOFT-9005)
+  ✓ rules cited correctly (this case needs no extra documents)
+  ✓ every policy holder took part
+
+跑完 35 次，失败 1 次，共 22 分钟。
+汇总：.venv/bin/python -m sim.sweep_report

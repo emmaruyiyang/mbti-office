@@ -1,0 +1,52 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_3b3d07a0",
+      "title": "EntCollab approval: Procurement Intake review for Engineering Productivity (case_id CASE-2026-0008).",
+      "spec": "Project Beacon Analytics Rollout is submitted by Engineering Productivity on 2026-05-03. The intake covers a procurement intake review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Submit a Zip Request for\n\n1.\"\n\nBusiness parameters: case_id=CASE-2026-0008; project_name=Beacon Analytics Rollout; applicant_department=Engineering Productivity; application_date=2026-05-03; purchase_category=partner_revenue_payments; proposal_type=RLOA.\n\nThis case needs a decision from each of these approval roles: Finance (finance), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_049dc176"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_049dc176",
+      "task_id": "T_3b3d07a0",
+      "author": "SUP",
+      "title": "CASE-2026-0008 final adjudication",
+      "content": "finance: require_preapproval\nRule: FIN-RLOA-0001 (proposal_type=RLOA). It needs cfo_preapproval and e_group_preapproval. The CFO email exists, but the sender is only \"CFO\" and the name link needs confirming. The e-group record (E-004) has no signature, attendees or outcome, so it does not show e-group approval. The rule therefore does not fold to approve. No documents are requested. The missing item is a pre-approval.\n\nprocurement: require_preapproval\nRule: PROC-ZIP-0006 (Procurement Intake, purchase_category=partner_revenue_payments, so a Zip request is needed). This rule was reported by ENTJ, the colleague who holds the procurement policy. It folds to approve only with evidence of designated_approver_preapproval. The E-002 email comes from an unnamed \"Designated Approver (per RACI)\" and has no Zip request number, so it is not verifiable. No documents are required.\n\nAdditional documents required: none.",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 6,
+    "ENTJ": 9,
+    "ESTJ": 8,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

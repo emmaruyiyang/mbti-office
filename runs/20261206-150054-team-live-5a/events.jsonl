@@ -1,0 +1,27 @@
+{"seq": 1, "tick": 0, "wall": 1796587255.079, "actor": "world", "type": "task_created", "task": "T_ed03a4bb", "title": "Design a 3-month onboarding plan for a new engineer joining a 10-person backend team. Cove", "parent": null}
+{"seq": 2, "tick": 0, "wall": 1796587255.079, "actor": "INTJ", "type": "entry_assigned", "task": "T_ed03a4bb", "mode": "team"}
+{"seq": 3, "tick": 1, "wall": 1796587255.079, "actor": "world", "type": "tick_start"}
+{"seq": 4, "tick": 1, "wall": 1796587255.079, "actor": "INTJ", "type": "task_created", "task": "T_bdc7fbf2", "title": "subtask 1", "parent": "T_ed03a4bb"}
+{"seq": 5, "tick": 1, "wall": 1796587255.079, "actor": "INTJ", "type": "task_created", "task": "T_7c199a79", "title": "subtask 2", "parent": "T_ed03a4bb"}
+{"seq": 6, "tick": 1, "wall": 1796587255.079, "actor": "INTJ", "type": "task_created", "task": "T_43937526", "title": "subtask 3", "parent": "T_ed03a4bb"}
+{"seq": 7, "tick": 1, "wall": 1796587255.079, "actor": "INTJ", "type": "task_split", "task": "T_ed03a4bb", "children": ["T_bdc7fbf2", "T_7c199a79", "T_43937526"]}
+{"seq": 8, "tick": 1, "wall": 1796587255.079, "actor": "INTJ", "type": "assign", "task": "T_bdc7fbf2", "to": "ISTP", "note": "stub assignment"}
+{"seq": 9, "tick": 1, "wall": 1796587255.079, "actor": "INTJ", "type": "assign", "task": "T_7c199a79", "to": "ISTP", "note": "stub assignment"}
+{"seq": 10, "tick": 1, "wall": 1796587255.079, "actor": "INTJ", "type": "assign", "task": "T_43937526", "to": "INTP", "note": "stub assignment"}
+{"seq": 11, "tick": 1, "wall": 1796587255.079, "actor": "INTJ", "type": "llm_usage", "calls": 5, "tok_in": 0, "tok_out": 0, "tok_cache_read": 0, "searches": 0}
+{"seq": 12, "tick": 2, "wall": 1796587255.079, "actor": "world", "type": "tick_start"}
+{"seq": 13, "tick": 2, "wall": 1796587255.079, "actor": "INTJ", "type": "llm_usage", "calls": 1, "tok_in": 0, "tok_out": 0, "tok_cache_read": 0, "searches": 0}
+{"seq": 14, "tick": 2, "wall": 1796587255.082, "actor": "ISTP", "type": "artifact_posted", "task": "T_bdc7fbf2", "artifact": "A_e33fe068", "title": "subtask 1", "chars": 13, "builds_on": [], "sources": []}
+{"seq": 15, "tick": 2, "wall": 1796587255.082, "actor": "ISTP", "type": "submit_back", "task": "T_bdc7fbf2", "to": "INTJ", "note": "stub: finished"}
+{"seq": 16, "tick": 2, "wall": 1796587255.082, "actor": "ISTP", "type": "artifact_posted", "task": "T_7c199a79", "artifact": "A_b25fa31a", "title": "subtask 2", "chars": 13, "builds_on": [], "sources": []}
+{"seq": 17, "tick": 2, "wall": 1796587255.082, "actor": "ISTP", "type": "submit_back", "task": "T_7c199a79", "to": "INTJ", "note": "stub: finished"}
+{"seq": 18, "tick": 2, "wall": 1796587255.082, "actor": "ISTP", "type": "llm_usage", "calls": 5, "tok_in": 0, "tok_out": 0, "tok_cache_read": 0, "searches": 0}
+{"seq": 19, "tick": 2, "wall": 1796587255.082, "actor": "INTP", "type": "artifact_posted", "task": "T_43937526", "artifact": "A_178da1cf", "title": "subtask 3", "chars": 13, "builds_on": ["A_e33fe068", "A_b25fa31a"], "sources": ["ISTP"]}
+{"seq": 20, "tick": 2, "wall": 1796587255.082, "actor": "INTP", "type": "submit_back", "task": "T_43937526", "to": "INTJ", "note": "stub: finished"}
+{"seq": 21, "tick": 2, "wall": 1796587255.082, "actor": "INTP", "type": "llm_usage", "calls": 3, "tok_in": 0, "tok_out": 0, "tok_cache_read": 0, "searches": 0}
+{"seq": 22, "tick": 3, "wall": 1796587255.082, "actor": "world", "type": "tick_start"}
+{"seq": 23, "tick": 3, "wall": 1796587255.082, "actor": "INTJ", "type": "assign", "task": "T_bdc7fbf2", "to": "ENFP", "note": "stub assignment"}
+{"seq": 24, "tick": 3, "wall": 1796587255.082, "actor": "INTJ", "type": "assign", "task": "T_7c199a79", "to": "ISTP", "note": "stub assignment"}
+{"seq": 25, "tick": 3, "wall": 1796587255.083, "actor": "INTJ", "type": "assign", "task": "T_43937526", "to": "ISTP", "note": "stub assignment"}
+{"seq": 26, "tick": 3, "wall": 1796587255.083, "actor": "INTJ", "type": "llm_usage", "calls": 4, "tok_in": 0, "tok_out": 0, "tok_cache_read": 0, "searches": 0}
+{"seq": 27, "tick": 3, "wall": 1796587255.083, "actor": "world", "type": "rollout_end"}

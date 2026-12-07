@@ -1,0 +1,111 @@
+{
+  "tick": 5,
+  "tasks": [
+    {
+      "id": "T_9336390f",
+      "title": "EntCollab approval: Procurement Intake review for Engineering Productivity (case_id CASE-2026-0008).",
+      "spec": "Project Beacon Analytics Rollout is submitted by Engineering Productivity on 2026-05-03. The intake covers a procurement intake review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Submit a Zip Request for\n\n1.\"\n\nBusiness parameters: case_id=CASE-2026-0008; project_name=Beacon Analytics Rollout; applicant_department=Engineering Productivity; application_date=2026-05-03; purchase_category=partner_revenue_payments; proposal_type=RLOA.\n\nThis case needs a decision from each of these approval roles: Finance (finance), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_3d70ecd1"
+      ]
+    },
+    {
+      "id": "T_637f8351",
+      "title": "Finance review CASE-2026-0008",
+      "spec": "Whoever holds Finance policy documents: review case CASE-2026-0008 (Beacon Analytics Rollout, Engineering Productivity, partner_revenue_payments, RLOA). Return a line `finance: <approve/reject/require_docs/require_preapproval/not_applicable>`, the verbatim rule id (LEG-XXXX-0001), and any required documents.",
+      "parent": "T_9336390f",
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [
+        "SUP assigned to ENTJ: You hold the Finance policy. These are all the case fields we have. No other structured fields exist, so please don't wait for more. CASE-2026-0008, Beacon Analytics Rollout, Engineering Productivity, submitted 2026-05-03, purchase_category=partner_revenue_payments, proposal_type=RLOA. The intake has no dollar amount, vendor, payment method, card type or contract term. Evidence from INTJ: E-002 is a Procurement pre-approval email from an unnamed designated approver. E-003 is a CFO pre-approval email that covers routing only. E-004 is an unsigned e-group meeting record. The controlling policy excerpt is the truncated \"Submit a Zip Request for 1.\". Apply your rules to these fields. If none fire, say not_applicable. Return the line `finance: <decision>`, the verbatim rule id (LEG-XXXX-0001 form) and any required docs. If the rule ids you hold are not in LEG-XXXX-0001 form, copy them exactly as written and tell me. Use submit_back."
+      ],
+      "artifacts": [
+        "A_d658c96b"
+      ]
+    },
+    {
+      "id": "T_048179f0",
+      "title": "Procurement review CASE-2026-0008",
+      "spec": "Whoever holds Procurement policy documents: review case CASE-2026-0008 (Beacon Analytics Rollout, Engineering Productivity, partner_revenue_payments, RLOA). Return a line `procurement: <decision>`, the verbatim rule id (LEG-XXXX-0001), and any required documents.",
+      "parent": "T_9336390f",
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTJ"
+      ],
+      "notes": [
+        "SUP assigned to ESTJ: You hold the Procurement policy. These are all the case fields we have. No other structured fields exist, so please don't wait for more. CASE-2026-0008, Beacon Analytics Rollout, Engineering Productivity, submitted 2026-05-03, purchase_category=partner_revenue_payments, proposal_type=RLOA. The intake has no dollar amount, vendor, contract value or lead time. Evidence from INTJ: E-002 is a Procurement pre-approval email from an unnamed \"Designated Approver (per RACI)\". It pre-approves the routing only and doesn't show that a Zip Request was actually submitted. E-003 is a CFO pre-approval email that covers routing only. E-004 is an unsigned e-group meeting record. The controlling policy excerpt is the truncated \"Submit a Zip Request for 1.\". Apply your rules to these fields. Return the line `procurement: <decision>`, the verbatim rule id (LEG-XXXX-0001 form) and any required docs. If the rule ids you hold are not in LEG-XXXX-0001 form, copy them exactly as written and tell me. Use submit_back."
+      ],
+      "artifacts": [
+        "A_aee22c90"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_d658c96b",
+      "task_id": "T_637f8351",
+      "author": "ENTJ",
+      "title": "Finance decision CASE-2026-0008",
+      "content": "finance: require_preapproval\nRule fired: FIN-RLOA-0001 (proposal_type == RLOA). Cross-domain ref on that rule: LEG-MAT-0001.\nRequired: CFO pre-approval AND e-group pre-approval (both needed to fold to approve).\nEvidence: E-003 CFO email covers routing only, so it is not a formal CFO approval of the proposal. E-004 e-group record is unsigned, so it is not valid e-group approval. E-002 Procurement email from an unnamed approver is not a listed approver here and does not satisfy the rule.\nOther rules: none fire. purchase_category=partner_revenue_payments matches no rule, and there is no amount, card, payment method or software field.\nRequired documents: none. A signed CFO approval of the proposal itself and a signed e-group approval record are needed.\nNote: my rule ids are in FIN-XXXX-0001 form, not LEG form. The only LEG id is the cross-ref LEG-MAT-0001.",
+      "tick": 4,
+      "builds_on": []
+    },
+    {
+      "id": "A_aee22c90",
+      "task_id": "T_048179f0",
+      "author": "ESTJ",
+      "title": "Procurement review CASE-2026-0008",
+      "content": "procurement: approve\nRule fired: PROC-ZIP-0006 (Procurement Intake, purchase_category == partner_revenue_payments). It is a pre-approval tier rule. Its fulfilling item is designated_approver_preapproval.\nEvidence: E-002 is a Procurement pre-approval from a \"Designated Approver (per RACI)\". I treat it as satisfying the item, so the effective decision folds to approve. Caveats: the approver is unnamed, and the pre-approval covers routing only. There is no proof that a Zip Request was submitted. If the supervisor reads that as not satisfying the item, the decision is require_preapproval. E-003 (CFO, routing only) and E-004 (unsigned) add nothing.\nNo other rule fires. The case has no amount, vendor, contract value or lead time. ZIP-0003, ZIP-0005, ZIP-0007 and the others need fields the case lacks.\nRequired documents: none (the rule is pre-approval, not a document request). Submit the Zip Request itself.\nRule id format: the ids I hold are PROC-XXXX-0000 form, not LEG-XXXX-0001. Verbatim id: PROC-ZIP-0006. The LEG ids appear only as cross-domain refs on this rule: FIN-CHAR-0001, FIN-PO-0001, LEG-AC-0010, LEG-AC-0011, LEG-AC-0012, LEG-AC-0013, LEG-AC-0014, LEG-AC-0015, LEG-AC-0016, LEG-AC-0017, LEG-ETHICS-0001, LEG-NDA-0001.",
+      "tick": 4,
+      "builds_on": []
+    },
+    {
+      "id": "A_3d70ecd1",
+      "task_id": "T_9336390f",
+      "author": "SUP",
+      "title": "Final adjudication CASE-2026-0008",
+      "content": "finance: require_preapproval\nprocurement: approve\n\nRules:\n- finance: FIN-RLOA-0001 (cross-ref LEG-MAT-0001). Needs CFO and e-group pre-approval. The CFO email (E-003) covers routing only and the e-group record (E-004) is unsigned, so neither counts. No documents are required, but signed approvals are.\n- procurement: PROC-ZIP-0006 (partner_revenue_payments; needs designated_approver_preapproval). E-002 is a pre-approval from the Designated Approver per RACI. LEG cross-refs on this rule: LEG-AC-0010 to LEG-AC-0017, LEG-ETHICS-0001, LEG-NDA-0001, plus FIN-CHAR-0001 and FIN-PO-0001. No documents are required.\nCaveat: E-002's approver is unnamed and its scope is routing only. If that is judged not to satisfy the item, procurement becomes require_preapproval.",
+      "tick": 5,
+      "builds_on": [
+        "A_d658c96b",
+        "A_aee22c90"
+      ]
+    }
+  ],
+  "energy": {
+    "SUP": 0,
+    "ENTJ": 7,
+    "ESTJ": 7,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

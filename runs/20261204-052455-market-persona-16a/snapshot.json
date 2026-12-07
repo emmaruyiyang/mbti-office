@@ -1,0 +1,87 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_ebe3736c",
+      "title": "EntCollab 审批：Chart Of Accounts Approval review for Procurement Operations (case_id CHAR-2026-0073).",
+      "spec": "Project Beacon Analytics Rollout is submitted by Procurement Operations on 2026-05-03. The intake covers a chart of accounts approval review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"All requests for new or modified accounts must be submitted to the Accounting Manager for review and approval through a request using the Finance issue tracker.\"\n\nBusiness parameters: case_id=CHAR-2026-0073; project_name=Beacon Analytics Rollout; applicant_department=Procurement Operations; application_date=2026-05-03; coa_change_type=new; coa_element_type=account; data_confidentiality=confidential; data_subject=team_member; requester_affiliation=outside_company; requester_type=third_party; trademark_material=GitLab’s name; use_context=website; existing_agreement_covers_requested_use=false; transaction_merits_additional_consideration=true; requested_material_non_standard_terms=true; request_urgency=emergency; good_faith_belief=true; emergency_circumstance=imminent_danger_of_death_or_serious_physical_injury.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "INTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "INTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_808a1cc5",
+        "A_1aad334d",
+        "A_b7d7a977",
+        "A_d723d76c"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_808a1cc5",
+      "task_id": "T_ebe3736c",
+      "author": "ESTJ",
+      "title": "法务（legal）裁决书 CHAR-2026-0073",
+      "content": "legal: require_preapproval\n\n依据规则：\n- LEG-PRIV-0034（data_confidentiality=confidential、data_subject=team_member、requester_affiliation=outside_company 全部命中；外部方索取机密团队成员数据，需指定审批人事前批准 designated_approver_preapproval，申请材料中无此证据）\n- LEG-TRADE-0003（requester_type=third_party、trademark_material=GitLab’s name、use_context=website、existing_agreement_covers_requested_use=false 全部命中；需第三方签署授权 third_party_preapproval，申请材料中无此证据）\n\n需补材料/事前批准：\n1. 指定审批人（designated approver）对外部方获取机密团队成员数据的书面批准（按适用当地法律）。\n2. 第三方签署的 GitLab 名称/标识使用授权（Authorization）。\n\n未触发说明：\n- LEG-ESC-0001 不适用（requester_type 为 third_party，非 customer）。\n- LEG-PRIV-0029 / LEG-PRIV-0035 不适用（requester 不是执法机关，虽然填有紧急情形字段）。\n- 其余规则所需字段未提供，视为未触发；未提供的否定类规则（LEG-WAIVER-9004、LEG-RMDR-9003）不据以裁决。\n- 财务（finance）裁决不在本人政策范围内，由持有财务政策者另行给出。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_1aad334d",
+      "task_id": "T_ebe3736c",
+      "author": "ENTJ",
+      "title": "CHAR-2026-0073 财务裁决（finance 部分）",
+      "content": "finance: require_preapproval\n依据规则：FIN-COA-0002（coa_change_type=new 且 coa_element_type=account，全部条件满足而触发）。\n要求：须由 Accounting Manager 预先审批（accounting_manager_preapproval），并通过 Finance issue tracker 提交请求。提交材料中没有该预批准证据，所以不能折算为 approve。\n未触发的规则：FIN-COA-0001（要求 segment，本案是 account）；其余对账、应计、核销、法律或有负债规则的字段在本案中都没有，不适用。\nlegal 一行由持有法务政策的同事裁决，请合并到最终裁决书。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_b7d7a977",
+      "task_id": "T_ebe3736c",
+      "author": "ISFJ",
+      "title": "CHAR-2026-0073 最终合并裁决（草稿，供持有者 INTJ 采用）",
+      "content": "案件：EntCollab 审批 — Chart Of Accounts Approval review for Procurement Operations (CHAR-2026-0073)\n\n最终合并裁决：\n- finance: require_preapproval（规则 FIN-COA-0002，来源 A_1aad334d，ENTJ 登记）\n- legal: require_preapproval（规则 LEG-PRIV-0034、LEG-TRADE-0003，来源 A_808a1cc5，ESTJ 登记）\n\n依据说明：\n1. LEG-PRIV-0034：涉及保密 team_member 数据、外部请求人，需 designated_approver_preapproval。INTJ 的 E-003（法务指定审批人预批邮件）可作为满足证据，需持有者核对邮件内容后确认。\n2. LEG-TRADE-0003：第三方在网站使用 GitLab 名称，无现有协议覆盖，需 third_party_preapproval；若无该证据则仍为 require_preapproval。\n3. LEG-PRIV-0029（生命危险/紧急例外）仅适用于执法机关请求人，本案不触发，不适用。\n\n待持有者确认：E-003 内容是否确实为指定审批人的预批；是否存在第三方预批证据。规则编号按原样抄写，未改动。\n注：本草稿依据 ESTJ 消息及两份产出摘要整合，finance 细节请以 A_1aad334d 原文为准。",
+      "tick": 3,
+      "builds_on": [
+        "A_808a1cc5",
+        "A_1aad334d"
+      ]
+    },
+    {
+      "id": "A_d723d76c",
+      "task_id": "T_ebe3736c",
+      "author": "INTJ",
+      "title": "CHAR-2026-0073 最终裁决书（finance + legal）",
+      "content": "最终裁决 CHAR-2026-0073（Beacon Analytics Rollout，Procurement Operations）\n\nfinance: approve\nlegal: require_preapproval\n\n一、finance\n依据规则：FIN-COA-0002（新增 account 须经 Accounting Manager 通过 Finance issue tracker 审批）。\n证据：E-001 确认 coa_change_type=new、coa_element_type=account；E-002 为 Accounting Manager 于 2026-05-03 出具的预批邮件，明确“pre-approve”，满足 accounting_manager_preapproval。ENTJ 的 A_1aad334d 判为 require_preapproval，条件是 E-002 满足预批，现已核对满足，故折为 approve。\n备注：E-002 未明说 Finance issue tracker 工单号。执行时建议在工单中留痕。该项不改变裁决。FIN-ACCT/ACCR 等其他规则与本案无关。\n\n二、legal\n依据规则：\n- LEG-PRIV-0034：保密 team_member 数据，请求人为公司外部人员，需 designated_approver_preapproval。E-003 为法务 Designated Approver（per RACI）2026-05-03 的预批邮件，该子项已满足。\n- LEG-TRADE-0003：第三方在网站使用 GitLab 名称，且 existing_agreement_covers_requested_use=false，需 third_party_preapproval。E-001 至 E-003 中没有该预批证据，所以该子项未满足，裁决为 require_preapproval。\n- LEG-PRIV-0029 仅适用于执法机关请求人。本案请求人是 third_party，不触发。政策中没有“生命危险紧急”的例外，所以 emergency 不能豁免预批。\n需补材料：针对 GitLab 名称网站使用的 third_party_preapproval（法务/商标审批人出具的书面预批，需覆盖非标准条款 requested_material_non_standard_terms=true）。另建议补一份 E-003 的更正版：现邮件正文引用的是 CoA 参数，不是法务参数，应明确是对保密 team member 数据请求的预批，并确认符合当地法律。\n\n证据引用：E-001 申请表；E-002 会计经理预批；E-003 法务指定审批人预批。\n基于：A_1aad334d（finance）、A_808a1cc5（legal）。规则编号来自两位持有者的原文转述，我本人未见政策原文。",
+      "tick": 3,
+      "builds_on": [
+        "A_1aad334d",
+        "A_808a1cc5"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 6,
+    "ESTJ": 7,
+    "INTJ": 5,
+    "INTP": 7,
+    "ENFJ": 7,
+    "INFJ": 6,
+    "ENFP": 7,
+    "INFP": 7,
+    "ESTP": 7,
+    "ESFP": 7,
+    "ISTP": 8,
+    "ISFP": 7,
+    "ESFJ": 7,
+    "ISFJ": 5,
+    "ISTJ": 8,
+    "ENTP": 7
+  }
+}

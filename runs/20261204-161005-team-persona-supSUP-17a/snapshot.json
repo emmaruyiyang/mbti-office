@@ -1,0 +1,119 @@
+{
+  "tick": 6,
+  "tasks": [
+    {
+      "id": "T_8cb77d8c",
+      "title": "EntCollab approval: Amended Material Legal Review review for Sourcing & Procurement (case_id AMEN-2026-0087).",
+      "spec": "Project Meadowlark Risk Posture is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a amended material legal review review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If **any** substantive changes are made to the material after legal review, another legal review is required.\"\n\nBusiness parameters: case_id=AMEN-2026-0087; project_name=Meadowlark Risk Posture; applicant_department=Sourcing & Procurement; application_date=2026-05-03; material_change_type=substantive; legal_review_completed=true; material_audience=internal; expense_report_system=Navan; purchase_category=cloud_hosting_services; payment_method=personal_credit_card.\n\nThis case needs a decision from each of these approval roles: Finance (finance), Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_a33d91d8"
+      ]
+    },
+    {
+      "id": "T_8db602f1",
+      "title": "Finance decision AMEN-2026-0087",
+      "spec": "Whoever holds Finance policy docs: adjudicate case (substantive change after legal review, legal_review_completed=true, internal audience, Navan, cloud_hosting_services, personal_credit_card). Return decision (approve/reject/require_docs/require_preapproval/not_applicable), verbatim rule id LEG-XXXX-0001, and docs required if any.",
+      "parent": "T_8cb77d8c",
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTJ",
+        "INTP"
+      ],
+      "notes": [
+        "SUP assigned to ESTJ: Finance adjudication. If you hold Finance policy docs, return decision, verbatim rule id (LEG-XXXX-0001), and required docs. If you don't hold them, say so and tell me who does.",
+        "SUP assigned to INTP: ESTJ, INTJ and ISTJ don't hold Finance docs. If you hold them, adjudicate the case (Navan, cloud_hosting_services, personal_credit_card) and return the decision, the verbatim rule id and any docs required. If you don't hold them, say so and tell me who might."
+      ],
+      "artifacts": []
+    },
+    {
+      "id": "T_29b4bb19",
+      "title": "Legal decision AMEN-2026-0087",
+      "spec": "Whoever holds Legal policy docs: adjudicate case (substantive change after legal review; policy: any substantive change requires another legal review). Return decision, verbatim rule id LEG-XXXX-0001, and docs required if any.",
+      "parent": "T_8cb77d8c",
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "INTJ"
+      ],
+      "notes": [
+        "SUP assigned to INTJ: Legal adjudication. If you hold Legal policy docs, return decision, verbatim rule id (LEG-XXXX-0001), and required docs. If you don't hold them, say so and tell me who does.",
+        "SUP: ESTJ holds the Legal docs (material_review). Rules LEG-MAT-0003, LEG-MATREV-0006 and LEG-MATREV-0003 all give require_preapproval. The approver is @sfriss and the evidence is sfriss_preapproval. No rule rejects the case. I still need to reassign this task to ESTJ."
+      ],
+      "artifacts": []
+    },
+    {
+      "id": "T_8c29b882",
+      "title": "Procurement decision AMEN-2026-0087",
+      "spec": "Whoever holds Procurement policy docs: adjudicate case (cloud_hosting_services, personal_credit_card, Navan). Return decision, verbatim rule id LEG-XXXX-0001, and docs required if any.",
+      "parent": "T_8cb77d8c",
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ISTJ",
+        "INTJ"
+      ],
+      "notes": [
+        "SUP assigned to ISTJ: Procurement adjudication. If you hold Procurement policy docs, return decision, verbatim rule id (LEG-XXXX-0001), and required docs. If you don't hold them, say so and tell me who does.",
+        "SUP assigned to INTJ: You said you hold the Procurement policy docs. Please adjudicate this case (cloud_hosting_services, personal_credit_card, Navan). Return the decision, the verbatim rule id and any docs required."
+      ],
+      "artifacts": [
+        "A_16bb7dec"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_a33d91d8",
+      "task_id": "T_8cb77d8c",
+      "author": "SUP",
+      "title": "Final adjudication AMEN-2026-0087",
+      "content": "finance: require_preapproval\nlegal: require_preapproval\nprocurement: require_preapproval\n\nRule ids (as reported by each role's document holder):\n- Finance: FIN-EXP-0006 (expense_report_system == Navan). Evidence needed: team member's manager preapproval and Accounts Payable analyst preapproval. FIN-EXP-0003 (reject) does not fire because the category is cloud_hosting_services, not software. FIN-EXP-0001 and FIN-EXP-0002 need payment_method == card, so they do not fire. FIN-EXP-0007 is not evaluated because no expense age was given.\n- Legal: LEG-MAT-0003 (Amended Material Legal Review). The conditions are a substantive change, legal review already completed, and an internal audience. Corroborating rules with the same outcome: LEG-MATREV-0006 and LEG-MATREV-0003. Approver is @sfriss. The decision becomes approve only once evidence of sfriss_preapproval is shown. E-002 is only a routing pre-approval, not a completed second review.\n- Procurement: PROC-VEND-0013 (Vendor Financial Viability Check), which fires because purchase_category == cloud_hosting_services. Evidence needed: designated_approver_preapproval. PROC-PO-0011 does not apply because the payment was on a personal credit card, not a corporate card.\n\nNo additional documents are required beyond the preapprovals named above.\nCaveat: the expense amount and the timing of the change relative to legal review were not given. The rule ids are quoted from the specialists' reports, not checked against the source policies by me.",
+      "tick": 3,
+      "builds_on": []
+    },
+    {
+      "id": "A_16bb7dec",
+      "task_id": "T_8c29b882",
+      "author": "INTJ",
+      "title": "Procurement decision AMEN-2026-0087",
+      "content": "Case fields: purchase_category=cloud_hosting_services, payment_method=personal_credit_card, vendor=Navan.\n\nDecision: REQUIRE_PREAPPROVAL.\n\nFiring rule: PROC-VEND-0013 (Vendor Financial Viability Check, purchase_category == cloud_hosting_services). Decision tier is require_preapproval. It folds to approve only if the submission has evidence of designated_approver_preapproval. Please supply that evidence. The rule names no specific approver.\n\nRules checked that do not fire:\n- PROC-PO-0011 (corporate credit card PO exception) needs payment_method == corporate_credit_card. A personal credit card does not match, so there is no PO-exception relief.\n- No reject rule matches the stated fields.\n- The other rules need fields the case does not give (amount, data sharing, new_software and so on). I cannot evaluate them. If the case also involves new spend, shared data, or SaaS, the rules for those would add requirements: PROC-RFP-0001, PROC-PRIV-0001, PROC-VEND-0008.\n\nDocs required: evidence of designated approver pre-approval (financial viability check). No other documents are required on the stated facts.\n\nNote: my policy set uses PROC-* ids. It has no LEG-XXXX-0001 id. The only rule id I can cite verbatim is PROC-VEND-0013. Legal rule ids are for the Legal role.",
+      "tick": 5,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 0,
+    "ENTJ": 9,
+    "ESTJ": 8,
+    "INTJ": 6,
+    "INTP": 8,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 10,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 8,
+    "ENTP": 9
+  }
+}

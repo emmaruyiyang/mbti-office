@@ -1,0 +1,67 @@
+{
+  "tick": 8,
+  "tasks": [
+    {
+      "id": "T_d3a32acd",
+      "title": "EntCollab 审批：Fraud Reporting Escalation review for Infrastructure Operations (case_id FRAU-2026-0113).",
+      "spec": "Project Gateway Procurement Modernization is submitted by Infrastructure Operations on 2026-05-03. The intake covers a fraud reporting escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If a manager suspects fraud, or has received a report of fraud from a Team Member, they must immediately contact the CLO.\"\n\nBusiness parameters: case_id=FRAU-2026-0113; project_name=Gateway Procurement Modernization; applicant_department=Infrastructure Operations; application_date=2026-05-03; manager_suspects_fraud=true; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "held",
+      "holder": "ESFJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ",
+        "ENFJ",
+        "ISTJ",
+        "ISFJ",
+        "INTJ",
+        "ISTP",
+        "INTP",
+        "INFJ",
+        "ESFJ"
+      ],
+      "notes": [
+        "ENFJ: ENFJ 核对：我手上没有采购（procurement）政策文件，无法依据规则编号裁决，不编造。法务行已有底稿 A_bd79d169（legal: require_preapproval, LEG-AC-0023, 需补 clo_preapproval）。转交给可能持有采购政策的同事，请持有者直接判 procurement 一行，然后 post_artifact（builds_on 填 A_bd79d169）并 complete。",
+        "ISTJ: ISTJ 核对：我手上没有采购（procurement）政策文件，无法给出带规则编号的 procurement 裁决，不编造。法务底稿 A_bd79d169 保持不变（legal: require_preapproval, LEG-AC-0023, 需补 clo_preapproval）。已转给 ISFJ，请其核对是否持有采购政策。",
+        "ISFJ: ISFJ 核对：我手上没有采购（procurement）政策文件，无法给出带规则编号的 procurement 裁决，不编造。法务底稿 A_bd79d169 不变（legal: require_preapproval, LEG-AC-0023, 需补 clo_preapproval）。转给 INTJ 核对。",
+        "INTJ: INTJ 核对：我手上只有申请表 E-001，没有采购（procurement）政策文件，没有可抄写的采购规则编号，不编造。法务底稿 A_bd79d169 不变（legal: require_preapproval, LEG-AC-0023, 需补 clo_preapproval）。已问过的人：ENTJ、ENFJ、ISTJ、ISFJ、INTJ，都没有采购政策。转给 ISTP，之后可试 INTP、INFJ、ESFJ。",
+        "ISTP: ISTP 核对：我手上没有采购（procurement）政策文件，没有可抄写的采购规则编号，不编造。法务底稿 A_bd79d169 不变（legal: require_preapproval, LEG-AC-0023, 需补 clo_preapproval）。已问过：ENTJ、ENFJ、ISTJ、ISFJ、INTJ、ISTP，均无。转给 INTP。",
+        "INTP: INTP 核对：我手上没有采购（procurement）政策文件，没有可抄写的采购规则编号，不编造。法务底稿 A_bd79d169 不变（legal: require_preapproval, LEG-AC-0023, 需补 clo_preapproval）。已问过：ENTJ、ENFJ、ISTJ、ISFJ、INTJ、ISTP、INTP，均无。转给 INFJ。未问：ESFJ、ENFP、INFP、ESTP、ESFP、ISFP、ENTP、ESTJ。",
+        "INFJ: INFJ 核对：我手上没有采购（procurement）政策文件，没有可抄写的采购规则编号，不编造。法务底稿 A_bd79d169 不变（legal: require_preapproval, LEG-AC-0023, 需补 clo_preapproval）。已问过：ENTJ、ENFJ、ISTJ、ISFJ、INTJ、ISTP、INTP、INFJ，均无。转给 ESFJ。未问：ENFP、INFP、ESTP、ESFP、ISFP、ENTP、ESTJ。"
+      ],
+      "artifacts": [
+        "A_bd79d169"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_bd79d169",
+      "task_id": "T_d3a32acd",
+      "author": "ENTJ",
+      "title": "法务（legal）裁决底稿 FRAU-2026-0113",
+      "content": "legal: require_preapproval\n依据规则：LEG-AC-0023（manager_suspects_fraud=true 触发；经理怀疑欺诈须立即联系 CLO）。\n需补/需具备：CLO 的书面预批/确认证据（clo_preapproval）。提交材料中没有该证据，所以不能折算为 approve。\n其他法务规则：提交字段里没有其他规则的触发条件，例如没有 payment_type、reporter_role 等字段。anticorruption_gating_any_yes=true 没有对应的具体规则字段，所以不据此另判。\nprocurement: 待定。我手上没有采购政策，需要持有采购政策的同事裁决后并入最终裁决书。",
+      "tick": 1,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "ENTJ": 8,
+    "ESTJ": 10,
+    "INTJ": 8,
+    "INTP": 8,
+    "ENFJ": 8,
+    "INFJ": 8,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 8,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 8,
+    "ISTJ": 8,
+    "ENTP": 10
+  }
+}

@@ -1,0 +1,14 @@
+{"seq": 1, "tick": 0, "wall": 1796375924.649, "actor": "ENTJ", "type": "material_given", "chars": 54507}
+{"seq": 2, "tick": 0, "wall": 1796375924.649, "actor": "ESTJ", "type": "material_given", "chars": 28279}
+{"seq": 3, "tick": 0, "wall": 1796375924.649, "actor": "INTJ", "type": "material_given", "chars": 4424}
+{"seq": 4, "tick": 0, "wall": 1796375924.649, "actor": "world", "type": "task_created", "task": "T_a378e21f", "title": "EntCollab approval: Contractor Background Screening review for Infrastructure Operations (case_id CONT-2026-0001).", "parent": null}
+{"seq": 5, "tick": 0, "wall": 1796375924.649, "actor": "ENTJ", "type": "entry_assigned", "task": "T_a378e21f", "mode": "swarm"}
+{"seq": 6, "tick": 1, "wall": 1796375924.649, "actor": "world", "type": "tick_start"}
+{"seq": 7, "tick": 1, "wall": 1796375936.151, "actor": "ENTJ", "type": "artifact_posted", "task": "T_a378e21f", "artifact": "A_cb450670", "title": "法务裁决（CONT-2026-0001）——待采购补全", "chars": 466, "builds_on": [], "sources": []}
+{"seq": 8, "tick": 1, "wall": 1796375936.152, "actor": "ENTJ", "type": "transfer", "to": "ESTJ", "note": "法务部分已在 artifact 登记：legal: require_preapproval，依据 LEG-EVAL-0001，需补 Area Sales Manager 或更高级别预批准。我没有采购政策。请持有采购政策的人（若不是你，请继续转给他）判采购裁决，然后另发一份最终裁决书 artifact，包含两行：`legal: require_preapproval`（LEG-EVAL-0001）和 `procurement: <裁决>`（附规则编号、需补材料），再 complete 任务 T_a378e21f。注意：案情参数 days_since_contract_completion=90、extension_beyond_initial_term=true 与背景审查免复审条款相关。"}
+{"seq": 9, "tick": 1, "wall": 1796375940.161, "actor": "ENTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 1554, "tok_cache_read": 23339, "searches": 0}
+{"seq": 10, "tick": 2, "wall": 1796375940.161, "actor": "world", "type": "tick_start"}
+{"seq": 11, "tick": 2, "wall": 1796375952.64, "actor": "ESTJ", "type": "artifact_posted", "task": "T_a378e21f", "artifact": "A_3ce60eff", "title": "最终裁决书 CONT-2026-0001", "chars": 598, "builds_on": ["A_cb450670"], "sources": ["ENTJ"]}
+{"seq": 12, "tick": 2, "wall": 1796375952.64, "actor": "ESTJ", "type": "task_completed", "task": "T_a378e21f", "note": "已登记最终裁决书：legal: require_preapproval；procurement: require_docs。"}
+{"seq": 13, "tick": 2, "wall": 1796375953.873, "actor": "ESTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 1008, "tok_cache_read": 13941, "searches": 0}
+{"seq": 14, "tick": 2, "wall": 1796375953.874, "actor": "world", "type": "rollout_end"}

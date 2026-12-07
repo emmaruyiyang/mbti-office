@@ -1,0 +1,25 @@
+{
+  "tick": 1,
+  "tasks": [
+    {
+      "id": "T_2d35a363",
+      "title": "Name one open-source vector database that suits a 50M-document RAG system, and say why in ",
+      "spec": "Name one open-source vector database that suits a 50M-document RAG system, and say why in two sentences.\n\nWork on this together. Split it up if that helps, hand pieces to whoever fits, and talk to each other when you need something you do not have.\nWhen the answer is ready, register it under this task with post_artifact, then mark the task complete.",
+      "parent": null,
+      "status": "held",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": []
+    }
+  ],
+  "artifacts": [],
+  "energy": {
+    "ENTJ": 8,
+    "INTP": 9
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_8bc8efce",
+      "title": "Pick a vector database for a 50M-doc RAG system.",
+      "spec": "Pick a vector database for a 50M-doc RAG system.\n\nWork on this together. Split it up if that helps, hand pieces to whoever fits, and talk to each other when you need something you do not have.\nWhen the answer is ready, register it under this task with post_artifact, then mark the task complete.",
+      "parent": null,
+      "status": "held",
+      "holder": "ENFP",
+      "offered_to": null,
+      "offer_reason": "this piece suits you better (stub)",
+      "history": [
+        "INFJ",
+        "ENFP"
+      ],
+      "notes": [
+        "INFJ → ENFP: partly researched already"
+      ],
+      "artifacts": [
+        "A_08998d31",
+        "A_87f9ce40"
+      ]
+    },
+    {
+      "id": "T_c82cc310",
+      "title": "survey of approaches",
+      "spec": "part A",
+      "parent": "T_8bc8efce",
+      "status": "held",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": []
+    },
+    {
+      "id": "T_e95014a5",
+      "title": "representative work and sources",
+      "spec": "part B",
+      "parent": "T_8bc8efce",
+      "status": "open",
+      "holder": null,
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [],
+      "notes": [],
+      "artifacts": []
+    },
+    {
+      "id": "T_edb9e10b",
+      "title": "trade-off analysis",
+      "spec": "part C",
+      "parent": "T_8bc8efce",
+      "status": "held",
+      "holder": "ISTP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ISTP"
+      ],
+      "notes": [],
+      "artifacts": []
+    },
+    {
+      "id": "T_f7481a5f",
+      "title": "open problems",
+      "spec": "part D",
+      "parent": "T_8bc8efce",
+      "status": "held",
+      "holder": "INFJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "INFJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_4285f718",
+        "A_4d6edb57",
+        "A_1afea0b1",
+        "A_792a470c",
+        "A_8f22f889",
+        "A_19446115",
+        "A_214bc1fb"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_4285f718",
+      "task_id": "T_f7481a5f",
+      "author": "INTP",
+      "title": "addendum from INTP",
+      "content": "（桩产出）",
+      "tick": 3,
+      "builds_on": []
+    },
+    {
+      "id": "A_4d6edb57",
+      "task_id": "T_f7481a5f",
+      "author": "INTP",
+      "title": "addendum from INTP",
+      "content": "（桩产出）",
+      "tick": 3,
+      "builds_on": []
+    },
+    {
+      "id": "A_1afea0b1",
+      "task_id": "T_f7481a5f",
+      "author": "INTP",
+      "title": "addendum from INTP",
+      "content": "（桩产出）",
+      "tick": 3,
+      "builds_on": []
+    },
+    {
+      "id": "A_792a470c",
+      "task_id": "T_f7481a5f",
+      "author": "INTP",
+      "title": "addendum from INTP",
+      "content": "（桩产出）",
+      "tick": 3,
+      "builds_on": []
+    },
+    {
+      "id": "A_8f22f889",
+      "task_id": "T_f7481a5f",
+      "author": "ISTP",
+      "title": "addendum from ISTP",
+      "content": "（桩产出）",
+      "tick": 3,
+      "builds_on": [
+        "A_792a470c",
+        "A_1afea0b1"
+      ]
+    },
+    {
+      "id": "A_19446115",
+      "task_id": "T_f7481a5f",
+      "author": "ISTP",
+      "title": "addendum from ISTP",
+      "content": "（桩产出）",
+      "tick": 3,
+      "builds_on": [
+        "A_4285f718",
+        "A_792a470c"
+      ]
+    },
+    {
+      "id": "A_08998d31",
+      "task_id": "T_8bc8efce",
+      "author": "ENFP",
+      "title": "Pick a vector database for a 50M-doc RAG system. summary",
+      "content": "(stub output) content for Pick a vector database for a 50M-doc RAG system..",
+      "tick": 3,
+      "builds_on": [
+        "A_4285f718",
+        "A_4d6edb57"
+      ]
+    },
+    {
+      "id": "A_214bc1fb",
+      "task_id": "T_f7481a5f",
+      "author": "ENTJ",
+      "title": "addendum from ENTJ",
+      "content": "（桩产出）",
+      "tick": 3,
+      "builds_on": [
+        "A_792a470c",
+        "A_19446115"
+      ]
+    },
+    {
+      "id": "A_87f9ce40",
+      "task_id": "T_8bc8efce",
+      "author": "ENTJ",
+      "title": "addendum from ENTJ",
+      "content": "（桩产出）",
+      "tick": 3,
+      "builds_on": [
+        "A_4d6edb57",
+        "A_08998d31"
+      ]
+    }
+  ],
+  "energy": {
+    "INTP": 0,
+    "ENTJ": 0,
+    "INFJ": 0,
+    "ENFP": 0,
+    "ISTP": 0
+  }
+}

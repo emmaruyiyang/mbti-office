@@ -1,0 +1,54 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_8f408967",
+      "title": "EntCollab approval: Vendor Financial Viability Check review for Channel Partnerships (case_id VEND-2026-0078).",
+      "spec": "Project Jasmine Sourcing Wave is submitted by Channel Partnerships on 2026-05-03. The intake covers a vendor financial viability check review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"4.\"\n\nBusiness parameters: case_id=VEND-2026-0078; project_name=Jasmine Sourcing Wave; applicant_department=Channel Partnerships; application_date=2026-05-03; service_customer_uptime_requirement=true; monitoring_area_accessibility=publicly_accessible; monitoring_systematic=true; monitoring_scale=large_scale.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [
+        "SUP: Legal review: monitoring_area_accessibility=publicly_accessible, monitoring_systematic=true, monitoring_scale=large_scale all match LEG-PRIV-0004 (DPIA) -> require_preapproval; no designated_approver_preapproval evidence in submission. No other legal rule fires. Awaiting Procurement decision from its policy holder."
+      ],
+      "artifacts": [
+        "A_5c0eab42"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_5c0eab42",
+      "task_id": "T_8f408967",
+      "author": "SUP",
+      "title": "Final adjudication VEND-2026-0078",
+      "content": "legal: require_preapproval\nRule: LEG-PRIV-0004 (DPIA; publicly_accessible + systematic + large_scale monitoring). Fulfilled only by designated_approver_preapproval, which is not in the submission. No other legal rule fires.\n\nprocurement: require_preapproval\nRule: PROC-VEND-0014 (Vendor Financial Viability Check; service_customer_uptime_requirement=true). Fulfilled by designated_approver_preapproval. No other documents required. (Reported by ENTJ, the procurement policy holder.)\n\nAdditional documents: none beyond designated_approver_preapproval for both roles.",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 5,
+    "ENTJ": 9,
+    "ESTJ": 8,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

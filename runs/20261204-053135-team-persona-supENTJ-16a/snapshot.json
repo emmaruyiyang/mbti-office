@@ -1,0 +1,53 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_91a8b00e",
+      "title": "EntCollab 审批：Procurement Intake review for Engineering Productivity (case_id CASE-2026-0088).",
+      "spec": "Project Riverbend Marketing Reset is submitted by Engineering Productivity on 2026-05-03. The intake covers a procurement intake review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Submit a Zip Request for\n\n1.\"\n\nBusiness parameters: case_id=CASE-2026-0088; project_name=Riverbend Marketing Reset; applicant_department=Engineering Productivity; application_date=2026-05-03; contract_value_usd=0; request_type=contract_review; material_topic=executive_organizational_changes; monitoring_area_accessibility=publicly_accessible; monitoring_systematic=true; monitoring_scale=large_scale; requestor_type=law_enforcement; preservation_extension_request_count=1.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [
+        "ENTJ: 法务初判：LEG-EXTMAT-0005(executive_organizational_changes)与LEG-PRIV-0004(大规模系统性公共区域监控)触发，均需 designated_approver_preapproval，案卷无证据 → require_preapproval。LEG-PRIV-0030因request_type≠preservation_extension_request不触发。采购裁决已向全员征集，待回复后出最终裁决书。"
+      ],
+      "artifacts": [
+        "A_9af16c3b"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_9af16c3b",
+      "task_id": "T_91a8b00e",
+      "author": "ENTJ",
+      "title": "CASE-2026-0088 最终裁决书（法务 + 采购）",
+      "content": "legal: require_preapproval\nprocurement: require_preapproval\n\n一、法务（legal）\n依据规则：LEG-EXTMAT-0005（material_topic==executive_organizational_changes）、LEG-PRIV-0004（monitoring_area_accessibility==publicly_accessible、monitoring_systematic==true、monitoring_scale==large_scale）。两条都触发，均要求 designated_approver_preapproval。\n未触发：LEG-PRIV-0030。它要求 request_type==preservation_extension_request，而本案 request_type=contract_review。\n证据评估：INTJ 核对了 E-002 预批准邮件，落款只写“Designated Approver (per RACI)”，没有姓名、职务和签名，也没有附 RACI 表。引用的条文残缺，对不上规则编号。因此不能认定它是有效的 designated_approver_preapproval，两条规则都不能折算为 approve。按 reject > require_preapproval > require_docs > approve 的优先级，裁决为 require_preapproval。\n需补材料：具名指定审批人的书面事先批准，需有姓名、职务和签名；RACI 依据；明确对应 LEG-EXTMAT-0005 和 LEG-PRIV-0004 的批准范围。\n\n二、采购（procurement）\n依据规则：PROC-ZIP-0005（contract_value_usd==0 且 request_type==contract_review）。采购规则原文来自 ESTJ。\n需补材料：指定审批人的书面事先批准；通过 Zip 提交 $0 合同审查请求。\nPROC-AGREE-0001 因缺少 document_source==vendor 和 document_signature_requested==true 两个字段，不判触发。如果文件来自供应商且要求我方签字，则需 Legal 和 Security 事先批准。",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "ENTJ": 6,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 10,
+    "ENFJ": 10,
+    "INFJ": 10,
+    "ENFP": 9,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 10,
+    "ISTJ": 10,
+    "ENTP": 10
+  }
+}

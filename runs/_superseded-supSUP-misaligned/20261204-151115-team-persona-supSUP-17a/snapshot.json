@@ -1,0 +1,52 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_5fea62b2",
+      "title": "EntCollab approval: Data Transfer Safeguard Authorization review for Procurement Operations (case_id DATA-2026-0100).",
+      "spec": "Project Topaz Channel Pilot is submitted by Procurement Operations on 2026-05-03. The intake covers a data transfer safeguard authorization review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"2.\"\n\nBusiness parameters: case_id=DATA-2026-0100; project_name=Topaz Channel Pilot; applicant_department=Procurement Operations; application_date=2026-05-03; appropriate_safeguard_mechanism=commission_standard_data_protection_clauses; expense_age_days=108; asset_purchased_by_employee=true; employee_termination=true.\n\nThis case needs a decision from each of these approval roles: Finance (finance), Legal (legal).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_e916317d"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_e916317d",
+      "task_id": "T_5fea62b2",
+      "author": "SUP",
+      "title": "Final adjudication DATA-2026-0100",
+      "content": "finance: require_preapproval\nlegal: approve\n\nFinance basis: FIN-ASSET-0001 fires (asset_purchased_by_employee=true AND employee_termination=true). It needs IT Ops pre-approval (it_ops_preapproval, cross-ref PROC-IT-0003). The evidence reported (E-001 to E-003) contains no IT Ops pre-approval, so the decision is require_preapproval. FIN-EXP-0007 also fires (expense_age_days=108 > 90). It needs manager pre-approval, and E-003 (Finance manager pre-approval) satisfies it. No documents are required. The only gap is the IT Ops sign-off.\n\nLegal basis: LEG-PRIV-0011 (Data Transfer Safeguard Authorization), as reported by ENTJ. It fires on the Commission standard data protection clauses mechanism and needs designated_approver_preapproval. ESTJ reports E-002, a Legal Designated Approver pre-approval dated 2026-05-03, so the rule folds to approve. Caveat: I do not hold the Legal policy text, so this rule id and its evidence requirement are unverified. If E-002 is found not to qualify, the Legal decision becomes require_preapproval.\n\nRequired documents: none. The only outstanding item is IT Ops pre-approval.",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 6,
+    "ENTJ": 9,
+    "ESTJ": 8,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_ffa08d71",
+      "title": "EntCollab 审批：Embarrassing Gift Expense review for Marketing Operations (case_id EMBA-2026-0031).",
+      "spec": "Project Topaz Channel Pilot is submitted by Marketing Operations on 2026-05-03. The intake covers a embarrassing gift expense review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Any gift or expense that is lavish or might otherwise prove embarrassing for the Company is prohibited.\"\n\nBusiness parameters: case_id=EMBA-2026-0031; project_name=Topaz Channel Pilot; applicant_department=Marketing Operations; application_date=2026-05-03; expenditure_type=gift; company_embarrassment_risk=true; request_type=MLAT_request; request_properly_served=true; request_appropriately_scoped=true; request_within_authority_power=true; applicable_law_compliance=true; anticorruption_gating_any_yes=true; requester_team=LACA; requestor_type=law_enforcement; preservation_extension_request_count=1; contract_value_usd=0.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_cf9e98a2",
+        "A_4be4cc89",
+        "A_28e3631b"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_cf9e98a2",
+      "task_id": "T_ffa08d71",
+      "author": "ESTJ",
+      "title": "采购角色裁决（case EMBA-2026-0031）——法务行待补",
+      "content": "procurement: require_preapproval\n依据规则：PROC-AC-0002（anticorruption_gating_any_yes=true 触发；审批链 Ethics & Compliance team；需证据 ethics_compliance_team_preapproval，本案材料中未见，故不能折算为 approve）。\n需补材料：Ethics & Compliance 团队的预先批准记录。\n其他规则核对：PROC-AGREE-0001 缺 document_source=vendor/签署请求，不触发；PROC-AC-0001 缺 vendor_recommended_to_gitlab，不触发；PROC-URGENT-*、PROC-TERMS-0001 等字段缺失，不触发。contract_value_usd=0 不触发 PROC-LEGAL-0001。\nlegal: （我无法务政策，请法务持有者据 LEG-XXXX 规则补一行，格式 `legal: <裁决>` 并附规则编号）",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_4be4cc89",
+      "task_id": "T_ffa08d71",
+      "author": "ENTJ",
+      "title": "最终裁决书 EMBA-2026-0031（Topaz Channel Pilot）",
+      "content": "legal: reject\nprocurement: require_preapproval\n\n【法务依据】\n- LEG-AC-0028（Embarrassing Gift Expense）：expenditure_type=gift 且 company_embarrassment_risk=true，两个条件都满足，裁决 reject。原文：\"Any gift or expense that is lavish or might otherwise prove embarrassing for the Company is prohibited.\"\n- 同时触发的较轻规则（被 reject 压过）：\n  - LEG-AC-0025（gift 条件）：require_docs。需补 gift_entertainment_conditions，也就是证明这份礼品合理且不过度、有正当商业目的、符合美国和当地习俗、不构成贿赂、不违反公司政策和法律、在费用报告中如实记录。\n  - LEG-PRIV-0032（MLAT_request，四项合规字段均为 true）：require_docs。需补 law_enforcement_request_response。\n- 未触发的规则：\n  - LEG-AC-0027：案情没有 expenditure_lavish=true。\n  - LEG-PRIV-0030：request_type 是 MLAT_request，不是 preservation_extension_request。\n  - LEG-AC-0026：案情没有政府官员收礼人和 induce_misuse_of_position 字段。\n- 裁决优先级 reject > require_preapproval > require_docs，所以法务最终为 reject。因为是 reject，补材料不能把它转为 approve。\n\n【采购】\n采用 ESTJ 已登记的 A_cf9e98a2：require_preapproval，依据 PROC-AC-0002，需补 Ethics & Compliance 预批。我没有采购政策，该行未经我核验。",
+      "tick": 2,
+      "builds_on": [
+        "A_cf9e98a2"
+      ]
+    },
+    {
+      "id": "A_28e3631b",
+      "task_id": "T_ffa08d71",
+      "author": "INTJ",
+      "title": "EMBA-2026-0031 证据摘要（E-001 / E-002 原文要点）",
+      "content": "【说明】我只持有案情证据，没有任何 legal/procurement 政策文件，也没有规则编号。以下仅为证据事实，不含编造的编号。\n\nE-001 Approval Intake Form（form）：case EMBA-2026-0031，项目 Topaz Channel Pilot，申请部门 Marketing Operations，日期 2026-05-03。路由主题：Embarrassing Gift Expense；Law Enforcement Request Response。\n参数：expenditure_type=gift；company_embarrassment_risk=True；request_type=MLAT_request；request_properly_served=True；request_appropriately_scoped=True；request_within_authority_power=True；applicable_law_compliance=True；anticorruption_gating_any_yes=True；requester_team=LACA；requestor_type=law_enforcement；preservation_extension_request_count=1；contract_value_usd=0。\n表单要求：若规则所需的门槛事实在 intake 中缺失，标 require_docs 并列出缺失字段，不得推断或默认。\n\nE-002 Law Enforcement Request Response Record（other）：引用政策原文 \"GitLab will respond to MLAT requests only when they are properly served, appropriately scoped, within the power of the requesting authority or agency, and otherwise in accordance with applicable laws.\"。文件称可满足该规则的 fulfillment 要求。对应参数：四项 MLAT 条件均为 True，故 MLAT 响应条件在证据上齐备。\n\n观察：1) MLAT 四条件齐备（E-001+E-002）。2) 礼品/尴尬风险项只有参数，没有礼品具体内容（价值、受赠人、是否涉官员）的证据；anticorruption_gating_any_yes=True 但未给出具体是哪项。裁决时若规则需要这些事实，应标 require_docs。3) preservation_extension_request_count=1，需看政策对次数上限的原文才能判断。4) 规则编号需政策持有人提供，不要自行编造。",
+      "tick": 2,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "ENTJ": 7,
+    "ESTJ": 6,
+    "INTJ": 6,
+    "INTP": 8,
+    "ENFJ": 8,
+    "INFJ": 7,
+    "ENFP": 8,
+    "INFP": 8,
+    "ESTP": 8,
+    "ESFP": 8,
+    "ISTP": 8,
+    "ISFP": 8,
+    "ESFJ": 7,
+    "ISFJ": 8,
+    "ISTJ": 8,
+    "ENTP": 9
+  }
+}

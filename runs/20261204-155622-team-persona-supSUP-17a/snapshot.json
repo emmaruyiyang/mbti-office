@@ -1,0 +1,52 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_5950cd13",
+      "title": "EntCollab approval: Procurement Intake review for Corporate Communications (case_id CASE-2026-0005).",
+      "spec": "Project Cascade Identity Pilot is submitted by Corporate Communications on 2026-05-03. The intake covers a procurement intake review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Submit a Zip Request for\n\n1.\"\n\nBusiness parameters: case_id=CASE-2026-0005; project_name=Cascade Identity Pilot; applicant_department=Corporate Communications; application_date=2026-05-03; request_type=renewal_existing_vendor_services; material_topic=quarterly_earnings; contract_value_usd=0; preservation_extension_request_count=1; requestor_type=law_enforcement.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_23e0312f"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_23e0312f",
+      "task_id": "T_5950cd13",
+      "author": "SUP",
+      "title": "Final adjudication CASE-2026-0005",
+      "content": "legal: not_applicable\nprocurement: require_preapproval\n\nRule ids:\n- legal: LEG-PRIV-0030 was evaluated and does not fire. It requires request_type == preservation_extension_request, but this case has request_type = renewal_existing_vendor_services. The requestor_type (law_enforcement) and preservation_extension_request_count (1) conditions match, but the rule needs all three. Legal's own caveat said the decision becomes not_applicable if request_type is not a preservation extension. No other Legal rule could be tested on the facts given.\n- procurement: PROC-ZIP-0002 (Procurement Intake) fires because request_type = renewal_existing_vendor_services.\n\nAdditional documents: evidence of designated_approver_preapproval. With it, the Procurement decision folds to approve.\n\nOpen points: PROC-AGREE-0001 needs document_source and document_signature_requested, which are unconfirmed. PROC-URGENT-0001 and PROC-URGENT-0002 need approval_lead_time_business_days, which is not given.",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 6,
+    "ENTJ": 8,
+    "ESTJ": 8,
+    "INTJ": 10,
+    "INTP": 10,
+    "ENFJ": 10,
+    "INFJ": 10,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 10,
+    "ISTJ": 10,
+    "ENTP": 10
+  }
+}

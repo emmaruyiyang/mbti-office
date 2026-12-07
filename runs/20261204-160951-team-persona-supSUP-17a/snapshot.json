@@ -1,0 +1,52 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_d49222ed",
+      "title": "EntCollab approval: Vendor Financial Viability Check review for Channel Partnerships (case_id VEND-2026-0078).",
+      "spec": "Project Jasmine Sourcing Wave is submitted by Channel Partnerships on 2026-05-03. The intake covers a vendor financial viability check review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"4.\"\n\nBusiness parameters: case_id=VEND-2026-0078; project_name=Jasmine Sourcing Wave; applicant_department=Channel Partnerships; application_date=2026-05-03; service_customer_uptime_requirement=true; monitoring_area_accessibility=publicly_accessible; monitoring_systematic=true; monitoring_scale=large_scale.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_0e63a360"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_0e63a360",
+      "task_id": "T_d49222ed",
+      "author": "SUP",
+      "title": "Final adjudication VEND-2026-0078",
+      "content": "Legal: require_preapproval\nProcurement: require_preapproval\n\nRules relied on:\n- Legal: LEG-PRIV-0004 (Data Protection Impact Assessment). All three conditions match: monitoring_area_accessibility=publicly_accessible, monitoring_systematic=true, monitoring_scale=large_scale.\n- Procurement: PROC-VEND-0014 (Vendor Financial Viability Check). It fires because service_customer_uptime_requirement=true.\n\nAdditional documents: none. Both rules need evidence of designated_approver_preapproval, which is the sign-off by the named approvers. With that evidence, each rule folds to approve.\n\nCaveats: Procurement rules PROC-VEND-0005 and PROC-VEND-0006 stay open because sanctions_match_detected was not supplied. Other Procurement triggers were also not supplied (cloud hosting, private company, data shared). Procurement should re-check if any of them turn out to be true. Source: ENTJ (Legal) and ESTJ (Procurement) reports.",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 6,
+    "ENTJ": 8,
+    "ESTJ": 8,
+    "INTJ": 10,
+    "INTP": 10,
+    "ENFJ": 10,
+    "INFJ": 10,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 10,
+    "ISTJ": 10,
+    "ENTP": 10
+  }
+}

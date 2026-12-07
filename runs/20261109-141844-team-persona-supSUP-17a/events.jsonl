@@ -1,0 +1,7 @@
+{"seq": 1, "tick": 0, "wall": 1794251925.59, "actor": "world", "type": "task_created", "task": "T_10db1023", "title": "调研：video understanding agent 目前是怎么做的", "parent": null}
+{"seq": 2, "tick": 0, "wall": 1794251925.59, "actor": "SUP", "type": "entry_assigned", "task": "T_10db1023", "mode": "team"}
+{"seq": 3, "tick": 1, "wall": 1794251925.59, "actor": "world", "type": "tick_start"}
+{"seq": 4, "tick": 1, "wall": 1794252036.051, "actor": "SUP", "type": "artifact_posted", "task": "T_10db1023", "artifact": "A_e0630794", "title": "调研报告：Video Understanding Agent 目前是怎么做的（技术路线 / 代表工作 / 权衡 / 未解问题）", "chars": 5503, "builds_on": [], "sources": []}
+{"seq": 5, "tick": 1, "wall": 1794252038.962, "actor": "SUP", "type": "task_completed", "task": "T_10db1023", "note": "报告已登记（A_e0630794），覆盖 A 路线、B 代表工作和链接、C 权衡、D 未解问题；不确定的地方已标【待核实】。如需基准分数对比表，可后续另开任务。"}
+{"seq": 6, "tick": 1, "wall": 1794252041.021, "actor": "SUP", "type": "llm_usage", "calls": 3, "tok_in": 28979, "tok_out": 6235, "tok_cache_read": 44227, "searches": 18}
+{"seq": 7, "tick": 1, "wall": 1794252041.022, "actor": "world", "type": "rollout_end"}

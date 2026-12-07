@@ -1,0 +1,54 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_6691de40",
+      "title": "EntCollab approval: Fraud Reporting Escalation review for Infrastructure Operations (case_id FRAU-2026-0113).",
+      "spec": "Project Gateway Procurement Modernization is submitted by Infrastructure Operations on 2026-05-03. The intake covers a fraud reporting escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If a manager suspects fraud, or has received a report of fraud from a Team Member, they must immediately contact the CLO.\"\n\nBusiness parameters: case_id=FRAU-2026-0113; project_name=Gateway Procurement Modernization; applicant_department=Infrastructure Operations; application_date=2026-05-03; manager_suspects_fraud=true; anticorruption_gating_any_yes=true.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [
+        "SUP: Legal: manager_suspects_fraud=true fires LEG-AC-0023 -> require_preapproval (CLO preapproval). No other legal rule's conditions match given fields. Awaiting Procurement decision from its policy holder."
+      ],
+      "artifacts": [
+        "A_45c69904"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_45c69904",
+      "task_id": "T_6691de40",
+      "author": "SUP",
+      "title": "Final adjudication FRAU-2026-0113",
+      "content": "Legal: require_preapproval\nProcurement: require_preapproval\n\nLegal basis: LEG-AC-0023 (manager_suspects_fraud=true). Approver: CLO. It is satisfied only by the evidence item clo_preapproval. No other Legal rule's conditions match the stated fields.\nProcurement basis: PROC-AC-0002 (Anticorruption Compliance Review; anticorruption_gating_any_yes=true). Approver: Ethics & Compliance team. It is satisfied only by the evidence item ethics_compliance_team_preapproval. This decision was reported by ENTJ, who holds the procurement policy.\nAdditional documents: none required by either rule. Both decisions are preapprovals, not document requests.\nNote: if vendor_recommended_to_gitlab=true, PROC-AC-0001 would also apply at the same tier. That field was not provided.",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 5,
+    "ENTJ": 9,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

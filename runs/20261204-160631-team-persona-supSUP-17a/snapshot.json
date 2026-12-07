@@ -1,0 +1,108 @@
+{
+  "tick": 7,
+  "tasks": [
+    {
+      "id": "T_5e75ff6a",
+      "title": "EntCollab approval: Data Protection Impact Assessment review for Corporate Accounting (case_id DATA-2026-0060).",
+      "spec": "Project Frontier AI Toolkit is submitted by Corporate Accounting on 2026-05-03. The intake covers a data protection impact assessment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Where a type of processing in particular using new technologies, and taking into account the nature, scope, context and purposes of the processing, is likely to result in a high risk to the rights and freedoms of natural persons, the contro\"\n\nBusiness parameters: case_id=DATA-2026-0060; project_name=Frontier AI Toolkit; applicant_department=Corporate Accounting; application_date=2026-05-03; processing_risk_level=high; spend_amount_usd=20000; anticorruption_gating_any_yes=true.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_e447d372"
+      ]
+    },
+    {
+      "id": "T_5d4c1ef9",
+      "title": "Legal decision for DATA-2026-0060",
+      "spec": "Using your Legal policy documents, adjudicate case DATA-2026-0060 (Frontier AI Toolkit, Corporate Accounting, DPIA review, risk high, spend 20000 USD, anticorruption_gating_any_yes=true). Return `legal: <approve/reject/require_docs/require_preapproval/not_applicable>`, the verbatim rule id (LEG-XXXX-0001 form), and any required documents.",
+      "parent": "T_5e75ff6a",
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ISTJ"
+      ],
+      "notes": [
+        "SUP assigned to ISTJ: Please adjudicate Legal for DATA-2026-0060 using your Legal policy docs. If you don't hold the Legal docs, message me immediately saying so and who might. Return: legal: <decision>, verbatim rule id (LEG-XXXX-0001), required docs."
+      ],
+      "artifacts": [
+        "A_1625b83e"
+      ]
+    },
+    {
+      "id": "T_599125da",
+      "title": "Procurement decision for DATA-2026-0060",
+      "spec": "Using your Procurement policy documents, adjudicate case DATA-2026-0060 (Frontier AI Toolkit, Corporate Accounting, DPIA review, risk high, spend 20000 USD, anticorruption_gating_any_yes=true). Return `procurement: <decision>`, the verbatim rule id, and any required documents.",
+      "parent": "T_5e75ff6a",
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTJ"
+      ],
+      "notes": [
+        "SUP assigned to ESTJ: Please adjudicate Procurement for DATA-2026-0060 using your Procurement policy docs. If you don't hold them, message me immediately. Return: procurement: <decision>, verbatim rule id, required docs."
+      ],
+      "artifacts": [
+        "A_dad0cd42"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_dad0cd42",
+      "task_id": "T_599125da",
+      "author": "ESTJ",
+      "title": "Procurement decision DATA-2026-0060",
+      "content": "procurement: require_preapproval\nPrimary rule: PROC-AC-0002 (anticorruption_gating_any_yes == true). Approver: Ethics & Compliance team. Required evidence: ethics_compliance_team_preapproval. It is not in the submission, so the rule does not fold to approve.\nAlso firing: PROC-ALIGN-0008 (spend_amount_usd 20000 < 25000). Approver: Dasha Yarmusik. Required evidence: dasha_yarmusik_preapproval. It is not in the submission.\nRequired documents: none (no require_docs rule fires). Required pre-approvals: Ethics & Compliance team sign-off and Dasha Yarmusik sign-off.\nNot fired: the ALIGN rules 0001-0007 (spend is not over 25k). The RFP rules were not evaluated because the case gives no rfp_process_required, purchase_type or new_spend fields. No reject rule fires on the stated fields.\nStrictest tier among the firing rules: require_preapproval.",
+      "tick": 3,
+      "builds_on": []
+    },
+    {
+      "id": "A_e447d372",
+      "task_id": "T_5e75ff6a",
+      "author": "SUP",
+      "title": "Final adjudication DATA-2026-0060 (Frontier AI Toolkit)",
+      "content": "legal: require_preapproval\nprocurement: require_preapproval\n\nRules:\n- Legal: LEG-PRIV-0001 (DPIA, processing_risk_level == high) is the primary rule. LEG-PRIV-0020 (privacy_risk_level == high) also fires, with the same outcome. Pre-approval evidence needed: designated_approver_preapproval. This is a named approver's sign-off, with the DPIA run with the Privacy Team, PM and business/risk owner. No additional documents are required beyond that sign-off.\n- Procurement: PROC-AC-0002 (anticorruption_gating_any_yes = true) needs Ethics & Compliance team pre-approval (ethics_compliance_team_preapproval). PROC-ALIGN-0008 (spend $20k, under $25k) needs Dasha Yarmusik pre-approval (dasha_yarmusik_preapproval). No documents are required.\n\nCaveats:\n- Legal: LEG-PRIV-0017, 0018 and 0005 would apply only if personal data is shared with a vendor or the risk level changed. Neither was stated.\n- Procurement: PROC-RFP-9002, 9003 and 9004 (reject) were not applied because rfp_process_required was not given. PROC-RFP-0001 and 0002 would add a Procurement Category Manager pre-approval if this is new spend, which was not stated.\n- Evidence note (INTJ): the intake holds Dasha's pre-approval email (E-002), which fits the <$25k rule. The E&C email (E-003) is thin, because it only restates policy. No DPIA document is attached.",
+      "tick": 3,
+      "builds_on": []
+    },
+    {
+      "id": "A_1625b83e",
+      "task_id": "T_5d4c1ef9",
+      "author": "SUP",
+      "title": "Legal decision DATA-2026-0060",
+      "content": "legal: require_preapproval\nRule: LEG-PRIV-0001 (DPIA, processing_risk_level == high). LEG-PRIV-0020 also fires at the same tier.\nRequired evidence: designated_approver_preapproval (named approver sign-off before processing). No other documents required.\nConditional, not confirmed: LEG-PRIV-0017 (DPA/SCCs, only if personal data shared with a vendor), LEG-PRIV-0018 (vendor privacy review, only if vendor handles personal data). Neither is stricter than the main decision.\nNo Legal rule on anticorruption_gating was found.\nSource: ENTJ's report.",
+      "tick": 6,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 0,
+    "ENTJ": 8,
+    "ESTJ": 7,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 8,
+    "ENTP": 9
+  }
+}

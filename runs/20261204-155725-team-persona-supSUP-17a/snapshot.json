@@ -1,0 +1,52 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_ec7bdf0e",
+      "title": "EntCollab approval: Procurement Team Alignment review for Strategic Partnerships (case_id CASE-2026-0011).",
+      "spec": "Project Orchid Compliance Track is submitted by Strategic Partnerships on 2026-05-03. The intake covers a procurement team alignment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Division alignment for spend over >$25k USD / year:\n\n* Marketing - Ashley Abbate\n\n* Sales - Ashley Abbate\n\n* Product - Adrienne Ruhaak\"\n\nBusiness parameters: case_id=CASE-2026-0011; project_name=Orchid Compliance Track; applicant_department=Strategic Partnerships; application_date=2026-05-03; annual_spend_usd=30000; business_division=Product; disclosure_medium=gitlab_unfiltered_video; information_fits_safe_framework=false.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_2cf8be8b"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_2cf8be8b",
+      "task_id": "T_ec7bdf0e",
+      "author": "SUP",
+      "title": "CASE-2026-0011 final adjudication",
+      "content": "legal: approve\nprocurement: require_preapproval\n\nRule ids:\n- legal: LEG-SAFE-0004 (Unsafe Information Escalation; fires on gitlab_unfiltered_video and information_fits_safe_framework=false). It folds to approve once vp_of_legal_corporate_preapproval and vice_president_investor_relations_preapproval are both present. Evidence E-002 (VP of Legal, Corporate) and E-003 (Helena Brooks, VP Investor Relations) are on file, so the rule is satisfied. Condition: the video must be marked private. No documents are required. If material_audience, mandatory_review_required or contains_mnpi turn out to be true, Legal must re-check.\n- procurement: PROC-ALIGN-0003 (Product, spend over $25k/yr; $30k here). The missing evidence is adrienne_ruhaak_preapproval. No evidence of it is on file. With it, the rule folds to approve. No additional documents are required. If new_spend or rfp_process_required facts appear, the PROC-RFP rules would need re-evaluation.",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 6,
+    "ENTJ": 9,
+    "ESTJ": 9,
+    "INTJ": 8,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 10
+  }
+}

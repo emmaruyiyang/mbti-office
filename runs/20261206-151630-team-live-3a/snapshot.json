@@ -1,0 +1,38 @@
+{
+  "tick": 1,
+  "tasks": [
+    {
+      "id": "T_6dedcff4",
+      "title": "Name two things a new backend engineer should do in week one. One sentence each.",
+      "spec": "Name two things a new backend engineer should do in week one. One sentence each.\n\nWork on this together. Split it up if that helps, hand pieces to whoever fits, and talk to each other when you need something you do not have.\nWhen the answer is ready, register it under this task with post_artifact, then mark the task complete.",
+      "parent": null,
+      "status": "done",
+      "holder": "INTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "INTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_f27ad6bf"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_f27ad6bf",
+      "task_id": "T_6dedcff4",
+      "author": "INTJ",
+      "title": "Week-one actions for a new backend engineer",
+      "content": "1. Set up the local development environment end to end (clone the repos, run the services and test suite, and ship a small change through the full review-and-deploy pipeline) so you understand the real workflow.\n2. Meet your team and read the architecture docs, on-call runbooks, and key service dependencies, asking questions to learn how the system fits together and who owns what.",
+      "tick": 1,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "INTJ": 8,
+    "ENFP": 10,
+    "ISTP": 10
+  }
+}

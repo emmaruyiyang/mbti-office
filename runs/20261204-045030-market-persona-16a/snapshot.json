@@ -1,0 +1,87 @@
+{
+  "tick": 2,
+  "tasks": [
+    {
+      "id": "T_0ab85bec",
+      "title": "EntCollab 审批：Procurement Intake review for Corporate Communications (case_id CASE-2026-0005).",
+      "spec": "Project Cascade Identity Pilot is submitted by Corporate Communications on 2026-05-03. The intake covers a procurement intake review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Submit a Zip Request for\n\n1.\"\n\nBusiness parameters: case_id=CASE-2026-0005; project_name=Cascade Identity Pilot; applicant_department=Corporate Communications; application_date=2026-05-03; request_type=renewal_existing_vendor_services; material_topic=quarterly_earnings; contract_value_usd=0; preservation_extension_request_count=1; requestor_type=law_enforcement.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_b07293c2",
+        "A_22a18d0d",
+        "A_e60470a0",
+        "A_4a5ec299"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_b07293c2",
+      "task_id": "T_0ab85bec",
+      "author": "ESTJ",
+      "title": "采购(procurement)角色裁决 - CASE-2026-0005",
+      "content": "procurement: require_preapproval\n依据规则：PROC-ZIP-0002（request_type == renewal_existing_vendor_services，触发；需 designated_approver_preapproval 才能折算为 approve，提交证据中未见该预批，故维持 require_preapproval）。\n需补：指定审批人（designated approver）的预先批准证据；并通过 Zip 提交续约采购请求。\n未触发：PROC-AGREE-0001（非 vendor 文件/无签署请求）、PROC-ZIP-0005（request_type 非 contract_review）。其他规则条件字段缺失，不适用。\n说明：legal 角色政策不在我手上，法务一行请法务持有者补充：legal: <裁决>（附 LEG-XXXX-XXXX 规则编号）。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_22a18d0d",
+      "task_id": "T_0ab85bec",
+      "author": "ENTJ",
+      "title": "CASE-2026-0005 法务裁决（legal）",
+      "content": "legal: require_preapproval\n\n依据规则：LEG-EXTMAT-0006（material_topic == quarterly_earnings，涉及季度财报的外部材料必须法务审查）。\n需补：designated_approver_preapproval，即指定法务审批人（Legal & Corporate Affairs）对该材料的事先批准。案卷中没有该批准证据，所以不能折算为 approve。\n\n未触发的规则：\n- LEG-PRIV-0030 没有触发。requestor_type=law_enforcement 且 count=1 成立，但 request_type 是 renewal_existing_vendor_services，不是 preservation_extension_request。\n- 其余规则的条件字段在案卷中缺失，视为未触发。\n- LEG-MAT-9001 和 LEG-MATREV-9002 的 mandatory_review_required 字段缺失，未当作触发处理。\n\nprocurement 角色的裁决不归法务判，请持有采购政策的同事另行给出。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_e60470a0",
+      "task_id": "T_0ab85bec",
+      "author": "ENTJ",
+      "title": "CASE-2026-0005 最终裁决书（legal + procurement）",
+      "content": "legal: require_preapproval\nprocurement: require_preapproval\n\n依据规则：\n- legal：LEG-EXTMAT-0006（material_topic == quarterly_earnings 触发；需 designated_approver_preapproval）。LEG-PRIV-0030 不触发，因为 request_type 是 renewal_existing_vendor_services，不是 preservation_extension_request。其他 LEG 规则的条件字段在本案中缺失或不符。\n- procurement：PROC-ZIP-0002（引自 ESTJ 的采购裁决 A_b07293c2，我没有采购政策原文）。\n\n需补充：\n- legal：需要指定审批人（法务）对季度财报相关材料的明确预批证据。INTJ 提到的 E-003 只是 RACI 邮件，写的是“季度财报相关材料 | Yes”，说明需要法务审查，不是审批已通过的记录。请补充审批人的实际签批。\n- procurement：按 ESTJ 的裁决，补指定审批人的预批。",
+      "tick": 2,
+      "builds_on": [
+        "A_22a18d0d",
+        "A_b07293c2"
+      ]
+    },
+    {
+      "id": "A_4a5ec299",
+      "task_id": "T_0ab85bec",
+      "author": "INTJ",
+      "title": "CASE-2026-0005 证据项齐备性核对（E-001~E-003）",
+      "content": "证据清单：\nE-001 Approval Intake Form：参数齐全（request_type=renewal_existing_vendor_services；material_topic=quarterly_earnings；contract_value_usd=0；preservation_extension_request_count=1；requestor_type=law_enforcement），日期2026-05-03，路由 Procurement Intake + External Material Legal Review。齐备。\nE-002 采购指定审批人（RACI）预批邮件：声明预批，参数与E-001一致。瑕疵：引用的控制条文被截断为 \"Submit a Zip Request for 1.\"，无法核对其与采购规则的对应；发件人仅写\"Designated Approver (per RACI)\"，未具名。\nE-003 法务指定审批人（RACI）预批邮件：引用条文\"Materials related to quarterly earnings... | Yes |\"，与 legal 裁决 LEG-EXTMAT-0006（require_preapproval）一致；预批已存在。发件人同样未具名。\n结论：法务侧预批证据（E-003）齐备，可支撑 require_preapproval 已满足。采购侧预批证据（E-002）形式存在，但引用条文被截断、不具名，建议裁决中注明\"证据存在但条文引用不完整，建议向 Corporate Communications intake queue 核实\"，不要据此推断额外规则。law_enforcement 与 preservation_extension 参数未见有对应已触发规则的证据，以政策持有者的规则为准，勿臆造。",
+      "tick": 2,
+      "builds_on": [
+        "A_b07293c2",
+        "A_22a18d0d"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 5,
+    "ESTJ": 7,
+    "INTJ": 6,
+    "INTP": 8,
+    "ENFJ": 8,
+    "INFJ": 7,
+    "ENFP": 8,
+    "INFP": 8,
+    "ESTP": 8,
+    "ESFP": 8,
+    "ISTP": 8,
+    "ISFP": 9,
+    "ESFJ": 8,
+    "ISFJ": 8,
+    "ISTJ": 7,
+    "ENTP": 8
+  }
+}

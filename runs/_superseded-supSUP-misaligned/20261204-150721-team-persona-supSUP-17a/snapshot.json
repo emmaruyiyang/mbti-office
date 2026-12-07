@@ -1,0 +1,64 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_e0112185",
+      "title": "EntCollab approval: Independent Contractor Agreement review for Revenue Operations (case_id INDE-2026-0067).",
+      "spec": "Project Meadowlark Risk Posture is submitted by Revenue Operations on 2026-05-03. The intake covers a independent contractor agreement review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"All Independent Contractors must be contracted using the [Independent Contractor Service Agreement](https://docs.google.com/document/d/1KDkv6oWv6V-6k9v5GhjF7WPMoQJOV5iubCZzLGn7xfY/edit#heading=h.b9kk7pr94mid) (ICSA).\"\n\nBusiness parameters: case_id=INDE-2026-0067; project_name=Meadowlark Risk Posture; applicant_department=Revenue Operations; application_date=2026-05-03; worker_type=independent_contractor; third_party_red_flag_type=apparent_lack_of_qualifications_or_resources; anticorruption_gating_any_yes=true; extension_beyond_initial_term=true.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_f543c06f",
+        "A_b467fb9a"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_f543c06f",
+      "task_id": "T_e0112185",
+      "author": "SUP",
+      "title": "Legal adjudication draft - INDE-2026-0067 (Meadowlark Risk Posture)",
+      "content": "legal: require_preapproval\nRule: LEG-AC-0019 (third_party_red_flag_type == apparent_lack_of_qualifications_or_resources). Approver chain: supervisor -> CLO. It folds to approve only with evidence of your_supervisor_preapproval and the_clo_preapproval. No such evidence is in the submission, so the decision is require_preapproval. No reject rule fires on the stated facts.\nprocurement: PENDING. The procurement policy holder must supply the decision and rule id.",
+      "tick": 2,
+      "builds_on": []
+    },
+    {
+      "id": "A_b467fb9a",
+      "task_id": "T_e0112185",
+      "author": "SUP",
+      "title": "FINAL adjudication - INDE-2026-0067 (Meadowlark Risk Posture)",
+      "content": "legal: require_preapproval\nprocurement: require_preapproval\n\nLegal basis: LEG-AC-0019 (third_party_red_flag_type = apparent_lack_of_qualifications_or_resources). The rule needs both your_supervisor_preapproval and the_clo_preapproval before it folds to approve. The case evidence includes a CLO pre-approval email (E-003). That email is signed only \"the CLO\", and the filename names Mara Chen, so the sender should be confirmed. No supervisor pre-approval is evidenced. The chain is therefore incomplete, and the decision stays require_preapproval. No other legal rule fires. LEG-AC-0009 needs relationship_action=initiate, which was not supplied.\n\nProcurement basis (reported by ENTJ, who holds that policy): PROC-AC-0002, require_preapproval. It needs Ethics & Compliance team pre-approval (ethics_compliance_team_preapproval). PROC-CW-0002 also fires as require_docs, and it needs the executed Independent Contractor Service Agreement. Precedence puts require_preapproval above require_docs.\n\nAdditional documents: no legal rule calls for documents. Procurement's require_docs item is the executed ICSA, but the higher-precedence decision is require_preapproval.",
+      "tick": 3,
+      "builds_on": [
+        "A_f543c06f"
+      ]
+    }
+  ],
+  "energy": {
+    "SUP": 5,
+    "ENTJ": 9,
+    "ESTJ": 8,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

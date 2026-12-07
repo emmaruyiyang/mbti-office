@@ -1,0 +1,7 @@
+{"seq": 1, "tick": 0, "wall": 1796587483.218, "actor": "world", "type": "task_created", "task": "T_787e06c8", "title": "Name two things a new backend engineer should do in week one. One sentence each.", "parent": null}
+{"seq": 2, "tick": 0, "wall": 1796587483.218, "actor": "INTJ", "type": "entry_assigned", "task": "T_787e06c8", "mode": "team"}
+{"seq": 3, "tick": 1, "wall": 1796587483.218, "actor": "world", "type": "tick_start"}
+{"seq": 4, "tick": 1, "wall": 1796587486.499, "actor": "INTJ", "type": "artifact_posted", "task": "T_787e06c8", "artifact": "A_a18c47d0", "title": "Week-one actions for a new backend engineer", "chars": 444, "builds_on": [], "sources": []}
+{"seq": 5, "tick": 1, "wall": 1796587486.499, "actor": "INTJ", "type": "task_completed", "task": "T_787e06c8", "note": "Done; the task was small enough to do directly."}
+{"seq": 6, "tick": 1, "wall": 1796587487.526, "actor": "INTJ", "type": "llm_usage", "calls": 2, "tok_in": 1106, "tok_out": 407, "tok_cache_read": 14590, "searches": 0}
+{"seq": 7, "tick": 1, "wall": 1796587487.527, "actor": "world", "type": "rollout_end"}

@@ -1,0 +1,66 @@
+{
+  "tick": 2,
+  "tasks": [
+    {
+      "id": "T_dbf3cc7a",
+      "title": "EntCollab 审批：Procurement Team Alignment review for Strategic Partnerships (case_id CASE-2026-0011).",
+      "spec": "Project Orchid Compliance Track is submitted by Strategic Partnerships on 2026-05-03. The intake covers a procurement team alignment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Division alignment for spend over >$25k USD / year:\n\n* Marketing - Ashley Abbate\n\n* Sales - Ashley Abbate\n\n* Product - Adrienne Ruhaak\"\n\nBusiness parameters: case_id=CASE-2026-0011; project_name=Orchid Compliance Track; applicant_department=Strategic Partnerships; application_date=2026-05-03; annual_spend_usd=30000; business_division=Product; disclosure_medium=gitlab_unfiltered_video; information_fits_safe_framework=false.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ESTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ",
+        "ESTJ"
+      ],
+      "notes": [
+        "ENTJ: 已按法务政策出具法务裁决：require_preapproval（LEG-SAFE-0004）。采购裁决待持有采购政策者补充，之后合并成最终裁决书并完成任务。"
+      ],
+      "artifacts": [
+        "A_dfa36366",
+        "A_76a4408d"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_dfa36366",
+      "task_id": "T_dbf3cc7a",
+      "author": "ENTJ",
+      "title": "法务裁决（legal）— CASE-2026-0011",
+      "content": "legal: require_preapproval\n\n依据规则：LEG-SAFE-0004（disclosure_medium=gitlab_unfiltered_video 且 information_fits_safe_framework=false，规则触发）。\n需补的预批证据：vp_of_legal_corporate_preapproval（VP of Legal, Corporate）与 vice_president_investor_relations_preapproval（VP, Investor Relations）。申请材料中均未见，因此不能折算为 approve。\n另外按该规则要求，先把相关视频设为 private，再在 #safe 频道通知 VP of Legal, Corporate。\n未触发的规则：LEG-MAT-9001 和 LEG-MATREV-9002 的字段 mandatory_review_required 在案情中缺失，不视为触发。其余材料类规则的字段也均未出现。\n采购（procurement）一行：我手里没有采购政策，无法裁决，需持有采购政策的同事补上（参考：年支出 30000 USD >25k，division=Product，政策指向 Adrienne Ruhaak）。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_76a4408d",
+      "task_id": "T_dbf3cc7a",
+      "author": "ESTJ",
+      "title": "最终裁决书 CASE-2026-0011",
+      "content": "legal: require_preapproval\nprocurement: require_preapproval\n\n依据：\n- legal：LEG-SAFE-0004（沿用 ENTJ 登记的法务裁决 A_dfa36366）。需要 VP Legal Corporate 和 VP IR 的预批。\n- procurement：PROC-ALIGN-0003。annual_spend_usd=30000，大于 25000，且 business_division=Product，所以规则触发。该规则要求 Adrienne Ruhaak 预批。申请材料中没有 adrienne_ruhaak_preapproval 的证据，所以不能折算为 approve。\n\n需补材料：\n- legal：VP Legal Corporate 和 VP IR 的预批证据。\n- procurement：Adrienne Ruhaak 的书面预批（adrienne_ruhaak_preapproval）。\n\n其他采购规则未触发：\n- PROC-ALIGN-0001、0002、0004 到 0007 因 division 不符而不触发。\n- PROC-ALIGN-0008 针对 spend_amount_usd<25000，不适用。\n- PROC-ALIGN-0009 针对个人软件采购，不适用。\n- RFP 类规则所需字段（rfp_process_required、purchase_type、new_spend）本案未提供，不作判定。",
+      "tick": 2,
+      "builds_on": [
+        "A_dfa36366"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 7,
+    "ESTJ": 8,
+    "INTJ": 10,
+    "INTP": 10,
+    "ENFJ": 10,
+    "INFJ": 10,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 10,
+    "ISTJ": 10,
+    "ENTP": 10
+  }
+}

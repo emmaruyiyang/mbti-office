@@ -1,0 +1,52 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_711cfe0c",
+      "title": "EntCollab approval: Anti Corruption Red Flag Escalation review for Sourcing & Procurement (case_id ANTI-2026-0066).",
+      "spec": "Project Topaz Channel Pilot is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a anti corruption red flag escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"whether the representative or joint venture partner has been recommended by an official of the potential government customer;\n\n12.\"\n\nBusiness parameters: case_id=ANTI-2026-0066; project_name=Topaz Channel Pilot; applicant_department=Sourcing & Procurement; application_date=2026-05-03; third_party_red_flag_type=recommended_by_potential_government_customer_official; hiring_plan_cycle=AOP; anticorruption_gating_any_yes=true.\n\nThis case needs a decision from each of these approval roles: Finance (finance), Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_e4c47d91"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_e4c47d91",
+      "task_id": "T_711cfe0c",
+      "author": "SUP",
+      "title": "Final adjudication ANTI-2026-0066 (Topaz Channel Pilot)",
+      "content": "finance: approve\nlegal: require_preapproval\nprocurement: require_preapproval\n\nRule ids:\n- Finance: FIN-HC-0002 (Hiring Plan Approval). It fires because hiring_plan_cycle == AOP. It needs board_of_directors_preapproval. INTJ reported evidence E-003, a Board of Directors pre-approval email dated 2026-05-03, so the rule folds to approve. No other finance rule fires on the case facts.\n- Legal: LEG-AC-0020 (Anti Corruption Red Flag Escalation), reported by the Legal holder ENTJ. It fires because the red flag is recommended_by_potential_government_customer_official. It needs your_supervisor_preapproval and the_clo_preapproval. Evidence E-002 is a CLO routing pre-approval, but no supervisor pre-approval is evidenced. The decision stays require_preapproval. If a relationship with the representative is initiated, LEG-AC-0009 also applies, and it needs CLO pre-approval and CLO consultation. No reject rule fires.\n- Procurement: PROC-AC-0002 (Anticorruption Compliance Review), reported by the Procurement holder ESTJ. It fires because anticorruption_gating_any_yes is true. It needs ethics_compliance_team_preapproval, which is not in evidence. The secondary rule PROC-AC-0001 also gives require_preapproval from Ethics and Compliance. No reject rule fires.\n\nAdditional documents: none required. The missing items are pre-approvals only: the supervisor pre-approval and a substantive CLO pre-approval for Legal, and Ethics & Compliance team pre-approval for Procurement.",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 6,
+    "ENTJ": 9,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_68a6e6c6",
+      "title": "EntCollab approval: Anti Corruption Political Contribution Preapproval review for Brand & Creative (case_id ANTI-2026-0057).",
+      "spec": "Project Pinecrest Buyout Review is submitted by Brand & Creative on 2026-05-03. The intake covers a anti corruption political contribution preapproval review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"To mitigate the risk of an improper payment or the appearance of an improper payment, no Company funds, facilities, or services of any kind may be provided to any government official, including any candidate or prospective candidate for pub\"\n\nBusiness parameters: case_id=ANTI-2026-0057; project_name=Pinecrest Buyout Review; applicant_department=Brand & Creative; application_date=2026-05-03; company_resource_type=funds; recipient_type=government_official; publicity_waiver_release_required=2; anticorruption_gating_any_yes=true; data_categories=confidential_information; sharing_gitlab_business_need_details=true; transfer_type=payment; third_party_likely_recipient_role=government_employee_or_official; payment_purpose=improper_purpose; team_member_or_partner_knowledge=knows_or_has_reason_to_know.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_7c767f7f"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_7c767f7f",
+      "task_id": "T_68a6e6c6",
+      "author": "SUP",
+      "title": "Final adjudication ANTI-2026-0057",
+      "content": "legal: require_preapproval\nRule: LEG-AC-0034 (company_resource_type=funds and recipient_type=government_official). It is fulfilled only by written CLO pre-approval (clo_preapproval), and none is in evidence. LEG-WAIVER-9004 also fires, because publicity_waiver_release_required=2 is not true. It is also a pre-approval tier, so the outcome is unchanged.\nLEG-AC-0004, LEG-AC-0003 and LEG-AC-0002 do not fire. recipient_type is government_official, not third_party. recipient_role, payment_channel and thing_of_value are not submitted. Substantive note: the facts (improper purpose, knowledge) look like bribery. If the intake is re-keyed so the reject rules match, the decision becomes reject.\n\nprocurement: require_preapproval\nRule: PROC-AC-0002. anticorruption_gating_any_yes=true is in the submission, which corrects the earlier not_applicable reading. It requires ethics_compliance_team_preapproval, as reported by the procurement policy holder (ENTJ).\n\nAdditional documents: none. Required approvals: written CLO pre-approval (legal) and Ethics & Compliance team pre-approval (procurement).",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 5,
+    "ENTJ": 9,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

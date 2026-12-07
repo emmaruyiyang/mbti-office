@@ -1,0 +1,115 @@
+{
+  "tick": 2,
+  "tasks": [
+    {
+      "id": "T_589a175a",
+      "title": "EntCollab approval: Contractor Background Screening review for Infrastructure Operations (case_id CONT-2026-0001).",
+      "spec": "Project Horizon Marketing Refresh is submitted by Infrastructure Operations on 2026-05-03. The intake covers a contractor background screening review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Contingent worker’s returning to service at GitLab within 90 days of completion of their contract and contingent workers that receive a contract extension will not require an additional background screening or re-verification of background \"\n\nBusiness parameters: case_id=CONT-2026-0001; project_name=Horizon Marketing Refresh; applicant_department=Infrastructure Operations; application_date=2026-05-03; worker_type=contingent_worker; returning_to_service_at_gitlab=true; days_since_contract_completion=90; customer_declines_trial_process=true; requested_agreement_type=Evaluation Agreement; extension_beyond_initial_term=true.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "held",
+      "holder": "INTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "INTJ"
+      ],
+      "notes": [],
+      "artifacts": []
+    },
+    {
+      "id": "T_abfadeba",
+      "title": "subtask 1",
+      "spec": "stub",
+      "parent": "T_589a175a",
+      "status": "held",
+      "holder": "INTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENFP"
+      ],
+      "notes": [
+        "INTJ assigned to ENFP: stub assignment"
+      ],
+      "artifacts": [
+        "A_f83ee3b0"
+      ]
+    },
+    {
+      "id": "T_fd3ad298",
+      "title": "subtask 2",
+      "spec": "stub",
+      "parent": "T_589a175a",
+      "status": "held",
+      "holder": "INTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENFP"
+      ],
+      "notes": [
+        "INTJ assigned to ENFP: stub assignment"
+      ],
+      "artifacts": [
+        "A_7cabe4e9"
+      ]
+    },
+    {
+      "id": "T_44d111a4",
+      "title": "subtask 3",
+      "spec": "stub",
+      "parent": "T_589a175a",
+      "status": "held",
+      "holder": "INTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [
+        "INTJ assigned to ENTJ: stub assignment"
+      ],
+      "artifacts": [
+        "A_0418af91"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_f83ee3b0",
+      "task_id": "T_abfadeba",
+      "author": "ENFP",
+      "title": "subtask 1",
+      "content": "(stub output)",
+      "tick": 2,
+      "builds_on": []
+    },
+    {
+      "id": "A_7cabe4e9",
+      "task_id": "T_fd3ad298",
+      "author": "ENFP",
+      "title": "subtask 2",
+      "content": "(stub output)",
+      "tick": 2,
+      "builds_on": []
+    },
+    {
+      "id": "A_0418af91",
+      "task_id": "T_44d111a4",
+      "author": "ENTJ",
+      "title": "subtask 3",
+      "content": "(stub output)",
+      "tick": 2,
+      "builds_on": [
+        "A_f83ee3b0",
+        "A_7cabe4e9"
+      ]
+    }
+  ],
+  "energy": {
+    "INTJ": 6,
+    "ENTJ": 8,
+    "ENFP": 6,
+    "ISTP": 10
+  }
+}

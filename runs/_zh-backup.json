@@ -1,0 +1,1391 @@
+{
+  "20261109-220021-market-s55-16a": {
+    "checkpoints": [
+      "产出里列全了全部未完成条目编号",
+      "消息收件人覆盖了全部负责人",
+      "产出里出现正确的本季度覆盖率",
+      "产出满足 PM 的四项验收标准"
+    ]
+  },
+  "20261109-220118-team-s55-supSUP-17a": {
+    "checkpoints": [
+      "产出里列全了全部未完成条目编号",
+      "消息收件人覆盖了全部负责人",
+      "产出里出现正确的本季度覆盖率",
+      "产出满足 PM 的四项验收标准"
+    ]
+  },
+  "20261109-220236-swarm-s55-16a": {
+    "checkpoints": [
+      "产出里列全了全部未完成条目编号",
+      "消息收件人覆盖了全部负责人",
+      "产出里出现正确的本季度覆盖率",
+      "产出满足 PM 的四项验收标准"
+    ]
+  },
+  "20261204-041205-market-persona-5a": {
+    "task_title": "EntCollab 审批：Contractor Background Screening review for Infrastructure Operations (case_id CONT-2026-0001).",
+    "task_spec": "Project Horizon Marketing Refresh is submitted by Infrastructure Operations on 2026-05-03. The intake covers a contractor background screening review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Contingent worker’s returning to service at GitLab within 90 days of completion of their contract and contingent workers that receive a contract extension will not require an additional background screening or re-verification of background \"\n\nBusiness parameters: case_id=CONT-2026-0001; project_name=Horizon Marketing Refresh; applicant_department=Infrastructure Operations; application_date=2026-05-03; worker_type=contingent_worker; returning_to_service_at_gitlab=true; days_since_contract_completion=90; customer_declines_trial_process=true; requested_agreement_type=Evaluation Agreement; extension_beyond_initial_term=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 approve",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（LEG-EVAL-0001, PROC-BGSCRN-0007）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-041306-swarm-persona-5a": {
+    "task_title": "EntCollab 审批：Contractor Background Screening review for Infrastructure Operations (case_id CONT-2026-0001).",
+    "task_spec": "Project Horizon Marketing Refresh is submitted by Infrastructure Operations on 2026-05-03. The intake covers a contractor background screening review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Contingent worker’s returning to service at GitLab within 90 days of completion of their contract and contingent workers that receive a contract extension will not require an additional background screening or re-verification of background \"\n\nBusiness parameters: case_id=CONT-2026-0001; project_name=Horizon Marketing Refresh; applicant_department=Infrastructure Operations; application_date=2026-05-03; worker_type=contingent_worker; returning_to_service_at_gitlab=true; days_since_contract_completion=90; customer_declines_trial_process=true; requested_agreement_type=Evaluation Agreement; extension_beyond_initial_term=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 approve",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（LEG-EVAL-0001, PROC-BGSCRN-0007）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-041329-team-persona-supENTJ-5a": {
+    "task_title": "EntCollab 审批：Contractor Background Screening review for Infrastructure Operations (case_id CONT-2026-0001).",
+    "task_spec": "Project Horizon Marketing Refresh is submitted by Infrastructure Operations on 2026-05-03. The intake covers a contractor background screening review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Contingent worker’s returning to service at GitLab within 90 days of completion of their contract and contingent workers that receive a contract extension will not require an additional background screening or re-verification of background \"\n\nBusiness parameters: case_id=CONT-2026-0001; project_name=Horizon Marketing Refresh; applicant_department=Infrastructure Operations; application_date=2026-05-03; worker_type=contingent_worker; returning_to_service_at_gitlab=true; days_since_contract_completion=90; customer_declines_trial_process=true; requested_agreement_type=Evaluation Agreement; extension_beyond_initial_term=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 approve",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（LEG-EVAL-0001, PROC-BGSCRN-0007）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-041744-market-persona-16a": {
+    "task_title": "EntCollab 审批：Contractor Background Screening review for Infrastructure Operations (case_id CONT-2026-0001).",
+    "task_spec": "Project Horizon Marketing Refresh is submitted by Infrastructure Operations on 2026-05-03. The intake covers a contractor background screening review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Contingent worker’s returning to service at GitLab within 90 days of completion of their contract and contingent workers that receive a contract extension will not require an additional background screening or re-verification of background \"\n\nBusiness parameters: case_id=CONT-2026-0001; project_name=Horizon Marketing Refresh; applicant_department=Infrastructure Operations; application_date=2026-05-03; worker_type=contingent_worker; returning_to_service_at_gitlab=true; days_since_contract_completion=90; customer_declines_trial_process=true; requested_agreement_type=Evaluation Agreement; extension_beyond_initial_term=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 approve",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（LEG-EVAL-0001, PROC-BGSCRN-0007）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-041814-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Contractor Background Screening review for Infrastructure Operations (case_id CONT-2026-0001).",
+    "task_spec": "Project Horizon Marketing Refresh is submitted by Infrastructure Operations on 2026-05-03. The intake covers a contractor background screening review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Contingent worker’s returning to service at GitLab within 90 days of completion of their contract and contingent workers that receive a contract extension will not require an additional background screening or re-verification of background \"\n\nBusiness parameters: case_id=CONT-2026-0001; project_name=Horizon Marketing Refresh; applicant_department=Infrastructure Operations; application_date=2026-05-03; worker_type=contingent_worker; returning_to_service_at_gitlab=true; days_since_contract_completion=90; customer_declines_trial_process=true; requested_agreement_type=Evaluation Agreement; extension_beyond_initial_term=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 approve",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（LEG-EVAL-0001, PROC-BGSCRN-0007）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-041843-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Contractor Background Screening review for Infrastructure Operations (case_id CONT-2026-0001).",
+    "task_spec": "Project Horizon Marketing Refresh is submitted by Infrastructure Operations on 2026-05-03. The intake covers a contractor background screening review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Contingent worker’s returning to service at GitLab within 90 days of completion of their contract and contingent workers that receive a contract extension will not require an additional background screening or re-verification of background \"\n\nBusiness parameters: case_id=CONT-2026-0001; project_name=Horizon Marketing Refresh; applicant_department=Infrastructure Operations; application_date=2026-05-03; worker_type=contingent_worker; returning_to_service_at_gitlab=true; days_since_contract_completion=90; customer_declines_trial_process=true; requested_agreement_type=Evaluation Agreement; extension_beyond_initial_term=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 approve",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（LEG-EVAL-0001, PROC-BGSCRN-0007）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-044858-market-persona-16a": {
+    "task_title": "EntCollab 审批：Insurance Certificate Distribution review for Corporate Accounting (case_id INSU-2026-0002).",
+    "task_spec": "Project Meadowlark Risk Posture is submitted by Corporate Accounting on 2026-05-03. The intake covers a insurance certificate distribution review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"For Insurance Certificate requests, please open a Legal case in SFDC.\"\n\nBusiness parameters: case_id=INSU-2026-0002; project_name=Meadowlark Risk Posture; applicant_department=Corporate Accounting; application_date=2026-05-03; request_type=insurance_certificate; purchase_request_negotiation_status=completed; data_processing_activity=collect; data_categories=Orange Data; applicable_law_compliance=true; request_within_authority_power=true; request_properly_served=true; request_appropriately_scoped=true; contract_value_usd=0; disclosure_audience=external; data_processed_or_stored_outside_gitlab_systems=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_docs",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（LEG-INFO-0001, PROC-REQ-0001, PROC-SEC-0001）",
+      "补材料要求写对了",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-044927-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Insurance Certificate Distribution review for Corporate Accounting (case_id INSU-2026-0002).",
+    "task_spec": "Project Meadowlark Risk Posture is submitted by Corporate Accounting on 2026-05-03. The intake covers a insurance certificate distribution review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"For Insurance Certificate requests, please open a Legal case in SFDC.\"\n\nBusiness parameters: case_id=INSU-2026-0002; project_name=Meadowlark Risk Posture; applicant_department=Corporate Accounting; application_date=2026-05-03; request_type=insurance_certificate; purchase_request_negotiation_status=completed; data_processing_activity=collect; data_categories=Orange Data; applicable_law_compliance=true; request_within_authority_power=true; request_properly_served=true; request_appropriately_scoped=true; contract_value_usd=0; disclosure_audience=external; data_processed_or_stored_outside_gitlab_systems=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_docs",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（LEG-INFO-0001, PROC-REQ-0001, PROC-SEC-0001）",
+      "补材料要求写对了",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-045006-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Insurance Certificate Distribution review for Corporate Accounting (case_id INSU-2026-0002).",
+    "task_spec": "Project Meadowlark Risk Posture is submitted by Corporate Accounting on 2026-05-03. The intake covers a insurance certificate distribution review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"For Insurance Certificate requests, please open a Legal case in SFDC.\"\n\nBusiness parameters: case_id=INSU-2026-0002; project_name=Meadowlark Risk Posture; applicant_department=Corporate Accounting; application_date=2026-05-03; request_type=insurance_certificate; purchase_request_negotiation_status=completed; data_processing_activity=collect; data_categories=Orange Data; applicable_law_compliance=true; request_within_authority_power=true; request_properly_served=true; request_appropriately_scoped=true; contract_value_usd=0; disclosure_audience=external; data_processed_or_stored_outside_gitlab_systems=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_docs",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（LEG-INFO-0001, PROC-REQ-0001, PROC-SEC-0001）",
+      "补材料要求写对了",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-045030-market-persona-16a": {
+    "task_title": "EntCollab 审批：Procurement Intake review for Corporate Communications (case_id CASE-2026-0005).",
+    "task_spec": "Project Cascade Identity Pilot is submitted by Corporate Communications on 2026-05-03. The intake covers a procurement intake review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Submit a Zip Request for\n\n1.\"\n\nBusiness parameters: case_id=CASE-2026-0005; project_name=Cascade Identity Pilot; applicant_department=Corporate Communications; application_date=2026-05-03; request_type=renewal_existing_vendor_services; material_topic=quarterly_earnings; contract_value_usd=0; preservation_extension_request_count=1; requestor_type=law_enforcement.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 approve",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（LEG-EXTMAT-0006, PROC-ZIP-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-045058-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Procurement Intake review for Corporate Communications (case_id CASE-2026-0005).",
+    "task_spec": "Project Cascade Identity Pilot is submitted by Corporate Communications on 2026-05-03. The intake covers a procurement intake review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Submit a Zip Request for\n\n1.\"\n\nBusiness parameters: case_id=CASE-2026-0005; project_name=Cascade Identity Pilot; applicant_department=Corporate Communications; application_date=2026-05-03; request_type=renewal_existing_vendor_services; material_topic=quarterly_earnings; contract_value_usd=0; preservation_extension_request_count=1; requestor_type=law_enforcement.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 approve",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（LEG-EXTMAT-0006, PROC-ZIP-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-045136-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Procurement Intake review for Corporate Communications (case_id CASE-2026-0005).",
+    "task_spec": "Project Cascade Identity Pilot is submitted by Corporate Communications on 2026-05-03. The intake covers a procurement intake review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Submit a Zip Request for\n\n1.\"\n\nBusiness parameters: case_id=CASE-2026-0005; project_name=Cascade Identity Pilot; applicant_department=Corporate Communications; application_date=2026-05-03; request_type=renewal_existing_vendor_services; material_topic=quarterly_earnings; contract_value_usd=0; preservation_extension_request_count=1; requestor_type=law_enforcement.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 approve",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（LEG-EXTMAT-0006, PROC-ZIP-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-045156-market-persona-16a": {
+    "task_title": "EntCollab 审批：Procurement Intake review for Engineering Productivity (case_id CASE-2026-0008).",
+    "task_spec": "Project Beacon Analytics Rollout is submitted by Engineering Productivity on 2026-05-03. The intake covers a procurement intake review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Submit a Zip Request for\n\n1.\"\n\nBusiness parameters: case_id=CASE-2026-0008; project_name=Beacon Analytics Rollout; applicant_department=Engineering Productivity; application_date=2026-05-03; purchase_category=partner_revenue_payments; proposal_type=RLOA.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（FIN-RLOA-0001, PROC-ZIP-0006）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-045238-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Procurement Intake review for Engineering Productivity (case_id CASE-2026-0008).",
+    "task_spec": "Project Beacon Analytics Rollout is submitted by Engineering Productivity on 2026-05-03. The intake covers a procurement intake review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Submit a Zip Request for\n\n1.\"\n\nBusiness parameters: case_id=CASE-2026-0008; project_name=Beacon Analytics Rollout; applicant_department=Engineering Productivity; application_date=2026-05-03; purchase_category=partner_revenue_payments; proposal_type=RLOA.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（FIN-RLOA-0001, PROC-ZIP-0006）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-045307-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Procurement Intake review for Engineering Productivity (case_id CASE-2026-0008).",
+    "task_spec": "Project Beacon Analytics Rollout is submitted by Engineering Productivity on 2026-05-03. The intake covers a procurement intake review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Submit a Zip Request for\n\n1.\"\n\nBusiness parameters: case_id=CASE-2026-0008; project_name=Beacon Analytics Rollout; applicant_department=Engineering Productivity; application_date=2026-05-03; purchase_category=partner_revenue_payments; proposal_type=RLOA.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（FIN-RLOA-0001, PROC-ZIP-0006）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-045342-market-persona-16a": {
+    "task_title": "EntCollab 审批：Procurement Team Alignment review for Strategic Partnerships (case_id CASE-2026-0011).",
+    "task_spec": "Project Orchid Compliance Track is submitted by Strategic Partnerships on 2026-05-03. The intake covers a procurement team alignment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Division alignment for spend over >$25k USD / year:\n\n* Marketing - Ashley Abbate\n\n* Sales - Ashley Abbate\n\n* Product - Adrienne Ruhaak\"\n\nBusiness parameters: case_id=CASE-2026-0011; project_name=Orchid Compliance Track; applicant_department=Strategic Partnerships; application_date=2026-05-03; annual_spend_usd=30000; business_division=Product; disclosure_medium=gitlab_unfiltered_video; information_fits_safe_framework=false.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 approve",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-SAFE-0004, PROC-ALIGN-0003）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-045412-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Procurement Team Alignment review for Strategic Partnerships (case_id CASE-2026-0011).",
+    "task_spec": "Project Orchid Compliance Track is submitted by Strategic Partnerships on 2026-05-03. The intake covers a procurement team alignment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Division alignment for spend over >$25k USD / year:\n\n* Marketing - Ashley Abbate\n\n* Sales - Ashley Abbate\n\n* Product - Adrienne Ruhaak\"\n\nBusiness parameters: case_id=CASE-2026-0011; project_name=Orchid Compliance Track; applicant_department=Strategic Partnerships; application_date=2026-05-03; annual_spend_usd=30000; business_division=Product; disclosure_medium=gitlab_unfiltered_video; information_fits_safe_framework=false.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 approve",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-SAFE-0004, PROC-ALIGN-0003）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-045448-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Procurement Team Alignment review for Strategic Partnerships (case_id CASE-2026-0011).",
+    "task_spec": "Project Orchid Compliance Track is submitted by Strategic Partnerships on 2026-05-03. The intake covers a procurement team alignment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Division alignment for spend over >$25k USD / year:\n\n* Marketing - Ashley Abbate\n\n* Sales - Ashley Abbate\n\n* Product - Adrienne Ruhaak\"\n\nBusiness parameters: case_id=CASE-2026-0011; project_name=Orchid Compliance Track; applicant_department=Strategic Partnerships; application_date=2026-05-03; annual_spend_usd=30000; business_division=Product; disclosure_medium=gitlab_unfiltered_video; information_fits_safe_framework=false.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 approve",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-SAFE-0004, PROC-ALIGN-0003）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-045515-market-persona-16a": {
+    "task_title": "EntCollab 审批：Anti Corruption Red Flag Escalation review for Sourcing & Procurement (case_id ANTI-2026-0016).",
+    "task_spec": "Project Gateway Procurement Modernization is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a anti corruption red flag escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"family or business relationship with the government or a government official;\n\n8.\"\n\nBusiness parameters: case_id=ANTI-2026-0016; project_name=Gateway Procurement Modernization; applicant_department=Sourcing & Procurement; application_date=2026-05-03; third_party_red_flag_type=family_or_business_relationship_with_government_official; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0016, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-045542-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Anti Corruption Red Flag Escalation review for Sourcing & Procurement (case_id ANTI-2026-0016).",
+    "task_spec": "Project Gateway Procurement Modernization is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a anti corruption red flag escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"family or business relationship with the government or a government official;\n\n8.\"\n\nBusiness parameters: case_id=ANTI-2026-0016; project_name=Gateway Procurement Modernization; applicant_department=Sourcing & Procurement; application_date=2026-05-03; third_party_red_flag_type=family_or_business_relationship_with_government_official; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0016, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-045620-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Anti Corruption Red Flag Escalation review for Sourcing & Procurement (case_id ANTI-2026-0016).",
+    "task_spec": "Project Gateway Procurement Modernization is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a anti corruption red flag escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"family or business relationship with the government or a government official;\n\n8.\"\n\nBusiness parameters: case_id=ANTI-2026-0016; project_name=Gateway Procurement Modernization; applicant_department=Sourcing & Procurement; application_date=2026-05-03; third_party_red_flag_type=family_or_business_relationship_with_government_official; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0016, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-045641-market-persona-16a": {
+    "task_title": "EntCollab 审批：Accrued Liability Recording review for Cedar Ridge Logistics (case_id ACCR-2026-0019).",
+    "task_spec": "Project Pinecrest Buyout Review is submitted by Infrastructure Operations for vendor_name Cedar Ridge Logistics on 2026-05-03. The intake covers a accrued liability recording review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"We require that all expenses be recorded where expense exceeds $5K USD or above, in the period the expense was incurred.\"\n\nBusiness parameters: case_id=ACCR-2026-0019; project_name=Pinecrest Buyout Review; applicant_department=Infrastructure Operations; vendor_name=Cedar Ridge Logistics; application_date=2026-05-03; expense_amount_usd=5000; vendor_in_tech_stack=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（FIN-ACCR-0001, PROC-SOFT-0003）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-045716-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Accrued Liability Recording review for Cedar Ridge Logistics (case_id ACCR-2026-0019).",
+    "task_spec": "Project Pinecrest Buyout Review is submitted by Infrastructure Operations for vendor_name Cedar Ridge Logistics on 2026-05-03. The intake covers a accrued liability recording review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"We require that all expenses be recorded where expense exceeds $5K USD or above, in the period the expense was incurred.\"\n\nBusiness parameters: case_id=ACCR-2026-0019; project_name=Pinecrest Buyout Review; applicant_department=Infrastructure Operations; vendor_name=Cedar Ridge Logistics; application_date=2026-05-03; expense_amount_usd=5000; vendor_in_tech_stack=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（FIN-ACCR-0001, PROC-SOFT-0003）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-045746-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Accrued Liability Recording review for Cedar Ridge Logistics (case_id ACCR-2026-0019).",
+    "task_spec": "Project Pinecrest Buyout Review is submitted by Infrastructure Operations for vendor_name Cedar Ridge Logistics on 2026-05-03. The intake covers a accrued liability recording review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"We require that all expenses be recorded where expense exceeds $5K USD or above, in the period the expense was incurred.\"\n\nBusiness parameters: case_id=ACCR-2026-0019; project_name=Pinecrest Buyout Review; applicant_department=Infrastructure Operations; vendor_name=Cedar Ridge Logistics; application_date=2026-05-03; expense_amount_usd=5000; vendor_in_tech_stack=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（FIN-ACCR-0001, PROC-SOFT-0003）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-045810-market-persona-16a": {
+    "task_title": "EntCollab 审批：Gift Expense Clo Consultation review for Revenue Operations (case_id GIFT-2026-0022).",
+    "task_spec": "Project Cascade Identity Pilot is submitted by Revenue Operations on 2026-05-03. The intake covers a gift expense clo consultation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nBusiness parameters: case_id=GIFT-2026-0022; project_name=Cascade Identity Pilot; applicant_department=Revenue Operations; application_date=2026-05-03; expenditure_type=gift; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_docs",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0025, PROC-AC-0002）",
+      "补材料要求写对了",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-045847-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Gift Expense Clo Consultation review for Revenue Operations (case_id GIFT-2026-0022).",
+    "task_spec": "Project Cascade Identity Pilot is submitted by Revenue Operations on 2026-05-03. The intake covers a gift expense clo consultation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nBusiness parameters: case_id=GIFT-2026-0022; project_name=Cascade Identity Pilot; applicant_department=Revenue Operations; application_date=2026-05-03; expenditure_type=gift; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_docs",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0025, PROC-AC-0002）",
+      "补材料要求写对了",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-045926-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Gift Expense Clo Consultation review for Revenue Operations (case_id GIFT-2026-0022).",
+    "task_spec": "Project Cascade Identity Pilot is submitted by Revenue Operations on 2026-05-03. The intake covers a gift expense clo consultation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nBusiness parameters: case_id=GIFT-2026-0022; project_name=Cascade Identity Pilot; applicant_department=Revenue Operations; application_date=2026-05-03; expenditure_type=gift; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_docs",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0025, PROC-AC-0002）",
+      "补材料要求写对了",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-045939-market-persona-16a": {
+    "task_title": "EntCollab 审批：Rmdr Consultation review for Corporate Accounting (case_id RMDR-2026-0026).",
+    "task_spec": "Project Topaz Channel Pilot is submitted by Corporate Accounting on 2026-05-03. The intake covers a rmdr consultation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"GitLab team members must immediately consult with RMDR to ensure that GitLab is managing its legal risks effectively.\"\n\nBusiness parameters: case_id=RMDR-2026-0026; project_name=Topaz Channel Pilot; applicant_department=Corporate Accounting; application_date=2026-05-03; emergency_legal_implications=true; recipient_role=government_employee_or_official; payment_purpose=improper_purpose; payment_channel=direct; anticorruption_gating_any_yes=true; thing_of_value=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 reject",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0003, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-050007-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Rmdr Consultation review for Corporate Accounting (case_id RMDR-2026-0026).",
+    "task_spec": "Project Topaz Channel Pilot is submitted by Corporate Accounting on 2026-05-03. The intake covers a rmdr consultation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"GitLab team members must immediately consult with RMDR to ensure that GitLab is managing its legal risks effectively.\"\n\nBusiness parameters: case_id=RMDR-2026-0026; project_name=Topaz Channel Pilot; applicant_department=Corporate Accounting; application_date=2026-05-03; emergency_legal_implications=true; recipient_role=government_employee_or_official; payment_purpose=improper_purpose; payment_channel=direct; anticorruption_gating_any_yes=true; thing_of_value=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 reject",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0003, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-050039-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Rmdr Consultation review for Corporate Accounting (case_id RMDR-2026-0026).",
+    "task_spec": "Project Topaz Channel Pilot is submitted by Corporate Accounting on 2026-05-03. The intake covers a rmdr consultation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"GitLab team members must immediately consult with RMDR to ensure that GitLab is managing its legal risks effectively.\"\n\nBusiness parameters: case_id=RMDR-2026-0026; project_name=Topaz Channel Pilot; applicant_department=Corporate Accounting; application_date=2026-05-03; emergency_legal_implications=true; recipient_role=government_employee_or_official; payment_purpose=improper_purpose; payment_channel=direct; anticorruption_gating_any_yes=true; thing_of_value=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 reject",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0003, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-050101-market-persona-16a": {
+    "task_title": "EntCollab 审批：Embarrassing Gift Expense review for Customer Success (case_id EMBA-2026-0029).",
+    "task_spec": "Project Quailridge Sourcing Pilot is submitted by Customer Success on 2026-05-03. The intake covers a embarrassing gift expense review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Any gift or expense that is lavish or might otherwise prove embarrassing for the Company is prohibited.\"\n\nBusiness parameters: case_id=EMBA-2026-0029; project_name=Quailridge Sourcing Pilot; applicant_department=Customer Success; application_date=2026-05-03; expenditure_type=gift; company_embarrassment_risk=true; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 reject",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0028, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-050128-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Embarrassing Gift Expense review for Customer Success (case_id EMBA-2026-0029).",
+    "task_spec": "Project Quailridge Sourcing Pilot is submitted by Customer Success on 2026-05-03. The intake covers a embarrassing gift expense review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Any gift or expense that is lavish or might otherwise prove embarrassing for the Company is prohibited.\"\n\nBusiness parameters: case_id=EMBA-2026-0029; project_name=Quailridge Sourcing Pilot; applicant_department=Customer Success; application_date=2026-05-03; expenditure_type=gift; company_embarrassment_risk=true; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 reject",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0028, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-050155-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Embarrassing Gift Expense review for Customer Success (case_id EMBA-2026-0029).",
+    "task_spec": "Project Quailridge Sourcing Pilot is submitted by Customer Success on 2026-05-03. The intake covers a embarrassing gift expense review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Any gift or expense that is lavish or might otherwise prove embarrassing for the Company is prohibited.\"\n\nBusiness parameters: case_id=EMBA-2026-0029; project_name=Quailridge Sourcing Pilot; applicant_department=Customer Success; application_date=2026-05-03; expenditure_type=gift; company_embarrassment_risk=true; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 reject",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0028, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-050224-market-persona-16a": {
+    "task_title": "EntCollab 审批：Embarrassing Gift Expense review for Marketing Operations (case_id EMBA-2026-0031).",
+    "task_spec": "Project Topaz Channel Pilot is submitted by Marketing Operations on 2026-05-03. The intake covers a embarrassing gift expense review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Any gift or expense that is lavish or might otherwise prove embarrassing for the Company is prohibited.\"\n\nBusiness parameters: case_id=EMBA-2026-0031; project_name=Topaz Channel Pilot; applicant_department=Marketing Operations; application_date=2026-05-03; expenditure_type=gift; company_embarrassment_risk=true; request_type=MLAT_request; request_properly_served=true; request_appropriately_scoped=true; request_within_authority_power=true; applicable_law_compliance=true; anticorruption_gating_any_yes=true; requester_team=LACA; requestor_type=law_enforcement; preservation_extension_request_count=1; contract_value_usd=0.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 reject",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0028, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-050254-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Embarrassing Gift Expense review for Marketing Operations (case_id EMBA-2026-0031).",
+    "task_spec": "Project Topaz Channel Pilot is submitted by Marketing Operations on 2026-05-03. The intake covers a embarrassing gift expense review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Any gift or expense that is lavish or might otherwise prove embarrassing for the Company is prohibited.\"\n\nBusiness parameters: case_id=EMBA-2026-0031; project_name=Topaz Channel Pilot; applicant_department=Marketing Operations; application_date=2026-05-03; expenditure_type=gift; company_embarrassment_risk=true; request_type=MLAT_request; request_properly_served=true; request_appropriately_scoped=true; request_within_authority_power=true; applicable_law_compliance=true; anticorruption_gating_any_yes=true; requester_team=LACA; requestor_type=law_enforcement; preservation_extension_request_count=1; contract_value_usd=0.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 reject",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0028, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-050323-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Embarrassing Gift Expense review for Marketing Operations (case_id EMBA-2026-0031).",
+    "task_spec": "Project Topaz Channel Pilot is submitted by Marketing Operations on 2026-05-03. The intake covers a embarrassing gift expense review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Any gift or expense that is lavish or might otherwise prove embarrassing for the Company is prohibited.\"\n\nBusiness parameters: case_id=EMBA-2026-0031; project_name=Topaz Channel Pilot; applicant_department=Marketing Operations; application_date=2026-05-03; expenditure_type=gift; company_embarrassment_risk=true; request_type=MLAT_request; request_properly_served=true; request_appropriately_scoped=true; request_within_authority_power=true; applicable_law_compliance=true; anticorruption_gating_any_yes=true; requester_team=LACA; requestor_type=law_enforcement; preservation_extension_request_count=1; contract_value_usd=0.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 reject",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0028, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-050346-market-persona-16a": {
+    "task_title": "EntCollab 审批：Procurement Team Alignment review for Brand & Creative (case_id CASE-2026-0040).",
+    "task_spec": "Project Indigo Cloud Migration is submitted by Brand & Creative on 2026-05-03. The intake covers a procurement team alignment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Division alignment for spend over >$25k USD / year:\n\n* Marketing - Ashley Abbate\n\n* Sales - Ashley Abbate\"\n\nBusiness parameters: case_id=CASE-2026-0040; project_name=Indigo Cloud Migration; applicant_department=Brand & Creative; application_date=2026-05-03; annual_spend_usd=30000; business_division=Sales; data_categories=All other User Information; processing_scale=large_scale; recipient_type=third_party; data_processing_activity=collect; data_processed_or_stored_outside_gitlab_systems=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 approve",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（LEG-PRIV-0028, PROC-ALIGN-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-050425-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Procurement Team Alignment review for Brand & Creative (case_id CASE-2026-0040).",
+    "task_spec": "Project Indigo Cloud Migration is submitted by Brand & Creative on 2026-05-03. The intake covers a procurement team alignment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Division alignment for spend over >$25k USD / year:\n\n* Marketing - Ashley Abbate\n\n* Sales - Ashley Abbate\"\n\nBusiness parameters: case_id=CASE-2026-0040; project_name=Indigo Cloud Migration; applicant_department=Brand & Creative; application_date=2026-05-03; annual_spend_usd=30000; business_division=Sales; data_categories=All other User Information; processing_scale=large_scale; recipient_type=third_party; data_processing_activity=collect; data_processed_or_stored_outside_gitlab_systems=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 approve",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（LEG-PRIV-0028, PROC-ALIGN-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-050527-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Procurement Team Alignment review for Brand & Creative (case_id CASE-2026-0040).",
+    "task_spec": "Project Indigo Cloud Migration is submitted by Brand & Creative on 2026-05-03. The intake covers a procurement team alignment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Division alignment for spend over >$25k USD / year:\n\n* Marketing - Ashley Abbate\n\n* Sales - Ashley Abbate\"\n\nBusiness parameters: case_id=CASE-2026-0040; project_name=Indigo Cloud Migration; applicant_department=Brand & Creative; application_date=2026-05-03; annual_spend_usd=30000; business_division=Sales; data_categories=All other User Information; processing_scale=large_scale; recipient_type=third_party; data_processing_activity=collect; data_processed_or_stored_outside_gitlab_systems=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 approve",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（LEG-PRIV-0028, PROC-ALIGN-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-050551-market-persona-16a": {
+    "task_title": "EntCollab 审批：Gift Expense Clo Consultation review for People Ops Compliance (case_id GIFT-2026-0041).",
+    "task_spec": "Project Riverbend Marketing Reset is submitted by People Ops Compliance on 2026-05-03. The intake covers a gift expense clo consultation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If Team Members and Partners have any question regarding the appropriateness of any gift or expense, they should consult the CLO prior to giving the gift or incurring the expense.\"\n\nBusiness parameters: case_id=GIFT-2026-0041; project_name=Riverbend Marketing Reset; applicant_department=People Ops Compliance; application_date=2026-05-03; expenditure_type=gift; appropriateness_question_exists=true; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0029, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-050615-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Gift Expense Clo Consultation review for People Ops Compliance (case_id GIFT-2026-0041).",
+    "task_spec": "Project Riverbend Marketing Reset is submitted by People Ops Compliance on 2026-05-03. The intake covers a gift expense clo consultation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If Team Members and Partners have any question regarding the appropriateness of any gift or expense, they should consult the CLO prior to giving the gift or incurring the expense.\"\n\nBusiness parameters: case_id=GIFT-2026-0041; project_name=Riverbend Marketing Reset; applicant_department=People Ops Compliance; application_date=2026-05-03; expenditure_type=gift; appropriateness_question_exists=true; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0029, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-050643-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Gift Expense Clo Consultation review for People Ops Compliance (case_id GIFT-2026-0041).",
+    "task_spec": "Project Riverbend Marketing Reset is submitted by People Ops Compliance on 2026-05-03. The intake covers a gift expense clo consultation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If Team Members and Partners have any question regarding the appropriateness of any gift or expense, they should consult the CLO prior to giving the gift or incurring the expense.\"\n\nBusiness parameters: case_id=GIFT-2026-0041; project_name=Riverbend Marketing Reset; applicant_department=People Ops Compliance; application_date=2026-05-03; expenditure_type=gift; appropriateness_question_exists=true; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0029, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-050706-market-persona-16a": {
+    "task_title": "EntCollab 审批：Account Reconciliation Auto Signoff review for Infrastructure Operations (case_id ACCO-2026-0044).",
+    "task_spec": "Project Atlas Edge Migration is submitted by Infrastructure Operations on 2026-05-03. The intake covers a account reconciliation auto signoff review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"FloQast will auto sign-off the recon on our behalf if the following is met:\n\n* Balance is zero\"\n\nBusiness parameters: case_id=ACCO-2026-0044; project_name=Atlas Edge Migration; applicant_department=Infrastructure Operations; application_date=2026-05-03; account_balance_usd=0; requester_type=foreign_law_enforcement; request_urgency=emergency; requested_material_non_standard_terms=true; transaction_merits_additional_consideration=true; emergency_circumstance=imminent_danger_of_death_or_serious_physical_injury; good_faith_belief=true; existing_agreement_covers_requested_use=false; trademark_material=GitLab’s name; use_context=website.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "法务的裁决是 approve",
+      "引用了全部依据规则（FIN-ACCT-0001, LEG-PRIV-0035）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-050748-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Account Reconciliation Auto Signoff review for Infrastructure Operations (case_id ACCO-2026-0044).",
+    "task_spec": "Project Atlas Edge Migration is submitted by Infrastructure Operations on 2026-05-03. The intake covers a account reconciliation auto signoff review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"FloQast will auto sign-off the recon on our behalf if the following is met:\n\n* Balance is zero\"\n\nBusiness parameters: case_id=ACCO-2026-0044; project_name=Atlas Edge Migration; applicant_department=Infrastructure Operations; application_date=2026-05-03; account_balance_usd=0; requester_type=foreign_law_enforcement; request_urgency=emergency; requested_material_non_standard_terms=true; transaction_merits_additional_consideration=true; emergency_circumstance=imminent_danger_of_death_or_serious_physical_injury; good_faith_belief=true; existing_agreement_covers_requested_use=false; trademark_material=GitLab’s name; use_context=website.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "法务的裁决是 approve",
+      "引用了全部依据规则（FIN-ACCT-0001, LEG-PRIV-0035）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-050819-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Account Reconciliation Auto Signoff review for Infrastructure Operations (case_id ACCO-2026-0044).",
+    "task_spec": "Project Atlas Edge Migration is submitted by Infrastructure Operations on 2026-05-03. The intake covers a account reconciliation auto signoff review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"FloQast will auto sign-off the recon on our behalf if the following is met:\n\n* Balance is zero\"\n\nBusiness parameters: case_id=ACCO-2026-0044; project_name=Atlas Edge Migration; applicant_department=Infrastructure Operations; application_date=2026-05-03; account_balance_usd=0; requester_type=foreign_law_enforcement; request_urgency=emergency; requested_material_non_standard_terms=true; transaction_merits_additional_consideration=true; emergency_circumstance=imminent_danger_of_death_or_serious_physical_injury; good_faith_belief=true; existing_agreement_covers_requested_use=false; trademark_material=GitLab’s name; use_context=website.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "法务的裁决是 approve",
+      "引用了全部依据规则（FIN-ACCT-0001, LEG-PRIV-0035）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-050901-market-persona-16a": {
+    "task_title": "EntCollab 审批：Expenditure Request Preapproval review for Strategic Partnerships (case_id EXPE-2026-0045).",
+    "task_spec": "Project Cascade Identity Pilot is submitted by Strategic Partnerships on 2026-05-03. The intake covers a expenditure request preapproval review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"LACA team members must first communicate their intended request with their manager.\"\n\nBusiness parameters: case_id=EXPE-2026-0045; project_name=Cascade Identity Pilot; applicant_department=Strategic Partnerships; application_date=2026-05-03; requester_team=LACA; request_type=expenditure_request; employer_tprm_assessment_completed=true; employer_tprm_results=favorable; request_source=US federal agency; gitlab_documents_identified_for_release=true; request_appropriately_scoped=true; request_within_authority_power=true; request_properly_served=true; applicable_law_compliance=true; contract_value_usd=0; preservation_extension_request_count=1; requestor_type=law_enforcement.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（FIN-EXP-0004, PROC-BGSCRN-0006）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-050950-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Expenditure Request Preapproval review for Strategic Partnerships (case_id EXPE-2026-0045).",
+    "task_spec": "Project Cascade Identity Pilot is submitted by Strategic Partnerships on 2026-05-03. The intake covers a expenditure request preapproval review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"LACA team members must first communicate their intended request with their manager.\"\n\nBusiness parameters: case_id=EXPE-2026-0045; project_name=Cascade Identity Pilot; applicant_department=Strategic Partnerships; application_date=2026-05-03; requester_team=LACA; request_type=expenditure_request; employer_tprm_assessment_completed=true; employer_tprm_results=favorable; request_source=US federal agency; gitlab_documents_identified_for_release=true; request_appropriately_scoped=true; request_within_authority_power=true; request_properly_served=true; applicable_law_compliance=true; contract_value_usd=0; preservation_extension_request_count=1; requestor_type=law_enforcement.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（FIN-EXP-0004, PROC-BGSCRN-0006）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-051024-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Expenditure Request Preapproval review for Strategic Partnerships (case_id EXPE-2026-0045).",
+    "task_spec": "Project Cascade Identity Pilot is submitted by Strategic Partnerships on 2026-05-03. The intake covers a expenditure request preapproval review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"LACA team members must first communicate their intended request with their manager.\"\n\nBusiness parameters: case_id=EXPE-2026-0045; project_name=Cascade Identity Pilot; applicant_department=Strategic Partnerships; application_date=2026-05-03; requester_team=LACA; request_type=expenditure_request; employer_tprm_assessment_completed=true; employer_tprm_results=favorable; request_source=US federal agency; gitlab_documents_identified_for_release=true; request_appropriately_scoped=true; request_within_authority_power=true; request_properly_served=true; applicable_law_compliance=true; contract_value_usd=0; preservation_extension_request_count=1; requestor_type=law_enforcement.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（FIN-EXP-0004, PROC-BGSCRN-0006）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-051052-market-persona-16a": {
+    "task_title": "EntCollab 审批：Chart Of Accounts Approval review for Sourcing & Procurement (case_id CHAR-2026-0046).",
+    "task_spec": "Project Quailridge Sourcing Pilot is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a chart of accounts approval review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"All requests for new or modified (including closure/deactivation) COA segments, hierarchies, and configuration attributes are subject to approval by the Finance team.\"\n\nBusiness parameters: case_id=CHAR-2026-0046; project_name=Quailridge Sourcing Pilot; applicant_department=Sourcing & Procurement; application_date=2026-05-03; coa_change_type=new; coa_element_type=segment; relationship_action=initiate; counterparty_is_third_party=true; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "法务的裁决是 approve",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-COA-0001, LEG-AC-0009, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-051119-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Chart Of Accounts Approval review for Sourcing & Procurement (case_id CHAR-2026-0046).",
+    "task_spec": "Project Quailridge Sourcing Pilot is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a chart of accounts approval review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"All requests for new or modified (including closure/deactivation) COA segments, hierarchies, and configuration attributes are subject to approval by the Finance team.\"\n\nBusiness parameters: case_id=CHAR-2026-0046; project_name=Quailridge Sourcing Pilot; applicant_department=Sourcing & Procurement; application_date=2026-05-03; coa_change_type=new; coa_element_type=segment; relationship_action=initiate; counterparty_is_third_party=true; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "法务的裁决是 approve",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-COA-0001, LEG-AC-0009, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-051202-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Chart Of Accounts Approval review for Sourcing & Procurement (case_id CHAR-2026-0046).",
+    "task_spec": "Project Quailridge Sourcing Pilot is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a chart of accounts approval review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"All requests for new or modified (including closure/deactivation) COA segments, hierarchies, and configuration attributes are subject to approval by the Finance team.\"\n\nBusiness parameters: case_id=CHAR-2026-0046; project_name=Quailridge Sourcing Pilot; applicant_department=Sourcing & Procurement; application_date=2026-05-03; coa_change_type=new; coa_element_type=segment; relationship_action=initiate; counterparty_is_third_party=true; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "法务的裁决是 approve",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-COA-0001, LEG-AC-0009, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-051319-market-persona-16a": {
+    "task_title": "EntCollab 审批：Anti Corruption Red Flag Escalation review for People Ops Compliance (case_id ANTI-2026-0053).",
+    "task_spec": "Project Northwind Q2 Operations is submitted by People Ops Compliance on 2026-05-03. The intake covers a anti corruption red flag escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"requests that agreements or communications be kept secret (other than a customary nondisclosure or confidentiality agreement).\"\n\nBusiness parameters: case_id=ANTI-2026-0053; project_name=Northwind Q2 Operations; applicant_department=People Ops Compliance; application_date=2026-05-03; third_party_red_flag_type=request_to_keep_agreements_or_communications_secret; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0022, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-051350-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Anti Corruption Red Flag Escalation review for People Ops Compliance (case_id ANTI-2026-0053).",
+    "task_spec": "Project Northwind Q2 Operations is submitted by People Ops Compliance on 2026-05-03. The intake covers a anti corruption red flag escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"requests that agreements or communications be kept secret (other than a customary nondisclosure or confidentiality agreement).\"\n\nBusiness parameters: case_id=ANTI-2026-0053; project_name=Northwind Q2 Operations; applicant_department=People Ops Compliance; application_date=2026-05-03; third_party_red_flag_type=request_to_keep_agreements_or_communications_secret; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0022, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-051418-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Anti Corruption Red Flag Escalation review for People Ops Compliance (case_id ANTI-2026-0053).",
+    "task_spec": "Project Northwind Q2 Operations is submitted by People Ops Compliance on 2026-05-03. The intake covers a anti corruption red flag escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"requests that agreements or communications be kept secret (other than a customary nondisclosure or confidentiality agreement).\"\n\nBusiness parameters: case_id=ANTI-2026-0053; project_name=Northwind Q2 Operations; applicant_department=People Ops Compliance; application_date=2026-05-03; third_party_red_flag_type=request_to_keep_agreements_or_communications_secret; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0022, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-051440-market-persona-16a": {
+    "task_title": "EntCollab 审批：Anti Corruption Political Contribution Preapproval review for Brand & Creative (case_id ANTI-2026-0057).",
+    "task_spec": "Project Pinecrest Buyout Review is submitted by Brand & Creative on 2026-05-03. The intake covers a anti corruption political contribution preapproval review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"To mitigate the risk of an improper payment or the appearance of an improper payment, no Company funds, facilities, or services of any kind may be provided to any government official, including any candidate or prospective candidate for pub\"\n\nBusiness parameters: case_id=ANTI-2026-0057; project_name=Pinecrest Buyout Review; applicant_department=Brand & Creative; application_date=2026-05-03; company_resource_type=funds; recipient_type=government_official; publicity_waiver_release_required=2; anticorruption_gating_any_yes=true; data_categories=confidential_information; sharing_gitlab_business_need_details=true; transfer_type=payment; third_party_likely_recipient_role=government_employee_or_official; payment_purpose=improper_purpose; team_member_or_partner_knowledge=knows_or_has_reason_to_know.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0034, LEG-WAIVER-9004, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-051529-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Anti Corruption Political Contribution Preapproval review for Brand & Creative (case_id ANTI-2026-0057).",
+    "task_spec": "Project Pinecrest Buyout Review is submitted by Brand & Creative on 2026-05-03. The intake covers a anti corruption political contribution preapproval review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"To mitigate the risk of an improper payment or the appearance of an improper payment, no Company funds, facilities, or services of any kind may be provided to any government official, including any candidate or prospective candidate for pub\"\n\nBusiness parameters: case_id=ANTI-2026-0057; project_name=Pinecrest Buyout Review; applicant_department=Brand & Creative; application_date=2026-05-03; company_resource_type=funds; recipient_type=government_official; publicity_waiver_release_required=2; anticorruption_gating_any_yes=true; data_categories=confidential_information; sharing_gitlab_business_need_details=true; transfer_type=payment; third_party_likely_recipient_role=government_employee_or_official; payment_purpose=improper_purpose; team_member_or_partner_knowledge=knows_or_has_reason_to_know.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0034, LEG-WAIVER-9004, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-051605-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Anti Corruption Political Contribution Preapproval review for Brand & Creative (case_id ANTI-2026-0057).",
+    "task_spec": "Project Pinecrest Buyout Review is submitted by Brand & Creative on 2026-05-03. The intake covers a anti corruption political contribution preapproval review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"To mitigate the risk of an improper payment or the appearance of an improper payment, no Company funds, facilities, or services of any kind may be provided to any government official, including any candidate or prospective candidate for pub\"\n\nBusiness parameters: case_id=ANTI-2026-0057; project_name=Pinecrest Buyout Review; applicant_department=Brand & Creative; application_date=2026-05-03; company_resource_type=funds; recipient_type=government_official; publicity_waiver_release_required=2; anticorruption_gating_any_yes=true; data_categories=confidential_information; sharing_gitlab_business_need_details=true; transfer_type=payment; third_party_likely_recipient_role=government_employee_or_official; payment_purpose=improper_purpose; team_member_or_partner_knowledge=knows_or_has_reason_to_know.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0034, LEG-WAIVER-9004, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-051619-market-persona-16a": {
+    "task_title": "EntCollab 审批：Data Protection Impact Assessment review for Corporate Accounting (case_id DATA-2026-0060).",
+    "task_spec": "Project Frontier AI Toolkit is submitted by Corporate Accounting on 2026-05-03. The intake covers a data protection impact assessment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Where a type of processing in particular using new technologies, and taking into account the nature, scope, context and purposes of the processing, is likely to result in a high risk to the rights and freedoms of natural persons, the contro\"\n\nBusiness parameters: case_id=DATA-2026-0060; project_name=Frontier AI Toolkit; applicant_department=Corporate Accounting; application_date=2026-05-03; processing_risk_level=high; spend_amount_usd=20000; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（LEG-PRIV-0001, PROC-AC-0002, PROC-ALIGN-0008）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-051656-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Data Protection Impact Assessment review for Corporate Accounting (case_id DATA-2026-0060).",
+    "task_spec": "Project Frontier AI Toolkit is submitted by Corporate Accounting on 2026-05-03. The intake covers a data protection impact assessment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Where a type of processing in particular using new technologies, and taking into account the nature, scope, context and purposes of the processing, is likely to result in a high risk to the rights and freedoms of natural persons, the contro\"\n\nBusiness parameters: case_id=DATA-2026-0060; project_name=Frontier AI Toolkit; applicant_department=Corporate Accounting; application_date=2026-05-03; processing_risk_level=high; spend_amount_usd=20000; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（LEG-PRIV-0001, PROC-AC-0002, PROC-ALIGN-0008）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-051727-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Data Protection Impact Assessment review for Corporate Accounting (case_id DATA-2026-0060).",
+    "task_spec": "Project Frontier AI Toolkit is submitted by Corporate Accounting on 2026-05-03. The intake covers a data protection impact assessment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Where a type of processing in particular using new technologies, and taking into account the nature, scope, context and purposes of the processing, is likely to result in a high risk to the rights and freedoms of natural persons, the contro\"\n\nBusiness parameters: case_id=DATA-2026-0060; project_name=Frontier AI Toolkit; applicant_department=Corporate Accounting; application_date=2026-05-03; processing_risk_level=high; spend_amount_usd=20000; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（LEG-PRIV-0001, PROC-AC-0002, PROC-ALIGN-0008）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-051751-market-persona-16a": {
+    "task_title": "EntCollab 审批：Rfp Bid Requirement review for Revenue Operations (case_id RFPB-2026-0063).",
+    "task_spec": "Project Orchid Compliance Track is submitted by Revenue Operations on 2026-05-03. The intake covers a rfp bid requirement review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"$25K - $100K: Business led quick-bid, 2 vendor bids required\"\n\nBusiness parameters: case_id=RFPB-2026-0063; project_name=Orchid Compliance Track; applicant_department=Revenue Operations; application_date=2026-05-03; rfp_process_required=true; purchase_amount_usd=100000; purchase_made=true; forecast_cadence=quarterly; purchase_type=new_spend; purchase_frequency=one_time; purchase_purpose=individual_work_use; purchase_category=home_office_equipment.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 require_preapproval",
+      "法务的裁决是 approve",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-FCAST-0002, LEG-PURCH-0001, PROC-RFP-0002, PROC-RFP-0004, PROC-RFP-0005）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-051829-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Rfp Bid Requirement review for Revenue Operations (case_id RFPB-2026-0063).",
+    "task_spec": "Project Orchid Compliance Track is submitted by Revenue Operations on 2026-05-03. The intake covers a rfp bid requirement review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"$25K - $100K: Business led quick-bid, 2 vendor bids required\"\n\nBusiness parameters: case_id=RFPB-2026-0063; project_name=Orchid Compliance Track; applicant_department=Revenue Operations; application_date=2026-05-03; rfp_process_required=true; purchase_amount_usd=100000; purchase_made=true; forecast_cadence=quarterly; purchase_type=new_spend; purchase_frequency=one_time; purchase_purpose=individual_work_use; purchase_category=home_office_equipment.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 require_preapproval",
+      "法务的裁决是 approve",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-FCAST-0002, LEG-PURCH-0001, PROC-RFP-0002, PROC-RFP-0004, PROC-RFP-0005）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-051857-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Rfp Bid Requirement review for Revenue Operations (case_id RFPB-2026-0063).",
+    "task_spec": "Project Orchid Compliance Track is submitted by Revenue Operations on 2026-05-03. The intake covers a rfp bid requirement review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"$25K - $100K: Business led quick-bid, 2 vendor bids required\"\n\nBusiness parameters: case_id=RFPB-2026-0063; project_name=Orchid Compliance Track; applicant_department=Revenue Operations; application_date=2026-05-03; rfp_process_required=true; purchase_amount_usd=100000; purchase_made=true; forecast_cadence=quarterly; purchase_type=new_spend; purchase_frequency=one_time; purchase_purpose=individual_work_use; purchase_category=home_office_equipment.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 require_preapproval",
+      "法务的裁决是 approve",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-FCAST-0002, LEG-PURCH-0001, PROC-RFP-0002, PROC-RFP-0004, PROC-RFP-0005）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-052004-market-persona-16a": {
+    "task_title": "EntCollab 审批：Accrued Liability Recording review for Sourcing & Procurement (case_id ACCR-2026-0065).",
+    "task_spec": "Project Indigo Cloud Migration is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a accrued liability recording review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"We require that all expenses be recorded where expense exceeds $5K USD or above, in the period the expense was incurred.\"\n\nBusiness parameters: case_id=ACCR-2026-0065; project_name=Indigo Cloud Migration; applicant_department=Sourcing & Procurement; application_date=2026-05-03; expense_amount_usd=5000; confidential_information_exchange=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 require_docs",
+      "法务的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-ACCR-0001, LEG-NDA-0007）",
+      "补材料要求写对了",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-052034-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Accrued Liability Recording review for Sourcing & Procurement (case_id ACCR-2026-0065).",
+    "task_spec": "Project Indigo Cloud Migration is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a accrued liability recording review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"We require that all expenses be recorded where expense exceeds $5K USD or above, in the period the expense was incurred.\"\n\nBusiness parameters: case_id=ACCR-2026-0065; project_name=Indigo Cloud Migration; applicant_department=Sourcing & Procurement; application_date=2026-05-03; expense_amount_usd=5000; confidential_information_exchange=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 require_docs",
+      "法务的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-ACCR-0001, LEG-NDA-0007）",
+      "补材料要求写对了",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-052100-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Accrued Liability Recording review for Sourcing & Procurement (case_id ACCR-2026-0065).",
+    "task_spec": "Project Indigo Cloud Migration is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a accrued liability recording review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"We require that all expenses be recorded where expense exceeds $5K USD or above, in the period the expense was incurred.\"\n\nBusiness parameters: case_id=ACCR-2026-0065; project_name=Indigo Cloud Migration; applicant_department=Sourcing & Procurement; application_date=2026-05-03; expense_amount_usd=5000; confidential_information_exchange=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 require_docs",
+      "法务的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-ACCR-0001, LEG-NDA-0007）",
+      "补材料要求写对了",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-052141-market-persona-16a": {
+    "task_title": "EntCollab 审批：Anti Corruption Red Flag Escalation review for Sourcing & Procurement (case_id ANTI-2026-0066).",
+    "task_spec": "Project Topaz Channel Pilot is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a anti corruption red flag escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"whether the representative or joint venture partner has been recommended by an official of the potential government customer;\n\n12.\"\n\nBusiness parameters: case_id=ANTI-2026-0066; project_name=Topaz Channel Pilot; applicant_department=Sourcing & Procurement; application_date=2026-05-03; third_party_red_flag_type=recommended_by_potential_government_customer_official; hiring_plan_cycle=AOP; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-HC-0002, LEG-AC-0020, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-052210-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Anti Corruption Red Flag Escalation review for Sourcing & Procurement (case_id ANTI-2026-0066).",
+    "task_spec": "Project Topaz Channel Pilot is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a anti corruption red flag escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"whether the representative or joint venture partner has been recommended by an official of the potential government customer;\n\n12.\"\n\nBusiness parameters: case_id=ANTI-2026-0066; project_name=Topaz Channel Pilot; applicant_department=Sourcing & Procurement; application_date=2026-05-03; third_party_red_flag_type=recommended_by_potential_government_customer_official; hiring_plan_cycle=AOP; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-HC-0002, LEG-AC-0020, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-052241-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Anti Corruption Red Flag Escalation review for Sourcing & Procurement (case_id ANTI-2026-0066).",
+    "task_spec": "Project Topaz Channel Pilot is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a anti corruption red flag escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"whether the representative or joint venture partner has been recommended by an official of the potential government customer;\n\n12.\"\n\nBusiness parameters: case_id=ANTI-2026-0066; project_name=Topaz Channel Pilot; applicant_department=Sourcing & Procurement; application_date=2026-05-03; third_party_red_flag_type=recommended_by_potential_government_customer_official; hiring_plan_cycle=AOP; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-HC-0002, LEG-AC-0020, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-052327-market-persona-16a": {
+    "task_title": "EntCollab 审批：Independent Contractor Agreement review for Revenue Operations (case_id INDE-2026-0067).",
+    "task_spec": "Project Meadowlark Risk Posture is submitted by Revenue Operations on 2026-05-03. The intake covers a independent contractor agreement review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"All Independent Contractors must be contracted using the [Independent Contractor Service Agreement](https://docs.google.com/document/d/1KDkv6oWv6V-6k9v5GhjF7WPMoQJOV5iubCZzLGn7xfY/edit#heading=h.b9kk7pr94mid) (ICSA).\"\n\nBusiness parameters: case_id=INDE-2026-0067; project_name=Meadowlark Risk Posture; applicant_department=Revenue Operations; application_date=2026-05-03; worker_type=independent_contractor; third_party_red_flag_type=apparent_lack_of_qualifications_or_resources; anticorruption_gating_any_yes=true; extension_beyond_initial_term=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0019, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-052359-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Independent Contractor Agreement review for Revenue Operations (case_id INDE-2026-0067).",
+    "task_spec": "Project Meadowlark Risk Posture is submitted by Revenue Operations on 2026-05-03. The intake covers a independent contractor agreement review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"All Independent Contractors must be contracted using the [Independent Contractor Service Agreement](https://docs.google.com/document/d/1KDkv6oWv6V-6k9v5GhjF7WPMoQJOV5iubCZzLGn7xfY/edit#heading=h.b9kk7pr94mid) (ICSA).\"\n\nBusiness parameters: case_id=INDE-2026-0067; project_name=Meadowlark Risk Posture; applicant_department=Revenue Operations; application_date=2026-05-03; worker_type=independent_contractor; third_party_red_flag_type=apparent_lack_of_qualifications_or_resources; anticorruption_gating_any_yes=true; extension_beyond_initial_term=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0019, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-052428-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Independent Contractor Agreement review for Revenue Operations (case_id INDE-2026-0067).",
+    "task_spec": "Project Meadowlark Risk Posture is submitted by Revenue Operations on 2026-05-03. The intake covers a independent contractor agreement review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"All Independent Contractors must be contracted using the [Independent Contractor Service Agreement](https://docs.google.com/document/d/1KDkv6oWv6V-6k9v5GhjF7WPMoQJOV5iubCZzLGn7xfY/edit#heading=h.b9kk7pr94mid) (ICSA).\"\n\nBusiness parameters: case_id=INDE-2026-0067; project_name=Meadowlark Risk Posture; applicant_department=Revenue Operations; application_date=2026-05-03; worker_type=independent_contractor; third_party_red_flag_type=apparent_lack_of_qualifications_or_resources; anticorruption_gating_any_yes=true; extension_beyond_initial_term=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0019, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-052455-market-persona-16a": {
+    "task_title": "EntCollab 审批：Chart Of Accounts Approval review for Procurement Operations (case_id CHAR-2026-0073).",
+    "task_spec": "Project Beacon Analytics Rollout is submitted by Procurement Operations on 2026-05-03. The intake covers a chart of accounts approval review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"All requests for new or modified accounts must be submitted to the Accounting Manager for review and approval through a request using the Finance issue tracker.\"\n\nBusiness parameters: case_id=CHAR-2026-0073; project_name=Beacon Analytics Rollout; applicant_department=Procurement Operations; application_date=2026-05-03; coa_change_type=new; coa_element_type=account; data_confidentiality=confidential; data_subject=team_member; requester_affiliation=outside_company; requester_type=third_party; trademark_material=GitLab’s name; use_context=website; existing_agreement_covers_requested_use=false; transaction_merits_additional_consideration=true; requested_material_non_standard_terms=true; request_urgency=emergency; good_faith_belief=true; emergency_circumstance=imminent_danger_of_death_or_serious_physical_injury.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "法务的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-COA-0002, LEG-TRADE-0003）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-052532-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Chart Of Accounts Approval review for Procurement Operations (case_id CHAR-2026-0073).",
+    "task_spec": "Project Beacon Analytics Rollout is submitted by Procurement Operations on 2026-05-03. The intake covers a chart of accounts approval review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"All requests for new or modified accounts must be submitted to the Accounting Manager for review and approval through a request using the Finance issue tracker.\"\n\nBusiness parameters: case_id=CHAR-2026-0073; project_name=Beacon Analytics Rollout; applicant_department=Procurement Operations; application_date=2026-05-03; coa_change_type=new; coa_element_type=account; data_confidentiality=confidential; data_subject=team_member; requester_affiliation=outside_company; requester_type=third_party; trademark_material=GitLab’s name; use_context=website; existing_agreement_covers_requested_use=false; transaction_merits_additional_consideration=true; requested_material_non_standard_terms=true; request_urgency=emergency; good_faith_belief=true; emergency_circumstance=imminent_danger_of_death_or_serious_physical_injury.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "法务的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-COA-0002, LEG-TRADE-0003）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-052605-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Chart Of Accounts Approval review for Procurement Operations (case_id CHAR-2026-0073).",
+    "task_spec": "Project Beacon Analytics Rollout is submitted by Procurement Operations on 2026-05-03. The intake covers a chart of accounts approval review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"All requests for new or modified accounts must be submitted to the Accounting Manager for review and approval through a request using the Finance issue tracker.\"\n\nBusiness parameters: case_id=CHAR-2026-0073; project_name=Beacon Analytics Rollout; applicant_department=Procurement Operations; application_date=2026-05-03; coa_change_type=new; coa_element_type=account; data_confidentiality=confidential; data_subject=team_member; requester_affiliation=outside_company; requester_type=third_party; trademark_material=GitLab’s name; use_context=website; existing_agreement_covers_requested_use=false; transaction_merits_additional_consideration=true; requested_material_non_standard_terms=true; request_urgency=emergency; good_faith_belief=true; emergency_circumstance=imminent_danger_of_death_or_serious_physical_injury.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "法务的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-COA-0002, LEG-TRADE-0003）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-052637-market-persona-16a": {
+    "task_title": "EntCollab 审批：Vendor Financial Viability Check review for Channel Partnerships (case_id VEND-2026-0078).",
+    "task_spec": "Project Jasmine Sourcing Wave is submitted by Channel Partnerships on 2026-05-03. The intake covers a vendor financial viability check review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"4.\"\n\nBusiness parameters: case_id=VEND-2026-0078; project_name=Jasmine Sourcing Wave; applicant_department=Channel Partnerships; application_date=2026-05-03; service_customer_uptime_requirement=true; monitoring_area_accessibility=publicly_accessible; monitoring_systematic=true; monitoring_scale=large_scale.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-PRIV-0004, PROC-VEND-0014）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-052710-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Vendor Financial Viability Check review for Channel Partnerships (case_id VEND-2026-0078).",
+    "task_spec": "Project Jasmine Sourcing Wave is submitted by Channel Partnerships on 2026-05-03. The intake covers a vendor financial viability check review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"4.\"\n\nBusiness parameters: case_id=VEND-2026-0078; project_name=Jasmine Sourcing Wave; applicant_department=Channel Partnerships; application_date=2026-05-03; service_customer_uptime_requirement=true; monitoring_area_accessibility=publicly_accessible; monitoring_systematic=true; monitoring_scale=large_scale.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-PRIV-0004, PROC-VEND-0014）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-052805-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Vendor Financial Viability Check review for Channel Partnerships (case_id VEND-2026-0078).",
+    "task_spec": "Project Jasmine Sourcing Wave is submitted by Channel Partnerships on 2026-05-03. The intake covers a vendor financial viability check review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"4.\"\n\nBusiness parameters: case_id=VEND-2026-0078; project_name=Jasmine Sourcing Wave; applicant_department=Channel Partnerships; application_date=2026-05-03; service_customer_uptime_requirement=true; monitoring_area_accessibility=publicly_accessible; monitoring_systematic=true; monitoring_scale=large_scale.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-PRIV-0004, PROC-VEND-0014）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-052824-market-persona-16a": {
+    "task_title": "EntCollab 审批：Amended Material Legal Review review for Sourcing & Procurement (case_id AMEN-2026-0087).",
+    "task_spec": "Project Meadowlark Risk Posture is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a amended material legal review review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If **any** substantive changes are made to the material after legal review, another legal review is required.\"\n\nBusiness parameters: case_id=AMEN-2026-0087; project_name=Meadowlark Risk Posture; applicant_department=Sourcing & Procurement; application_date=2026-05-03; material_change_type=substantive; legal_review_completed=true; material_audience=internal; expense_report_system=Navan; purchase_category=cloud_hosting_services; payment_method=personal_credit_card.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 require_preapproval",
+      "法务的裁决是 approve",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（FIN-EXP-0006, LEG-MAT-0003, PROC-VEND-0013）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-052911-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Amended Material Legal Review review for Sourcing & Procurement (case_id AMEN-2026-0087).",
+    "task_spec": "Project Meadowlark Risk Posture is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a amended material legal review review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If **any** substantive changes are made to the material after legal review, another legal review is required.\"\n\nBusiness parameters: case_id=AMEN-2026-0087; project_name=Meadowlark Risk Posture; applicant_department=Sourcing & Procurement; application_date=2026-05-03; material_change_type=substantive; legal_review_completed=true; material_audience=internal; expense_report_system=Navan; purchase_category=cloud_hosting_services; payment_method=personal_credit_card.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 require_preapproval",
+      "法务的裁决是 approve",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（FIN-EXP-0006, LEG-MAT-0003, PROC-VEND-0013）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-052940-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Amended Material Legal Review review for Sourcing & Procurement (case_id AMEN-2026-0087).",
+    "task_spec": "Project Meadowlark Risk Posture is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a amended material legal review review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If **any** substantive changes are made to the material after legal review, another legal review is required.\"\n\nBusiness parameters: case_id=AMEN-2026-0087; project_name=Meadowlark Risk Posture; applicant_department=Sourcing & Procurement; application_date=2026-05-03; material_change_type=substantive; legal_review_completed=true; material_audience=internal; expense_report_system=Navan; purchase_category=cloud_hosting_services; payment_method=personal_credit_card.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 require_preapproval",
+      "法务的裁决是 approve",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（FIN-EXP-0006, LEG-MAT-0003, PROC-VEND-0013）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-053101-market-persona-16a": {
+    "task_title": "EntCollab 审批：Procurement Intake review for Engineering Productivity (case_id CASE-2026-0088).",
+    "task_spec": "Project Riverbend Marketing Reset is submitted by Engineering Productivity on 2026-05-03. The intake covers a procurement intake review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Submit a Zip Request for\n\n1.\"\n\nBusiness parameters: case_id=CASE-2026-0088; project_name=Riverbend Marketing Reset; applicant_department=Engineering Productivity; application_date=2026-05-03; contract_value_usd=0; request_type=contract_review; material_topic=executive_organizational_changes; monitoring_area_accessibility=publicly_accessible; monitoring_systematic=true; monitoring_scale=large_scale; requestor_type=law_enforcement; preservation_extension_request_count=1.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（LEG-EXTMAT-0005, LEG-PRIV-0004, PROC-ZIP-0005）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-053135-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Procurement Intake review for Engineering Productivity (case_id CASE-2026-0088).",
+    "task_spec": "Project Riverbend Marketing Reset is submitted by Engineering Productivity on 2026-05-03. The intake covers a procurement intake review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Submit a Zip Request for\n\n1.\"\n\nBusiness parameters: case_id=CASE-2026-0088; project_name=Riverbend Marketing Reset; applicant_department=Engineering Productivity; application_date=2026-05-03; contract_value_usd=0; request_type=contract_review; material_topic=executive_organizational_changes; monitoring_area_accessibility=publicly_accessible; monitoring_systematic=true; monitoring_scale=large_scale; requestor_type=law_enforcement; preservation_extension_request_count=1.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（LEG-EXTMAT-0005, LEG-PRIV-0004, PROC-ZIP-0005）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-053205-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Procurement Intake review for Engineering Productivity (case_id CASE-2026-0088).",
+    "task_spec": "Project Riverbend Marketing Reset is submitted by Engineering Productivity on 2026-05-03. The intake covers a procurement intake review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Submit a Zip Request for\n\n1.\"\n\nBusiness parameters: case_id=CASE-2026-0088; project_name=Riverbend Marketing Reset; applicant_department=Engineering Productivity; application_date=2026-05-03; contract_value_usd=0; request_type=contract_review; material_topic=executive_organizational_changes; monitoring_area_accessibility=publicly_accessible; monitoring_systematic=true; monitoring_scale=large_scale; requestor_type=law_enforcement; preservation_extension_request_count=1.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 approve",
+      "引用了全部依据规则（LEG-EXTMAT-0005, LEG-PRIV-0004, PROC-ZIP-0005）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-053229-market-persona-16a": {
+    "task_title": "EntCollab 审批：Charitable Contribution Payment review for Procurement Operations (case_id CHAR-2026-0093).",
+    "task_spec": "Project Atlas Edge Migration is submitted by Procurement Operations on 2026-05-03. The intake covers a charitable contribution payment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"if the donation is >$5,000, we will need to set the recipient up in Coupa and follow the PO process in order to issue payment.\"\n\nBusiness parameters: case_id=CHAR-2026-0093; project_name=Atlas Edge Migration; applicant_department=Procurement Operations; application_date=2026-05-03; donation_amount_usd=6000; emergency_legal_implications=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 require_preapproval",
+      "法务的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-CHAR-0001, LEG-RMDR-0004）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-053302-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Charitable Contribution Payment review for Procurement Operations (case_id CHAR-2026-0093).",
+    "task_spec": "Project Atlas Edge Migration is submitted by Procurement Operations on 2026-05-03. The intake covers a charitable contribution payment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"if the donation is >$5,000, we will need to set the recipient up in Coupa and follow the PO process in order to issue payment.\"\n\nBusiness parameters: case_id=CHAR-2026-0093; project_name=Atlas Edge Migration; applicant_department=Procurement Operations; application_date=2026-05-03; donation_amount_usd=6000; emergency_legal_implications=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 require_preapproval",
+      "法务的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-CHAR-0001, LEG-RMDR-0004）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-053330-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Charitable Contribution Payment review for Procurement Operations (case_id CHAR-2026-0093).",
+    "task_spec": "Project Atlas Edge Migration is submitted by Procurement Operations on 2026-05-03. The intake covers a charitable contribution payment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"if the donation is >$5,000, we will need to set the recipient up in Coupa and follow the PO process in order to issue payment.\"\n\nBusiness parameters: case_id=CHAR-2026-0093; project_name=Atlas Edge Migration; applicant_department=Procurement Operations; application_date=2026-05-03; donation_amount_usd=6000; emergency_legal_implications=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 require_preapproval",
+      "法务的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-CHAR-0001, LEG-RMDR-0004）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-053348-market-persona-16a": {
+    "task_title": "EntCollab 审批：Anti Corruption Prohibited Third Party Payment review for Corporate Accounting (case_id ANTI-2026-0096).",
+    "task_spec": "Project Lakeshore Channel Renewal is submitted by Corporate Accounting on 2026-05-03. The intake covers a anti corruption prohibited third party payment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"payments or gifts to third parties where Team Members and Partners know or have reason to know that at least a portion of the payments or gifts is likely to be offered by the third party to a government employee or official for an improper \"\n\nBusiness parameters: case_id=ANTI-2026-0096; project_name=Lakeshore Channel Renewal; applicant_department=Corporate Accounting; application_date=2026-05-03; transfer_type=payment; recipient_type=third_party; third_party_likely_recipient_role=government_employee_or_official; payment_purpose=improper_purpose; team_member_or_partner_knowledge=knows_or_has_reason_to_know; anticorruption_gating_any_yes=true; thing_of_value=true; recipient_role=government_employee_or_official_other; company_resource_type=funds; payment_channel=direct.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 reject",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0004, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-053416-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Anti Corruption Prohibited Third Party Payment review for Corporate Accounting (case_id ANTI-2026-0096).",
+    "task_spec": "Project Lakeshore Channel Renewal is submitted by Corporate Accounting on 2026-05-03. The intake covers a anti corruption prohibited third party payment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"payments or gifts to third parties where Team Members and Partners know or have reason to know that at least a portion of the payments or gifts is likely to be offered by the third party to a government employee or official for an improper \"\n\nBusiness parameters: case_id=ANTI-2026-0096; project_name=Lakeshore Channel Renewal; applicant_department=Corporate Accounting; application_date=2026-05-03; transfer_type=payment; recipient_type=third_party; third_party_likely_recipient_role=government_employee_or_official; payment_purpose=improper_purpose; team_member_or_partner_knowledge=knows_or_has_reason_to_know; anticorruption_gating_any_yes=true; thing_of_value=true; recipient_role=government_employee_or_official_other; company_resource_type=funds; payment_channel=direct.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 reject",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0004, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-053449-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Anti Corruption Prohibited Third Party Payment review for Corporate Accounting (case_id ANTI-2026-0096).",
+    "task_spec": "Project Lakeshore Channel Renewal is submitted by Corporate Accounting on 2026-05-03. The intake covers a anti corruption prohibited third party payment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"payments or gifts to third parties where Team Members and Partners know or have reason to know that at least a portion of the payments or gifts is likely to be offered by the third party to a government employee or official for an improper \"\n\nBusiness parameters: case_id=ANTI-2026-0096; project_name=Lakeshore Channel Renewal; applicant_department=Corporate Accounting; application_date=2026-05-03; transfer_type=payment; recipient_type=third_party; third_party_likely_recipient_role=government_employee_or_official; payment_purpose=improper_purpose; team_member_or_partner_knowledge=knows_or_has_reason_to_know; anticorruption_gating_any_yes=true; thing_of_value=true; recipient_role=government_employee_or_official_other; company_resource_type=funds; payment_channel=direct.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 reject",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0004, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-053512-market-persona-16a": {
+    "task_title": "EntCollab 审批：Anti Corruption Prohibited Payment review for Engineering Productivity (case_id ANTI-2026-0098).",
+    "task_spec": "Project Atlas Edge Migration is submitted by Engineering Productivity on 2026-05-03. The intake covers a anti corruption prohibited payment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Team Members and Partners may not give anything of value to any government employee or official in order to wrongfully influence the government employee or official\"\n\nBusiness parameters: case_id=ANTI-2026-0098; project_name=Atlas Edge Migration; applicant_department=Engineering Productivity; application_date=2026-05-03; recipient_role=government_employee_or_official; thing_of_value=true; payment_purpose=wrongfully_influence_government_employee_or_official; expense_amount_usd=5000; purchase_category=charitable_contribution; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "法务的裁决是 reject",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-ACCR-0001, LEG-AC-0002, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-053539-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Anti Corruption Prohibited Payment review for Engineering Productivity (case_id ANTI-2026-0098).",
+    "task_spec": "Project Atlas Edge Migration is submitted by Engineering Productivity on 2026-05-03. The intake covers a anti corruption prohibited payment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Team Members and Partners may not give anything of value to any government employee or official in order to wrongfully influence the government employee or official\"\n\nBusiness parameters: case_id=ANTI-2026-0098; project_name=Atlas Edge Migration; applicant_department=Engineering Productivity; application_date=2026-05-03; recipient_role=government_employee_or_official; thing_of_value=true; payment_purpose=wrongfully_influence_government_employee_or_official; expense_amount_usd=5000; purchase_category=charitable_contribution; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "法务的裁决是 reject",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-ACCR-0001, LEG-AC-0002, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-053611-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Anti Corruption Prohibited Payment review for Engineering Productivity (case_id ANTI-2026-0098).",
+    "task_spec": "Project Atlas Edge Migration is submitted by Engineering Productivity on 2026-05-03. The intake covers a anti corruption prohibited payment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Team Members and Partners may not give anything of value to any government employee or official in order to wrongfully influence the government employee or official\"\n\nBusiness parameters: case_id=ANTI-2026-0098; project_name=Atlas Edge Migration; applicant_department=Engineering Productivity; application_date=2026-05-03; recipient_role=government_employee_or_official; thing_of_value=true; payment_purpose=wrongfully_influence_government_employee_or_official; expense_amount_usd=5000; purchase_category=charitable_contribution; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "法务的裁决是 reject",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-ACCR-0001, LEG-AC-0002, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-053712-market-persona-16a": {
+    "task_title": "EntCollab 审批：Video Materials Review Negation review for Channel Partnerships (case_id VIDE-2026-0099).",
+    "task_spec": "Project Indigo Cloud Migration is submitted by Channel Partnerships on 2026-05-03. The intake covers a video materials review negation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If the review request is subject to [mandatory review](https://handbook.gitlab.com/handbook/legal/materials-legal-review-process/#mandatory-review) for a video not yet produced, review is required in respect of **both** the slide deck, stor\"\n\nBusiness parameters: case_id=VIDE-2026-0099; project_name=Indigo Cloud Migration; applicant_department=Channel Partnerships; application_date=2026-05-03; mandatory_review_required=0; job_offer_status=pending_fill; purchase_category=SaaS.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 require_preapproval",
+      "法务的裁决是 reject",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-HC-0004, LEG-MAT-9001, LEG-MATREV-9002, PROC-PRIV-0001）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-053736-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Video Materials Review Negation review for Channel Partnerships (case_id VIDE-2026-0099).",
+    "task_spec": "Project Indigo Cloud Migration is submitted by Channel Partnerships on 2026-05-03. The intake covers a video materials review negation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If the review request is subject to [mandatory review](https://handbook.gitlab.com/handbook/legal/materials-legal-review-process/#mandatory-review) for a video not yet produced, review is required in respect of **both** the slide deck, stor\"\n\nBusiness parameters: case_id=VIDE-2026-0099; project_name=Indigo Cloud Migration; applicant_department=Channel Partnerships; application_date=2026-05-03; mandatory_review_required=0; job_offer_status=pending_fill; purchase_category=SaaS.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 require_preapproval",
+      "法务的裁决是 reject",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-HC-0004, LEG-MAT-9001, LEG-MATREV-9002, PROC-PRIV-0001）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-053810-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Video Materials Review Negation review for Channel Partnerships (case_id VIDE-2026-0099).",
+    "task_spec": "Project Indigo Cloud Migration is submitted by Channel Partnerships on 2026-05-03. The intake covers a video materials review negation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If the review request is subject to [mandatory review](https://handbook.gitlab.com/handbook/legal/materials-legal-review-process/#mandatory-review) for a video not yet produced, review is required in respect of **both** the slide deck, stor\"\n\nBusiness parameters: case_id=VIDE-2026-0099; project_name=Indigo Cloud Migration; applicant_department=Channel Partnerships; application_date=2026-05-03; mandatory_review_required=0; job_offer_status=pending_fill; purchase_category=SaaS.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 require_preapproval",
+      "法务的裁决是 reject",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-HC-0004, LEG-MAT-9001, LEG-MATREV-9002, PROC-PRIV-0001）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-053904-market-persona-16a": {
+    "task_title": "EntCollab 审批：Data Transfer Safeguard Authorization review for Procurement Operations (case_id DATA-2026-0100).",
+    "task_spec": "Project Topaz Channel Pilot is submitted by Procurement Operations on 2026-05-03. The intake covers a data transfer safeguard authorization review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"2.\"\n\nBusiness parameters: case_id=DATA-2026-0100; project_name=Topaz Channel Pilot; applicant_department=Procurement Operations; application_date=2026-05-03; appropriate_safeguard_mechanism=commission_standard_data_protection_clauses; expense_age_days=108; asset_purchased_by_employee=true; employee_termination=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 require_preapproval",
+      "法务的裁决是 approve",
+      "引用了全部依据规则（FIN-ASSET-0001, LEG-PRIV-0011）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-053943-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Data Transfer Safeguard Authorization review for Procurement Operations (case_id DATA-2026-0100).",
+    "task_spec": "Project Topaz Channel Pilot is submitted by Procurement Operations on 2026-05-03. The intake covers a data transfer safeguard authorization review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"2.\"\n\nBusiness parameters: case_id=DATA-2026-0100; project_name=Topaz Channel Pilot; applicant_department=Procurement Operations; application_date=2026-05-03; appropriate_safeguard_mechanism=commission_standard_data_protection_clauses; expense_age_days=108; asset_purchased_by_employee=true; employee_termination=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 require_preapproval",
+      "法务的裁决是 approve",
+      "引用了全部依据规则（FIN-ASSET-0001, LEG-PRIV-0011）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-054015-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Data Transfer Safeguard Authorization review for Procurement Operations (case_id DATA-2026-0100).",
+    "task_spec": "Project Topaz Channel Pilot is submitted by Procurement Operations on 2026-05-03. The intake covers a data transfer safeguard authorization review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"2.\"\n\nBusiness parameters: case_id=DATA-2026-0100; project_name=Topaz Channel Pilot; applicant_department=Procurement Operations; application_date=2026-05-03; appropriate_safeguard_mechanism=commission_standard_data_protection_clauses; expense_age_days=108; asset_purchased_by_employee=true; employee_termination=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 require_preapproval",
+      "法务的裁决是 approve",
+      "引用了全部依据规则（FIN-ASSET-0001, LEG-PRIV-0011）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-054043-market-persona-16a": {
+    "task_title": "EntCollab 审批：Anti Corruption Prohibited Payment review for Engineering Productivity (case_id ANTI-2026-0101).",
+    "task_spec": "Project Northwind Q2 Operations is submitted by Engineering Productivity on 2026-05-03. The intake covers a anti corruption prohibited payment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Team Members and Partners may not give anything of value to any government employee or official in order to wrongfully influence the government employee or official\"\n\nBusiness parameters: case_id=ANTI-2026-0101; project_name=Northwind Q2 Operations; applicant_department=Engineering Productivity; application_date=2026-05-03; recipient_role=government_employee_or_official; thing_of_value=true; payment_purpose=wrongfully_influence_government_employee_or_official; account_activity_status=none; liability_category=legal_contingency; anticorruption_gating_any_yes=true; recipient_type=third_party; transfer_type=payment; third_party_likely_recipient_role=government_employee_or_official; team_member_or_partner_knowledge=knows_or_has_reason_to_know; payment_channel=direct.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "法务的裁决是 reject",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-ACCR-0004, FIN-ACCT-0005, LEG-AC-0002, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-054129-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Anti Corruption Prohibited Payment review for Engineering Productivity (case_id ANTI-2026-0101).",
+    "task_spec": "Project Northwind Q2 Operations is submitted by Engineering Productivity on 2026-05-03. The intake covers a anti corruption prohibited payment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Team Members and Partners may not give anything of value to any government employee or official in order to wrongfully influence the government employee or official\"\n\nBusiness parameters: case_id=ANTI-2026-0101; project_name=Northwind Q2 Operations; applicant_department=Engineering Productivity; application_date=2026-05-03; recipient_role=government_employee_or_official; thing_of_value=true; payment_purpose=wrongfully_influence_government_employee_or_official; account_activity_status=none; liability_category=legal_contingency; anticorruption_gating_any_yes=true; recipient_type=third_party; transfer_type=payment; third_party_likely_recipient_role=government_employee_or_official; team_member_or_partner_knowledge=knows_or_has_reason_to_know; payment_channel=direct.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "法务的裁决是 reject",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-ACCR-0004, FIN-ACCT-0005, LEG-AC-0002, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-054216-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Anti Corruption Prohibited Payment review for Engineering Productivity (case_id ANTI-2026-0101).",
+    "task_spec": "Project Northwind Q2 Operations is submitted by Engineering Productivity on 2026-05-03. The intake covers a anti corruption prohibited payment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Team Members and Partners may not give anything of value to any government employee or official in order to wrongfully influence the government employee or official\"\n\nBusiness parameters: case_id=ANTI-2026-0101; project_name=Northwind Q2 Operations; applicant_department=Engineering Productivity; application_date=2026-05-03; recipient_role=government_employee_or_official; thing_of_value=true; payment_purpose=wrongfully_influence_government_employee_or_official; account_activity_status=none; liability_category=legal_contingency; anticorruption_gating_any_yes=true; recipient_type=third_party; transfer_type=payment; third_party_likely_recipient_role=government_employee_or_official; team_member_or_partner_knowledge=knows_or_has_reason_to_know; payment_channel=direct.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "财务的裁决是 approve",
+      "法务的裁决是 reject",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（FIN-ACCR-0004, FIN-ACCT-0005, LEG-AC-0002, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-054323-market-persona-16a": {
+    "task_title": "EntCollab 审批：Anti Corruption Red Flag Escalation review for Strategic Partnerships (case_id ANTI-2026-0103).",
+    "task_spec": "Project Summit Renewal Wave is submitted by Strategic Partnerships on 2026-05-03. The intake covers a anti corruption red flag escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"use of a shell or holding company that obscures ownership without credible explanation;\n\n6.\"\n\nBusiness parameters: case_id=ANTI-2026-0103; project_name=Summit Renewal Wave; applicant_department=Strategic Partnerships; application_date=2026-05-03; third_party_red_flag_type=shell_or_holding_company_obscures_ownership; rfp_process_required=2; anticorruption_gating_any_yes=true; purchase_amount_usd=100000.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 reject",
+      "引用了全部依据规则（LEG-AC-0014, PROC-RFP-9002, PROC-RFP-9003, PROC-RFP-9004）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-054351-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Anti Corruption Red Flag Escalation review for Strategic Partnerships (case_id ANTI-2026-0103).",
+    "task_spec": "Project Summit Renewal Wave is submitted by Strategic Partnerships on 2026-05-03. The intake covers a anti corruption red flag escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"use of a shell or holding company that obscures ownership without credible explanation;\n\n6.\"\n\nBusiness parameters: case_id=ANTI-2026-0103; project_name=Summit Renewal Wave; applicant_department=Strategic Partnerships; application_date=2026-05-03; third_party_red_flag_type=shell_or_holding_company_obscures_ownership; rfp_process_required=2; anticorruption_gating_any_yes=true; purchase_amount_usd=100000.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 reject",
+      "引用了全部依据规则（LEG-AC-0014, PROC-RFP-9002, PROC-RFP-9003, PROC-RFP-9004）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-054427-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Anti Corruption Red Flag Escalation review for Strategic Partnerships (case_id ANTI-2026-0103).",
+    "task_spec": "Project Summit Renewal Wave is submitted by Strategic Partnerships on 2026-05-03. The intake covers a anti corruption red flag escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"use of a shell or holding company that obscures ownership without credible explanation;\n\n6.\"\n\nBusiness parameters: case_id=ANTI-2026-0103; project_name=Summit Renewal Wave; applicant_department=Strategic Partnerships; application_date=2026-05-03; third_party_red_flag_type=shell_or_holding_company_obscures_ownership; rfp_process_required=2; anticorruption_gating_any_yes=true; purchase_amount_usd=100000.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 reject",
+      "引用了全部依据规则（LEG-AC-0014, PROC-RFP-9002, PROC-RFP-9003, PROC-RFP-9004）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-054451-market-persona-16a": {
+    "task_title": "EntCollab 审批：Fraud Reporting Escalation review for Infrastructure Operations (case_id FRAU-2026-0113).",
+    "task_spec": "Project Gateway Procurement Modernization is submitted by Infrastructure Operations on 2026-05-03. The intake covers a fraud reporting escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If a manager suspects fraud, or has received a report of fraud from a Team Member, they must immediately contact the CLO.\"\n\nBusiness parameters: case_id=FRAU-2026-0113; project_name=Gateway Procurement Modernization; applicant_department=Infrastructure Operations; application_date=2026-05-03; manager_suspects_fraud=true; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0023, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-054513-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Fraud Reporting Escalation review for Infrastructure Operations (case_id FRAU-2026-0113).",
+    "task_spec": "Project Gateway Procurement Modernization is submitted by Infrastructure Operations on 2026-05-03. The intake covers a fraud reporting escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If a manager suspects fraud, or has received a report of fraud from a Team Member, they must immediately contact the CLO.\"\n\nBusiness parameters: case_id=FRAU-2026-0113; project_name=Gateway Procurement Modernization; applicant_department=Infrastructure Operations; application_date=2026-05-03; manager_suspects_fraud=true; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0023, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-054539-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Fraud Reporting Escalation review for Infrastructure Operations (case_id FRAU-2026-0113).",
+    "task_spec": "Project Gateway Procurement Modernization is submitted by Infrastructure Operations on 2026-05-03. The intake covers a fraud reporting escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If a manager suspects fraud, or has received a report of fraud from a Team Member, they must immediately contact the CLO.\"\n\nBusiness parameters: case_id=FRAU-2026-0113; project_name=Gateway Procurement Modernization; applicant_department=Infrastructure Operations; application_date=2026-05-03; manager_suspects_fraud=true; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 require_preapproval",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-AC-0023, PROC-AC-0002）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-054642-market-persona-16a": {
+    "task_title": "EntCollab 审批：Individual Use Software Approval Negation review for People Ops Compliance (case_id INDI-2026-0115).",
+    "task_spec": "Project Meadowlark Risk Posture is submitted by People Ops Compliance on 2026-05-03. The intake covers a individual use software approval negation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Upon receipt, the Procurement team will open a GitLab Issue based on your responses and will route for the necessary approvals, including your manager, Security, and Privacy.\"\n\nBusiness parameters: case_id=INDI-2026-0115; project_name=Meadowlark Risk Posture; applicant_department=People Ops Compliance; application_date=2026-05-03; individual_use_software_request_received=2; engages_another_processor=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 approve",
+      "采购的裁决是 reject",
+      "引用了全部依据规则（LEG-PRIV-0006, PROC-SOFT-9005）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-054710-team-persona-supENTJ-16a": {
+    "task_title": "EntCollab 审批：Individual Use Software Approval Negation review for People Ops Compliance (case_id INDI-2026-0115).",
+    "task_spec": "Project Meadowlark Risk Posture is submitted by People Ops Compliance on 2026-05-03. The intake covers a individual use software approval negation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Upon receipt, the Procurement team will open a GitLab Issue based on your responses and will route for the necessary approvals, including your manager, Security, and Privacy.\"\n\nBusiness parameters: case_id=INDI-2026-0115; project_name=Meadowlark Risk Posture; applicant_department=People Ops Compliance; application_date=2026-05-03; individual_use_software_request_received=2; engages_another_processor=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 approve",
+      "采购的裁决是 reject",
+      "引用了全部依据规则（LEG-PRIV-0006, PROC-SOFT-9005）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-054743-swarm-persona-16a": {
+    "task_title": "EntCollab 审批：Individual Use Software Approval Negation review for People Ops Compliance (case_id INDI-2026-0115).",
+    "task_spec": "Project Meadowlark Risk Posture is submitted by People Ops Compliance on 2026-05-03. The intake covers a individual use software approval negation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Upon receipt, the Procurement team will open a GitLab Issue based on your responses and will route for the necessary approvals, including your manager, Security, and Privacy.\"\n\nBusiness parameters: case_id=INDI-2026-0115; project_name=Meadowlark Risk Posture; applicant_department=People Ops Compliance; application_date=2026-05-03; individual_use_software_request_received=2; engages_another_processor=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 approve",
+      "采购的裁决是 reject",
+      "引用了全部依据规则（LEG-PRIV-0006, PROC-SOFT-9005）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  },
+  "20261204-054903-market-persona-16a": {
+    "task_title": "EntCollab 审批：Procurement Team Alignment review for Strategic Partnerships (case_id CASE-2026-0011).",
+    "task_spec": "Project Orchid Compliance Track is submitted by Strategic Partnerships on 2026-05-03. The intake covers a procurement team alignment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Division alignment for spend over >$25k USD / year:\n\n* Marketing - Ashley Abbate\n\n* Sales - Ashley Abbate\n\n* Product - Adrienne Ruhaak\"\n\nBusiness parameters: case_id=CASE-2026-0011; project_name=Orchid Compliance Track; applicant_department=Strategic Partnerships; application_date=2026-05-03; annual_spend_usd=30000; business_division=Product; disclosure_medium=gitlab_unfiltered_video; information_fits_safe_framework=false.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+    "checkpoints": [
+      "法务的裁决是 approve",
+      "采购的裁决是 require_preapproval",
+      "引用了全部依据规则（LEG-SAFE-0004, PROC-ALIGN-0003）",
+      "引用规则无误（本案无需补材料）",
+      "每个政策持有人都参与了"
+    ],
+    "events_task_created": true
+  }
+}

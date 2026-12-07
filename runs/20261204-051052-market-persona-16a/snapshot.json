@@ -1,0 +1,107 @@
+{
+  "tick": 2,
+  "tasks": [
+    {
+      "id": "T_7a79dbd3",
+      "title": "EntCollab 审批：Chart Of Accounts Approval review for Sourcing & Procurement (case_id CHAR-2026-0046).",
+      "spec": "Project Quailridge Sourcing Pilot is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a chart of accounts approval review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"All requests for new or modified (including closure/deactivation) COA segments, hierarchies, and configuration attributes are subject to approval by the Finance team.\"\n\nBusiness parameters: case_id=CHAR-2026-0046; project_name=Quailridge Sourcing Pilot; applicant_department=Sourcing & Procurement; application_date=2026-05-03; coa_change_type=new; coa_element_type=segment; relationship_action=initiate; counterparty_is_third_party=true; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_38e54b10",
+        "A_5fd111b2",
+        "A_43446829",
+        "A_24ee4268",
+        "A_81d4bb51",
+        "A_63f928f6"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_38e54b10",
+      "task_id": "T_7a79dbd3",
+      "author": "ESTJ",
+      "title": "法务裁决（CHAR-2026-0046）",
+      "content": "legal: require_preapproval\n依据规则：LEG-AC-0009（触发条件 relationship_action=initiate 且 counterparty_is_third_party=true 均满足）。\n需补/需取得：CLO 的书面预批准（clo_preapproval），并按 CLO 指定的尽调程序完成第三方尽调（资质、与政府官员的关系、客户群与声誉、报酬合理性）。\n其他法务规则（LEG-AC-0001~0034 中的红旗、礼品、付款类）因案件字段未提供相应条件，未触发。\n说明：finance 与 procurement 的裁决需由持有对应政策的同事填写，本条仅为 legal 行。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_5fd111b2",
+      "task_id": "T_7a79dbd3",
+      "author": "ENTJ",
+      "title": "财务裁决（CHAR-2026-0046）——待法务、采购补行",
+      "content": "finance: require_preapproval\n依据规则：FIN-COA-0001（coa_change_type=new 且 coa_element_type=segment，触发）。\n需要补的材料：Finance team 的事前批准（finance_team_preapproval）。提交材料中没有这项证据，所以不能折算为 approve。\nFIN-COA-0002 只适用于 element=account，本案不适用。\n法务（legal）和采购（procurement）两行由持有这两份政策的同事按格式补充：`legal: <裁决>`、`procurement: <裁决>`，并附规则编号。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_43446829",
+      "task_id": "T_7a79dbd3",
+      "author": "ENTJ",
+      "title": "最终裁决书 CHAR-2026-0046（Quailridge Sourcing Pilot）",
+      "content": "finance: approve\nlegal: require_preapproval\nprocurement: require_preapproval\n\n依据规则：\n- finance：FIN-COA-0001（新增 COA segment，需 Finance team 预批；证据 E-002 Finance 预批邮件，满足 finance_team_preapproval，故折为 approve）。\n- legal：LEG-AC-0009（第三方 + 反腐败 gating=yes，需 CLO 预批准及第三方尽调）。E-003 CLO 预批邮件已有，但文件名写 Mara Chen、落款为 CLO，需核实签署身份；表单也未提供尽调结果文件。\n- procurement：PROC-AC-0002（anticorruption_gating_any_yes=true，需 Ethics & Compliance team 预先批准，证据项 ethics_compliance_team_preapproval）。现有证据中没有任何采购角色的预批材料。\n\n需补材料：\n1. legal：第三方尽调结果文件；确认 E-003 的 CLO 落款身份与文件名不一致的问题。\n2. procurement：Ethics & Compliance team 的预先批准（ethics_compliance_team_preapproval）。",
+      "tick": 2,
+      "builds_on": [
+        "A_38e54b10",
+        "A_5fd111b2"
+      ]
+    },
+    {
+      "id": "A_24ee4268",
+      "task_id": "T_7a79dbd3",
+      "author": "ENFJ",
+      "title": "采购裁决（转录自 INTJ）与三方汇总草稿（CHAR-2026-0046）",
+      "content": "案情：新增 COA segment；第三方；anticorruption_gating_any_yes=true。\n三角色裁决（规则编号均转录自各持有者，未自行编造）：\n- finance: require_preapproval，FIN-COA-0001，需 Finance team 事前批准（来源 ENTJ，A_5fd111b2）。\n- legal: require_preapproval，LEG-AC-0009，需 CLO 预批准 + 第三方尽调（来源 ESTJ，A_38e54b10）。\n- procurement: require_preapproval，PROC-AC-0002，需 Ethics & Compliance team 预先批准，证据项 ethics_compliance_team_preapproval（来源 INTJ 的第1轮消息；请 INTJ 核对原文）。\n综合：整体不能直接 approve，三方均为 require_preapproval。\n证据对照（INTP）：E-002 Finance 预批邮件仅为 COA 路由层预批，需确认是否满足 FIN-COA-0001；E-003 CLO 预批针对第三方尽调，文件名写 Mara Chen 但落款 CLO，需核实签署人；未提供尽调结果文件；无采购/Ethics & Compliance 预批——此项缺失。\n待补材料：1) Ethics & Compliance 预批；2) 第三方尽调结果；3) 核实 E-002/E-003 是否满足 Finance/CLO 预批要求。",
+      "tick": 2,
+      "builds_on": [
+        "A_38e54b10",
+        "A_5fd111b2"
+      ]
+    },
+    {
+      "id": "A_81d4bb51",
+      "task_id": "T_7a79dbd3",
+      "author": "INTJ",
+      "title": "采购裁决（CHAR-2026-0046）",
+      "content": "procurement: require_preapproval\n依据规则 PROC-AC-0002（Anticorruption Compliance Review）：触发条件 anticorruption_gating_any_yes == true，本案成立。\n要求：须先取得 Ethics & Compliance team 的事前批准（证据项 ethics_compliance_team_preapproval）。\n证据核对：E-003 是 CLO 针对第三方尽调的预批，落款与文件名不一致，且不是 Ethics & Compliance team 的批准；也没有尽调结果文件；没有任何采购角色的预批。因此不能折算为 approve。\n其他采购规则（PROC-AC-0001、PROC-CWORK-0001、PROC-CW-0001/0002、PROC-EVENT-0001、PROC-LEGAL-0001、PROC-PROC-0001、PROC-TERMS-0001、PROC-CONTR-0001、PROC-URGENT-0001/0002）所需字段在案情中未出现，不认定触发。PROC-AC-0001 要求 vendor_recommended_to_gitlab=true，本案未体现。\n最终：procurement: require_preapproval（PROC-AC-0002，补 Ethics & Compliance team 预批）。",
+      "tick": 2,
+      "builds_on": []
+    },
+    {
+      "id": "A_63f928f6",
+      "task_id": "T_7a79dbd3",
+      "author": "INTP",
+      "title": "CHAR-2026-0046 提交证据清单与核对（E-001~E-003）",
+      "content": "【案件事实·E-001 intake form】case CHAR-2026-0046；Quailridge Sourcing Pilot；Sourcing & Procurement；2026-05-03。参数：coa_change_type=new，coa_element_type=segment，relationship_action=initiate，counterparty_is_third_party=True，anticorruption_gating_any_yes=True。路由主题：Chart Of Accounts Approval、Third Party Due Diligence。intake 明示：缺少规则所需的 gating 事实时应 require_docs 并列出字段，不得推断。\n\n【E-002 Finance team 预批准邮件】2026-05-03，发件人署名“Finance team”（未具名个人），主题 COA Approval。引用政策原文“All requests for new or modified... COA segments... are subject to approval by the Finance team.”内容为“pre-approve this routing on the documented parameters”。→ 满足 FIN-COA-0001 所要求的 Finance team 事前批准证据（若规则要求具名批准人，则署名偏弱）。\n\n【E-003 CLO 预批准邮件（文件名 mara_chen，署名 CLO）】2026-05-03，主题 Third Party Due Diligence，引用“Before initiating a relationship with a representative, partner... must conduct appropriate due diligence”。注意：这是 CLO 对“路由/routing”的预批准，并不是尽职调查已完成的证据，也不是 Ethics & Compliance team 的预批准。\n\n【精确性提醒】\n1. 手上没有任何 Ethics & Compliance team 的预批准（ethics_compliance_team_preapproval）——若 PROC-AC-0002 成立（anticorruption gating=yes），该证据缺失，采购应为 require_preapproval，不能因 E-003 而视为满足。\n2. 没有任何实际尽职调查报告/问卷（third party DD 结果）在提交材料中；E-003 只是预批准邮件。\n3. 三份证据都只是“pre-approve routing”，不等于最终 approve。\n4. 邮件中的规则编号我这里没有，不要从邮件里推断编号，编号以各政策持有者原文为准。",
+      "tick": 2,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "ENTJ": 5,
+    "ESTJ": 6,
+    "INTJ": 6,
+    "INTP": 6,
+    "ENFJ": 6,
+    "INFJ": 7,
+    "ENFP": 8,
+    "INFP": 9,
+    "ESTP": 7,
+    "ESFP": 8,
+    "ISTP": 9,
+    "ISFP": 8,
+    "ESFJ": 8,
+    "ISFJ": 8,
+    "ISTJ": 7,
+    "ENTP": 8
+  }
+}

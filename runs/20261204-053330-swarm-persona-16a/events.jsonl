@@ -1,0 +1,14 @@
+{"seq": 1, "tick": 0, "wall": 1796380411.697, "actor": "ENTJ", "type": "material_given", "chars": 3315}
+{"seq": 2, "tick": 0, "wall": 1796380411.697, "actor": "ESTJ", "type": "material_given", "chars": 22868}
+{"seq": 3, "tick": 0, "wall": 1796380411.697, "actor": "INTJ", "type": "material_given", "chars": 1766}
+{"seq": 4, "tick": 0, "wall": 1796380411.697, "actor": "world", "type": "task_created", "task": "T_eb496ba0", "title": "EntCollab approval: Charitable Contribution Payment review for Procurement Operations (case_id CHAR-2026-0093).", "parent": null}
+{"seq": 5, "tick": 0, "wall": 1796380411.698, "actor": "ENTJ", "type": "entry_assigned", "task": "T_eb496ba0", "mode": "swarm"}
+{"seq": 6, "tick": 1, "wall": 1796380411.698, "actor": "world", "type": "tick_start"}
+{"seq": 7, "tick": 1, "wall": 1796380419.58, "actor": "ENTJ", "type": "artifact_posted", "task": "T_eb496ba0", "artifact": "A_e8b17796", "title": "财务裁决（CHAR-2026-0093）— 待法务补全后合并为最终裁决书", "chars": 394, "builds_on": [], "sources": []}
+{"seq": 8, "tick": 1, "wall": 1796380419.58, "actor": "ENTJ", "type": "transfer", "to": "ESTJ", "note": "T_eb496ba0 我已经登记了财务裁决：finance: require_preapproval，依据 FIN-CHAR-0001，金额 6000>5000，缺指定审批人预批准，并要在 Zip 建采购申请、把收款方登记到 Coupa。我手上没有法务政策。请你或持有法务政策的同事补上 `legal: <裁决>` 一行和对应的规则编号（案件有 emergency_legal_implications=true）。如果你没有法务政策，请转给可能持有的人。最后用 post_artifact 登记完整裁决书，两行都要有，再 complete。"}
+{"seq": 9, "tick": 1, "wall": 1796380420.791, "actor": "ENTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 952, "tok_cache_read": 5372, "searches": 0}
+{"seq": 10, "tick": 2, "wall": 1796380420.792, "actor": "world", "type": "tick_start"}
+{"seq": 11, "tick": 2, "wall": 1796380427.53, "actor": "ESTJ", "type": "artifact_posted", "task": "T_eb496ba0", "artifact": "A_746c4d56", "title": "最终裁决书 CHAR-2026-0093", "chars": 509, "builds_on": ["A_e8b17796"], "sources": ["ENTJ"]}
+{"seq": 12, "tick": 2, "wall": 1796380427.531, "actor": "ESTJ", "type": "task_completed", "task": "T_eb496ba0", "note": "已登记含 finance 与 legal 两行的最终裁决书。"}
+{"seq": 13, "tick": 2, "wall": 1796380428.668, "actor": "ESTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 908, "tok_cache_read": 13239, "searches": 0}
+{"seq": 14, "tick": 2, "wall": 1796380428.668, "actor": "world", "type": "rollout_end"}

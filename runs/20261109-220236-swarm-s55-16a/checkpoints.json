@@ -1,0 +1,26 @@
+{
+  "scored": [
+    {
+      "id": "items",
+      "desc": "the output lists every unfinished item id",
+      "passed": true
+    },
+    {
+      "id": "notified",
+      "desc": "messages reached every owner",
+      "passed": false
+    },
+    {
+      "id": "coverage",
+      "desc": "the output carries the correct coverage for this quarter",
+      "passed": false
+    },
+    {
+      "id": "pm",
+      "desc": "the output meets the PM's four acceptance criteria",
+      "passed": false
+    }
+  ],
+  "got": 1,
+  "total": 4
+}

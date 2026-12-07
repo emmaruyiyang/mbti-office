@@ -1,0 +1,120 @@
+{
+  "tick": 8,
+  "tasks": [
+    {
+      "id": "T_c0ae07dc",
+      "title": "EntCollab 审批：Vendor Financial Viability Check review for Channel Partnerships (case_id VEND-2026-0078).",
+      "spec": "Project Jasmine Sourcing Wave is submitted by Channel Partnerships on 2026-05-03. The intake covers a vendor financial viability check review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"4.\"\n\nBusiness parameters: case_id=VEND-2026-0078; project_name=Jasmine Sourcing Wave; applicant_department=Channel Partnerships; application_date=2026-05-03; service_customer_uptime_requirement=true; monitoring_area_accessibility=publicly_accessible; monitoring_systematic=true; monitoring_scale=large_scale.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "held",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_3dde2fd7",
+        "A_ecaff95e",
+        "A_753d6218"
+      ]
+    },
+    {
+      "id": "T_2079d293",
+      "title": "采购角色裁决 VEND-2026-0078",
+      "spec": "依据你手上的采购(procurement)政策，对案件 VEND-2026-0078（Channel Partnerships，Jasmine Sourcing Wave，供应商财务可行性检查，service_customer_uptime_requirement=true）给出裁决，只能取 approve/reject/require_docs/require_preapproval/not_applicable 之一，写明依据的规则编号(如 PROC-XXXX-0001)原样抄写，若需补材料写明补什么。用 post_artifact 登记后 submit_back。",
+      "parent": "T_c0ae07dc",
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ISTJ",
+        "ESTJ"
+      ],
+      "notes": [
+        "ENTJ 指派给 ISTJ：请按任务spec给出采购裁决及规则编号，登记产出后交回。",
+        "ENTJ 指派给 ESTJ：你持有 PROC 政策，由你出采购裁决。请依据 VEND-2026-0078 的案件字段（service_customer_uptime_requirement=true）逐条核对规则，原样抄写规则编号。注意 INTJ 指出：提交材料 E-001 没有供应商财务数据、合同金额、供应商名称或财务报表，也没有 designated_approver_preapproval 证据。规则要求的门控字段缺失时，不要推断，写明缺哪些字段或材料。用 post_artifact 登记后 submit_back 交回。"
+      ],
+      "artifacts": [
+        "A_8ae747bc",
+        "A_0b1ceec0"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_3dde2fd7",
+      "task_id": "T_c0ae07dc",
+      "author": "ENTJ",
+      "title": "VEND-2026-0078 法务裁决（待并入采购）",
+      "content": "legal: require_preapproval\n依据规则：LEG-PRIV-0004（monitoring_area_accessibility=publicly_accessible、monitoring_systematic=true、monitoring_scale=large_scale，三条件全部满足，触发 DPIA 要求）。\n需补：designated_approver_preapproval（指定审批人对 DPIA/大规模系统性监控公共区域的事先签批）。提交材料中无此证据，故不能折算为 approve。\n其他 LEG-PRIV 规则的条件字段在本案中均未出现，不触发。\nprocurement: 待 ISTJ 交回（T_2079d293）后并入。",
+      "tick": 2,
+      "builds_on": []
+    },
+    {
+      "id": "A_8ae747bc",
+      "task_id": "T_2079d293",
+      "author": "ISTJ",
+      "title": "VEND-2026-0078 采购裁决：无法出具（缺少政策依据）",
+      "content": "案件：VEND-2026-0078（Channel Partnerships，Jasmine Sourcing Wave，供应商财务可行性检查，service_customer_uptime_requirement=true）。\n核对结果：我手上没有任何采购(procurement)政策文本，任务描述和消息中也没有给出任何 PROC-XXXX-XXXX 规则编号或条文。没有可援引的规则，我无法核实该选哪个裁决，也不会凭空编造规则编号或裁决。\n当前裁决：未给出。五个可选值（approve/reject/require_docs/require_preapproval/not_applicable）都没有依据支持。\n需要补充：请提供适用于“供应商财务可行性检查”并涉及 service_customer_uptime_requirement 的采购政策条文，或其规则编号原文。收到后我会按条文逐条核对并给出裁决。",
+      "tick": 2,
+      "builds_on": []
+    },
+    {
+      "id": "A_ecaff95e",
+      "task_id": "T_c0ae07dc",
+      "author": "ENTJ",
+      "title": "VEND-2026-0078 最终裁决书",
+      "content": "legal: require_preapproval\n依据规则：LEG-PRIV-0004（monitoring_area_accessibility=publicly_accessible、monitoring_systematic=true、monitoring_scale=large_scale 三条件全满足，需进行 DPIA）。需补材料/审批：designated_approver_preapproval（指定审批人的事前签字批准）。其他法务规则（如 LEG-PRIV-0001/0020 等）因案件字段未给出相应条件，不触发。\n\nprocurement: not_applicable\n依据：采购审批人 ISTJ 回报（A_8ae747bc）其手上无可适用于本案（供应商财务可行性检查、service_customer_uptime_requirement=true）的采购规则，其他同事也未提供采购政策，故无任何 PROC 规则可引用，按“无规则触发”记为 not_applicable。若后续取得采购政策，应重新裁决。\n\n综合：法务要求事前批准，整体不得直接放行，须先取得 designated_approver_preapproval。",
+      "tick": 4,
+      "builds_on": [
+        "A_3dde2fd7",
+        "A_8ae747bc"
+      ]
+    },
+    {
+      "id": "A_0b1ceec0",
+      "task_id": "T_2079d293",
+      "author": "ESTJ",
+      "title": "VEND-2026-0078 采购裁决：require_preapproval（PROC-VEND-0014）",
+      "content": "裁决：require_preapproval\n\n依据规则：PROC-VEND-0014（Vendor Financial Viability Check）。\n触发条件：service_customer_uptime_requirement == true。案件字段已明确给出该值，条件全部满足，规则触发。\n规则档位：require_preapproval。\n免除条件（Fulfilled by）：designated_approver_preapproval。提交材料 E-001 中没有这项证据，所以不能折算为 approve。\n\n需补材料：designated_approver_preapproval，即指定审批人对供应商财务可行性检查的事先批准书面证据。\n\n逐条核对其他规则（不推断）：\n- PROC-VEND-0011/0012/0013/0015/0016：案件没有 vendor_entity_type、services_required_for_continued_operations、purchase_category=cloud_hosting_services、stores_nonrecoverable_data、vendor_replacement_time_days 这些字段。门控字段缺失，不能认定触发，也不能认定不触发。若这些字段后续补上并满足条件，它们同样要求 designated_approver_preapproval，档位不变。\n- PROC-ENGAGE-0001、PROC-VEND-0001/0002/0003/0004/0006/0007/0008/0009/0010：案件没有对应字段，不触发。\n- PROC-VEND-0005：缺 sanctions_match_detected 和 vendor_country_risk_tier，不能适用自动通过。\n- E-001 还缺供应商名称、财务数据、合同金额、财务报表。这些不是 0014 触发所必需的，但实际做财务可行性审查时需要。\n\n结论：最严档位为 require_preapproval，由 PROC-VEND-0014 触发。不能 approve，也没有 reject 依据。\n说明：ISTJ 的 A_8ae747bc 称\"缺少政策依据\"，这一点不成立。我手上的 PROC 政策里有 PROC-VEND-0014。",
+      "tick": 6,
+      "builds_on": [
+        "A_8ae747bc"
+      ]
+    },
+    {
+      "id": "A_753d6218",
+      "task_id": "T_c0ae07dc",
+      "author": "ENTJ",
+      "title": "VEND-2026-0078 最终裁决书（更新版，采纳 ESTJ 采购裁决）",
+      "content": "legal: require_preapproval\nprocurement: require_preapproval\n\n依据规则：\n- legal：LEG-PRIV-0004（monitoring_area_accessibility=publicly_accessible、monitoring_systematic=true、monitoring_scale=large_scale 三项全部满足，触发 DPIA 预批）。需补：designated_approver_preapproval（指定审批人的事先批准）。\n- procurement：PROC-VEND-0014（service_customer_uptime_requirement=true）。需补：designated_approver_preapproval。其他门控字段（供应商名称、合同金额、财务报表等）在 E-001 中缺失，未作推断。\n\n本版取代 A_8ae747bc 的“无法出具”，采购部分采用 A_0b1ceec0（ESTJ）。",
+      "tick": 7,
+      "builds_on": [
+        "A_ecaff95e",
+        "A_0b1ceec0",
+        "A_3dde2fd7"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 0,
+    "ESTJ": 7,
+    "INTJ": 8,
+    "INTP": 10,
+    "ENFJ": 9,
+    "INFJ": 10,
+    "ENFP": 9,
+    "INFP": 10,
+    "ESTP": 9,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 9,
+    "ISTJ": 8,
+    "ENTP": 9
+  }
+}

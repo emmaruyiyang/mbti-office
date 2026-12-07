@@ -1,0 +1,32 @@
+{
+  "agents": 5,
+  "cast": [
+    "INTJ",
+    "INTP",
+    "ENTJ",
+    "ENFP",
+    "ISTP"
+  ],
+  "ticks": 3,
+  "energy": 10,
+  "steps": 6,
+  "mode": "team",
+  "scenario": "free",
+  "question": "Design a 3-month onboarding plan for a new engineer joining a 10-person backend team. Cover week-by-week milestones, who they should meet, and how we would know it is working.",
+  "run_dir": "20261206-150054-team-live-5a",
+  "case": null,
+  "provider": "anthropic",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "neutral": false,
+  "no_search": false,
+  "search_cost": 1,
+  "schedule": "parallel",
+  "concurrency": 8,
+  "live": false,
+  "seed": 0,
+  "tag": "live",
+  "supervisor": "",
+  "task_title": "Design a 3-month onboarding plan for a new engineer joining a 10-person backend team. Cove",
+  "task_spec": "Design a 3-month onboarding plan for a new engineer joining a 10-person backend team. Cover week-by-week milestones, who they should meet, and how we would know it is working.\n\nWork on this together. Split it up if that helps, hand pieces to whoever fits, and talk to each other when you need something you do not have.\nWhen the answer is ready, register it under this task with post_artifact, then mark the task complete."
+}

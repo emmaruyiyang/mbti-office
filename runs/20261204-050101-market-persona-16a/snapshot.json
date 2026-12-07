@@ -1,0 +1,73 @@
+{
+  "tick": 2,
+  "tasks": [
+    {
+      "id": "T_caa260f7",
+      "title": "EntCollab 审批：Embarrassing Gift Expense review for Customer Success (case_id EMBA-2026-0029).",
+      "spec": "Project Quailridge Sourcing Pilot is submitted by Customer Success on 2026-05-03. The intake covers a embarrassing gift expense review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Any gift or expense that is lavish or might otherwise prove embarrassing for the Company is prohibited.\"\n\nBusiness parameters: case_id=EMBA-2026-0029; project_name=Quailridge Sourcing Pilot; applicant_department=Customer Success; application_date=2026-05-03; expenditure_type=gift; company_embarrassment_risk=true; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_8393e446",
+        "A_d9ecb61a",
+        "A_640dbd8e"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_8393e446",
+      "task_id": "T_caa260f7",
+      "author": "ENTJ",
+      "title": "EMBA-2026-0029 法务裁决（procurement 行待采购持有者补充）",
+      "content": "legal: reject\n依据规则：LEG-AC-0028（expenditure_type=gift 且 company_embarrassment_risk=true → reject，原文\"Any gift or expense that is lavish or might otherwise prove embarrassing for the Company is prohibited.\"）。\n同时触发但较宽松：LEG-AC-0025（gift 一般条件，require_docs，需 gift_entertainment_conditions 证据）——被 reject 覆盖（优先级 reject > require_docs）。\n未触发：LEG-AC-0027（未提供 expenditure_lavish=true）、LEG-AC-0029（无 appropriateness 疑问）、LEG-AC-0026（无政府官员/不当目的字段）。\n无需补材料：reject 为终局裁决，补材料/CLO 预批不能折叠为 approve（0028 无 Fulfilled-by 项）。\nprocurement: （我无采购政策，请持有采购政策者按其规则补一行 `procurement: <裁决>` 及规则编号）",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_d9ecb61a",
+      "task_id": "T_caa260f7",
+      "author": "ENTJ",
+      "title": "EMBA-2026-0029 最终裁决书（法务+采购）",
+      "content": "legal: reject\nprocurement: require_preapproval\n\n法务依据：LEG-AC-0028（expenditure_type=gift 且 company_embarrassment_risk=true，裁决 reject）。同时 LEG-AC-0025（gift，要求补 gift_entertainment_conditions）也触发，但按优先级 reject > require_docs，最终为 reject；该案不能靠补材料转为通过。\n\n采购依据（采购持有者 ESTJ 提供）：PROC-AC-0002（anticorruption_gating_any_yes=true），需补 Ethics & Compliance team 的预先批准（ethics_compliance_team_preapproval）。\n\n补材料说明：法务为 reject，无补件通道；采购侧若案件继续，需补 ethics_compliance_team_preapproval。",
+      "tick": 2,
+      "builds_on": [
+        "A_8393e446"
+      ]
+    },
+    {
+      "id": "A_640dbd8e",
+      "task_id": "T_caa260f7",
+      "author": "ESTJ",
+      "title": "EMBA-2026-0029 采购裁决（procurement_approval_specialist）",
+      "content": "procurement: require_preapproval\n依据规则：PROC-AC-0002（Anticorruption Compliance Review，category anticorruption_compliance_review）。\n触发条件：anticorruption_gating_any_yes == true（本案事实成立）。\n裁决类型：require_preapproval。审批链：Ethics & Compliance team。\n满足即视为通过的证据项：ethics_compliance_team_preapproval。本案材料(E-001)中无此证据，故裁决维持 require_preapproval。\n原文要点：\"If the answer to any of these questions is “yes,” the Ethics & Compliance team must consider whether the vendor presents unacceptably high compliance risk.\"\n关联交叉引用：LEG-AC-0009、LEG-AC-0010、LEG-AC-0011、LEG-AC-0012、LEG-AC-0013、LEG-AC-0014。\n未触发的采购规则（案情无对应字段）：PROC-AC-0001、PROC-CWORK-0001、PROC-CW-0001、PROC-CW-0002、PROC-EVENT-0001、PROC-LEGAL-0001、PROC-PROC-0001、PROC-TERMS-0001、PROC-CONTR-0001、PROC-URGENT-0001/0002。\n说明：采购侧最严档为 require_preapproval，不是 reject；与法务 reject 合并时，最终以法务 reject 为准（reject 优先级最高）。",
+      "tick": 2,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "ENTJ": 5,
+    "ESTJ": 6,
+    "INTJ": 7,
+    "INTP": 7,
+    "ENFJ": 6,
+    "INFJ": 7,
+    "ENFP": 8,
+    "INFP": 8,
+    "ESTP": 7,
+    "ESFP": 8,
+    "ISTP": 7,
+    "ISFP": 8,
+    "ESFJ": 8,
+    "ISFJ": 8,
+    "ISTJ": 7,
+    "ENTP": 8
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "tick": 4,
+  "tasks": [
+    {
+      "id": "T_4ef02b00",
+      "title": "EntCollab approval: Account Reconciliation Auto Signoff review for Infrastructure Operations (case_id ACCO-2026-0044).",
+      "spec": "Project Atlas Edge Migration is submitted by Infrastructure Operations on 2026-05-03. The intake covers a account reconciliation auto signoff review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"FloQast will auto sign-off the recon on our behalf if the following is met:\n\n* Balance is zero\"\n\nBusiness parameters: case_id=ACCO-2026-0044; project_name=Atlas Edge Migration; applicant_department=Infrastructure Operations; application_date=2026-05-03; account_balance_usd=0; requester_type=foreign_law_enforcement; request_urgency=emergency; requested_material_non_standard_terms=true; transaction_merits_additional_consideration=true; emergency_circumstance=imminent_danger_of_death_or_serious_physical_injury; good_faith_belief=true; existing_agreement_covers_requested_use=false; trademark_material=GitLab’s name; use_context=website.\n\nThis case needs a decision from each of these approval roles: Finance (finance), Legal (legal).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_8fd31289"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_8fd31289",
+      "task_id": "T_4ef02b00",
+      "author": "SUP",
+      "title": "Final adjudication ACCO-2026-0044",
+      "content": "finance: approve\nlegal: approve\n\nRule ids:\n- finance: FIN-ACCT-0001. Fires because account_balance_usd == 0. It requires floqast_preapproval, and the FloQast email (E-002) supplies it. FIN-ACCT-0005 does not fire because no activity-status fact was given.\n- legal: LEG-PRIV-0035. Fires because requester_type is foreign_law_enforcement and request_urgency is emergency. It requires designated_approver_preapproval, and the Legal designated approver's email (E-003) supplies it.\n\nRules that do not fire:\n- LEG-ESC-0001 needs requester_type == customer.\n- LEG-TRADE-0003 needs requester_type == third_party.\n- LEG-PRIV-0029 is written for requester_type law_enforcement, not foreign_law_enforcement.\n- LEG-LOA-0001 has no loa_terms_type fact.\n\nNo reject rule fires. No additional documents are required.\n\nCaveat: E-002 and E-003 are routing pre-approvals that cite no rule ids. I treated them as the required pre-approval evidence. If they are not accepted as that evidence, both decisions become require_preapproval.",
+      "tick": 4,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 5,
+    "ENTJ": 7,
+    "ESTJ": 7,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 10,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

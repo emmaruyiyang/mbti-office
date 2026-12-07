@@ -1,0 +1,33 @@
+{
+  "agents": 16,
+  "cast": [
+    "ENTJ",
+    "ESTJ",
+    "INTJ",
+    "INTP",
+    "ENFJ",
+    "INFJ",
+    "ENFP",
+    "INFP",
+    "ESTP",
+    "ESFP",
+    "ISTP",
+    "ISFP",
+    "ESFJ",
+    "ISFJ",
+    "ISTJ",
+    "ENTP"
+  ],
+  "ticks": 8,
+  "energy": 6,
+  "steps": 5,
+  "mode": "market",
+  "scenario": "video_understanding",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "neutral": false,
+  "no_search": false,
+  "live": true,
+  "seed": 0,
+  "tag": ""
+}

@@ -1,0 +1,52 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_e125c99c",
+      "title": "EntCollab approval: Embarrassing Gift Expense review for Marketing Operations (case_id EMBA-2026-0031).",
+      "spec": "Project Topaz Channel Pilot is submitted by Marketing Operations on 2026-05-03. The intake covers a embarrassing gift expense review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Any gift or expense that is lavish or might otherwise prove embarrassing for the Company is prohibited.\"\n\nBusiness parameters: case_id=EMBA-2026-0031; project_name=Topaz Channel Pilot; applicant_department=Marketing Operations; application_date=2026-05-03; expenditure_type=gift; company_embarrassment_risk=true; request_type=MLAT_request; request_properly_served=true; request_appropriately_scoped=true; request_within_authority_power=true; applicable_law_compliance=true; anticorruption_gating_any_yes=true; requester_team=LACA; requestor_type=law_enforcement; preservation_extension_request_count=1; contract_value_usd=0.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_dd565972"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_dd565972",
+      "task_id": "T_e125c99c",
+      "author": "SUP",
+      "title": "Final adjudication EMBA-2026-0031 (Topaz Channel Pilot)",
+      "content": "legal: reject (rests on LEG-AC-0028: expenditure_type=gift AND company_embarrassment_risk=true; both conditions match). Other Legal rules that also fire, LEG-AC-0025 (require_docs: gift_entertainment_conditions) and LEG-PRIV-0032 (require_docs: law_enforcement_request_response), are overridden by reject under the precedence reject > require_preapproval > require_docs > approve.\nprocurement: require_preapproval (rests on PROC-AC-0002, per ENTJ, the Procurement policy holder. The rule fires when anticorruption_gating_any_yes=true, and this case has that field true. Approver: Ethics & Compliance team. ENTJ's earlier not_applicable answer was conditional on that field being false.)\nAdditional documents: none requested, because reject is final.\nOverall outcome: REJECT. Legal's reject takes precedence over Procurement's require_preapproval.",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 6,
+    "ENTJ": 8,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

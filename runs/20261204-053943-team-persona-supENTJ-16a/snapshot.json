@@ -1,0 +1,63 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_602e216c",
+      "title": "EntCollab 审批：Data Transfer Safeguard Authorization review for Procurement Operations (case_id DATA-2026-0100).",
+      "spec": "Project Topaz Channel Pilot is submitted by Procurement Operations on 2026-05-03. The intake covers a data transfer safeguard authorization review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"2.\"\n\nBusiness parameters: case_id=DATA-2026-0100; project_name=Topaz Channel Pilot; applicant_department=Procurement Operations; application_date=2026-05-03; appropriate_safeguard_mechanism=commission_standard_data_protection_clauses; expense_age_days=108; asset_purchased_by_employee=true; employee_termination=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_00e5b7e3",
+        "A_3e7da510"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_00e5b7e3",
+      "task_id": "T_602e216c",
+      "author": "ENTJ",
+      "title": "财务（finance）裁决小结 DATA-2026-0100",
+      "content": "finance: require_preapproval\n依据规则：\n- FIN-ASSET-0001（asset_purchased_by_employee=true 且 employee_termination=true 触发）：需 IT Ops 预先批准（it_ops_preapproval），现有证据中没有。\n- FIN-EXP-0007（expense_age_days=108 >90 触发）：需 Manager 预先批准（manager_preapproval），现有证据中没有。\n其他财务规则的条件字段未提供，不触发。\n需补：IT Ops 书面预批准；Manager 对超 90 天费用的批准。\n法务（legal）裁决待持有法务政策的同事提供，之后合并成最终裁决书。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_3e7da510",
+      "task_id": "T_602e216c",
+      "author": "ENTJ",
+      "title": "最终裁决书 DATA-2026-0100",
+      "content": "finance: require_preapproval\nlegal: approve\n\n【财务依据】\n- FIN-ASSET-0001（员工自购资产 + 员工离职，需 IT Ops 预批）：触发。证据中没有 it_ops_preapproval（E-002 是法务预批，E-003 是财务经理预批，都不是 IT Ops），因此不能折算为 approve。\n- FIN-EXP-0007（expense_age_days=108 > 90，需经理预批）：触发。E-003 有经理预批邮件，可视为满足。但发件人未具名，也没有 Workday 记录，建议核验。\n- 取最严档位，财务裁决为 require_preapproval。需补：IT Ops 的事先签批（it_ops_preapproval），并引用 PROC-IT-0003。\n\n【法务依据】\n- LEG-PRIV-0011（safeguard=commission_standard_data_protection_clauses，需指定审批人预批）：触发，档位 require_preapproval。\n- 提交证据 E-002 是“Designated Approver (per RACI)”的预批邮件，满足 designated_approver_preapproval。按规则的 Fulfilled by 机制，有效裁决折算为 approve。\n- 关联引用：Article 93(2)、PROC-PRIV-0001、PROC-PRIV-0003。\n- 风险提示：E-002 发件人未具名，且只引用“2.”，没有规则编号。建议核验其真实性，并让具名的 RACI 批准人确认。如果核验不通过，法务应回退为 require_preapproval。\n- 其他 LEG-PRIV 规则的条件不匹配，或案情没有提供所需字段，不认定触发。\n\n【需补材料】\n- 财务：IT Ops 预批（it_ops_preapproval）。\n- 建议性补充：具名的经理和 RACI 批准人证明。",
+      "tick": 3,
+      "builds_on": [
+        "A_00e5b7e3"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 5,
+    "ESTJ": 9,
+    "INTJ": 8,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

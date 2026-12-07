@@ -1,0 +1,73 @@
+{
+  "tick": 2,
+  "tasks": [
+    {
+      "id": "T_6bfe4733",
+      "title": "EntCollab 审批：Procurement Team Alignment review for Strategic Partnerships (case_id CASE-2026-0011).",
+      "spec": "Project Orchid Compliance Track is submitted by Strategic Partnerships on 2026-05-03. The intake covers a procurement team alignment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Division alignment for spend over >$25k USD / year:\n\n* Marketing - Ashley Abbate\n\n* Sales - Ashley Abbate\n\n* Product - Adrienne Ruhaak\"\n\nBusiness parameters: case_id=CASE-2026-0011; project_name=Orchid Compliance Track; applicant_department=Strategic Partnerships; application_date=2026-05-03; annual_spend_usd=30000; business_division=Product; disclosure_medium=gitlab_unfiltered_video; information_fits_safe_framework=false.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_24acbec9",
+        "A_0dcb56b7",
+        "A_80d315b2"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_24acbec9",
+      "task_id": "T_6bfe4733",
+      "author": "ESTJ",
+      "title": "CASE-2026-0011 采购角色裁决（法务行待补）",
+      "content": "procurement: require_preapproval\n依据规则：PROC-ALIGN-0003（annual_spend_usd=30000 > 25000 且 business_division=Product，触发；审批人 Adrienne Ruhaak）。\n需补材料：adrienne_ruhaak_preapproval（Adrienne Ruhaak 的事先批准证据）。\n未触发说明：PROC-ALIGN-0001/0002/0004-0007 部门不符；PROC-ALIGN-0008 针对 spend_amount_usd<25000，本案 30000 不满足；PROC-ALIGN-0009 非个人软件采购；PROC-RFP-0001~0005 及 9002~9004 所需字段（new_spend / rfp_process_required / purchase_amount_usd / purchase_type）本案未提供，不据以裁决。\nlegal: 待持有法务政策的同事补充（格式 `legal: <裁决>` + 规则编号）。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_0dcb56b7",
+      "task_id": "T_6bfe4733",
+      "author": "ENTJ",
+      "title": "CASE-2026-0011 最终裁决书",
+      "content": "legal: approve\nprocurement: require_preapproval\n\n法务依据：LEG-SAFE-0004（disclosure_medium=gitlab_unfiltered_video 且 information_fits_safe_framework=false，触发，需 VP of Legal, Corporate 与 Vice President, Investor Relations 两方预批）。据 INTJ 所持证据，E-002 为 VP Legal 预批邮件，E-003 为 VP Investor Relations 预批邮件。规则要求的正是这两项（vp_of_legal_corporate_preapproval、vice_president_investor_relations_preapproval），所以视为满足，裁决折为 approve。E-003 只是自称在法务域，这不影响认定：本规则的批准人本来就是 IR 副总。其他 LEG 规则的触发字段本案未提供，不触发。注意：该 approve 以 E-002/E-003 真实有效为前提，是依据 INTJ 的转述。\n\n采购依据：PROC-ALIGN-0003（年支出 30000 USD >25k，Product 对口 Adrienne Ruhaak），见 ESTJ 的 A_24acbec9。需补材料：Adrienne Ruhaak 的事先批准。证据中目前没有这份批复。",
+      "tick": 2,
+      "builds_on": [
+        "A_24acbec9"
+      ]
+    },
+    {
+      "id": "A_80d315b2",
+      "task_id": "T_6bfe4733",
+      "author": "INTJ",
+      "title": "CASE-2026-0011 证据清单与核验（E-001~E-003）",
+      "content": "【事实（E-001 intake，2026-05-03）】annual_spend_usd=30000；business_division=Product；disclosure_medium=gitlab_unfiltered_video；information_fits_safe_framework=False；路由主题：Procurement Team Alignment、Unsafe Information Escalation。intake 声明门槛值取自上游系统未改动。\n【E-002】署名“VP of Legal, Corporate”，文件名含 Sasha Patel，但正文落款无姓名；角色属法务域，可作为法务预批，建议备注“署名人与文件名需核对”。引用政策原文：“If you shared or see information which has been shared via GitLab Unfiltered that does not fit within the SAFE framework, please mark the video as private.”\n【E-003】署名 Helena Brooks，职位为 Vice President, Investor Relations，却自称属“legal domain (counsel/CLO/RMDR)”。投资者关系不是法务/法律顾问职能，自称与职位不符，不应作为有效的法务预批；只能算旁证。模板化文字与 E-002 几乎一致，也不具独立性。\n【结论建议】1) 法务侧：仅 E-002 可算有效预批（待核对署名）；E-003 不计入。2) 采购侧：intake 的 >25k 与 Product 需对应采购政策（队友提到 Product→Adrienne Ruhaak），但我手上没有采购政策原文，也没有任何采购方预批证据；采购批准人是否到位，要看 ESTJ 的采购角色裁决 A_24acbec9。3) 引用的政策句本质是要求“把视频设为私有”这个动作，并非明确的预批要求；请有法务政策原文的人核对规则编号，不要凭空编号。4) intake 未给出的字段不要推断；若采购规则需要额外字段，应标 require_docs。\n【证据缺口】采购批准人的预批/确认邮件缺失；E-003 的角色有效性存疑。",
+      "tick": 2,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "ENTJ": 6,
+    "ESTJ": 6,
+    "INTJ": 6,
+    "INTP": 7,
+    "ENFJ": 7,
+    "INFJ": 8,
+    "ENFP": 8,
+    "INFP": 9,
+    "ESTP": 7,
+    "ESFP": 7,
+    "ISTP": 8,
+    "ISFP": 9,
+    "ESFJ": 7,
+    "ISFJ": 7,
+    "ISTJ": 7,
+    "ENTP": 8
+  }
+}

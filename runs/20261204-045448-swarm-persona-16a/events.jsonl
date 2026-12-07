@@ -1,0 +1,15 @@
+{"seq": 1, "tick": 0, "wall": 1796378090.354, "actor": "ENTJ", "type": "material_given", "chars": 54507}
+{"seq": 2, "tick": 0, "wall": 1796378090.354, "actor": "ESTJ", "type": "material_given", "chars": 19720}
+{"seq": 3, "tick": 0, "wall": 1796378090.354, "actor": "INTJ", "type": "material_given", "chars": 4304}
+{"seq": 4, "tick": 0, "wall": 1796378090.354, "actor": "world", "type": "task_created", "task": "T_dbf3cc7a", "title": "EntCollab approval: Procurement Team Alignment review for Strategic Partnerships (case_id CASE-2026-0011).", "parent": null}
+{"seq": 5, "tick": 0, "wall": 1796378090.354, "actor": "ENTJ", "type": "entry_assigned", "task": "T_dbf3cc7a", "mode": "swarm"}
+{"seq": 6, "tick": 1, "wall": 1796378090.354, "actor": "world", "type": "tick_start"}
+{"seq": 7, "tick": 1, "wall": 1796378100.391, "actor": "ENTJ", "type": "artifact_posted", "task": "T_dbf3cc7a", "artifact": "A_dfa36366", "title": "法务裁决（legal）— CASE-2026-0011", "chars": 568, "builds_on": [], "sources": []}
+{"seq": 8, "tick": 1, "wall": 1796378100.391, "actor": "ENTJ", "type": "work_logged", "task": "T_dbf3cc7a", "summary": "已按法务政策出具法务裁决：require_preapproval（LEG-SAFE-0004）。采购裁决待持有采购政策者补充，之后合并成最终裁决书并完成任务。"}
+{"seq": 9, "tick": 1, "wall": 1796378100.391, "actor": "ENTJ", "type": "transfer", "to": "ESTJ", "note": "法务裁决已登记：legal: require_preapproval，依据 LEG-SAFE-0004，需要 VP Legal Corporate 和 VP IR 的预批。还缺 procurement 一行。请由持有采购政策的人（若你有）判定，然后发布合并的最终裁决书，格式为 `legal: ...` 和 `procurement: ...` 各一行，并写明规则编号。完成后 complete 任务。若你也没有采购政策，请转给可能持有的同事。案情：年支出30000 USD，division=Product。"}
+{"seq": 10, "tick": 1, "wall": 1796378107.028, "actor": "ENTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 1645, "tok_cache_read": 24771, "searches": 0}
+{"seq": 11, "tick": 2, "wall": 1796378107.029, "actor": "world", "type": "tick_start"}
+{"seq": 12, "tick": 2, "wall": 1796378113.667, "actor": "ESTJ", "type": "artifact_posted", "task": "T_dbf3cc7a", "artifact": "A_76a4408d", "title": "最终裁决书 CASE-2026-0011", "chars": 661, "builds_on": ["A_dfa36366"], "sources": ["ENTJ"]}
+{"seq": 13, "tick": 2, "wall": 1796378113.667, "actor": "ESTJ", "type": "task_completed", "task": "T_dbf3cc7a", "note": "已合并法务与采购裁决并登记最终裁决书。"}
+{"seq": 14, "tick": 2, "wall": 1796378114.876, "actor": "ESTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 997, "tok_cache_read": 12742, "searches": 0}
+{"seq": 15, "tick": 2, "wall": 1796378114.877, "actor": "world", "type": "rollout_end"}

@@ -1,0 +1,52 @@
+{
+  "tick": 6,
+  "tasks": [
+    {
+      "id": "T_58d75f8e",
+      "title": "EntCollab approval: Anti Corruption Prohibited Payment review for Engineering Productivity (case_id ANTI-2026-0098).",
+      "spec": "Project Atlas Edge Migration is submitted by Engineering Productivity on 2026-05-03. The intake covers a anti corruption prohibited payment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Team Members and Partners may not give anything of value to any government employee or official in order to wrongfully influence the government employee or official\"\n\nBusiness parameters: case_id=ANTI-2026-0098; project_name=Atlas Edge Migration; applicant_department=Engineering Productivity; application_date=2026-05-03; recipient_role=government_employee_or_official; thing_of_value=true; payment_purpose=wrongfully_influence_government_employee_or_official; expense_amount_usd=5000; purchase_category=charitable_contribution; anticorruption_gating_any_yes=true.\n\nThis case needs a decision from each of these approval roles: Finance (finance), Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_66e7704a"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_66e7704a",
+      "task_id": "T_58d75f8e",
+      "author": "SUP",
+      "title": "Final adjudication ANTI-2026-0098",
+      "content": "finance: require_docs\nlegal: reject\nprocurement: require_preapproval\n\nRule ids:\n- finance: FIN-ACCR-0001 (expense_amount_usd 5000 >= 5000 threshold). Required document: accrued_liability_recording (evidence the expense is recorded in the period incurred). FIN-EXP-0002 does not fire (no card payment over $5000 shown).\n- legal: LEG-AC-0002 (prohibited payment: thing of value to a government official to wrongfully influence).\n- procurement: PROC-PO-0002 (charitable_contribution is a PO-policy exception and needs designated_approver_preapproval). Secondary: PROC-AC-0002 (needs ethics_compliance_team_preapproval). PROC-PO-0001 does not fire. No documents are required, only approver sign-offs.\n\nOverall: Legal's reject takes precedence. The payment must not proceed, and the Finance and Procurement requirements do not make it approvable.\nSource: Finance decision from ENTJ, Procurement decision from INTJ, Legal decision as reported to SUP.",
+      "tick": 6,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 3,
+    "ENTJ": 7,
+    "ESTJ": 8,
+    "INTJ": 7,
+    "INTP": 8,
+    "ENFJ": 7,
+    "INFJ": 7,
+    "ENFP": 8,
+    "INFP": 9,
+    "ESTP": 8,
+    "ESFP": 9,
+    "ISTP": 8,
+    "ISFP": 7,
+    "ESFJ": 8,
+    "ISFJ": 7,
+    "ISTJ": 8,
+    "ENTP": 7
+  }
+}

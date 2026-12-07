@@ -1,0 +1,52 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_54213621",
+      "title": "EntCollab approval: Procurement Team Alignment review for Brand & Creative (case_id CASE-2026-0040).",
+      "spec": "Project Indigo Cloud Migration is submitted by Brand & Creative on 2026-05-03. The intake covers a procurement team alignment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Division alignment for spend over >$25k USD / year:\n\n* Marketing - Ashley Abbate\n\n* Sales - Ashley Abbate\"\n\nBusiness parameters: case_id=CASE-2026-0040; project_name=Indigo Cloud Migration; applicant_department=Brand & Creative; application_date=2026-05-03; annual_spend_usd=30000; business_division=Sales; data_categories=All other User Information; processing_scale=large_scale; recipient_type=third_party; data_processing_activity=collect; data_processed_or_stored_outside_gitlab_systems=true.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_3a46db57"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_3a46db57",
+      "task_id": "T_54213621",
+      "author": "SUP",
+      "title": "CASE-2026-0040 final adjudication",
+      "content": "legal: require_preapproval\nprocurement: require_preapproval\n\nRules:\n- Legal: LEG-AC-0009 (third-party relationship needs CLO due diligence/preapproval, clo_preapproval). Supporting: LEG-NDA-0006 (Security Risk and Privacy preapproval before sharing confidential info with a third party), LEG-CNTRCT-0001 (a completed contract is required before vendor work starts).\n- Procurement: PROC-ALIGN-0002 (spend over $25k, Sales division: alignment with Ashley Abbate; needs ashley_abbate_preapproval as evidence).\n\nAdditional documents: a completed vendor contract in .docx (LEG-CNTRCT-0001, LEG-CONTR-0001), a Mutual NDA if the vendor is new (LEG-NDA-0001), and a DPA and SCCs if personal data is shared (LEG-PRIV-0017, PROC-PRIV-0003). Procurement conditionally needs 2-vendor quick-bid evidence (PROC-RFP-0005) and Privacy preapproval (PROC-PRIV-0001).",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 6,
+    "ENTJ": 8,
+    "ESTJ": 8,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 10
+  }
+}

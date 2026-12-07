@@ -1,0 +1,85 @@
+{
+  "tick": 2,
+  "tasks": [
+    {
+      "id": "T_b610d3d7",
+      "title": "EntCollab 审批：Individual Use Software Approval Negation review for People Ops Compliance (case_id INDI-2026-0115).",
+      "spec": "Project Meadowlark Risk Posture is submitted by People Ops Compliance on 2026-05-03. The intake covers a individual use software approval negation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Upon receipt, the Procurement team will open a GitLab Issue based on your responses and will route for the necessary approvals, including your manager, Security, and Privacy.\"\n\nBusiness parameters: case_id=INDI-2026-0115; project_name=Meadowlark Risk Posture; applicant_department=People Ops Compliance; application_date=2026-05-03; individual_use_software_request_received=2; engages_another_processor=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ESTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_0ae02ee8",
+        "A_12cb17c1",
+        "A_dc75f1a4",
+        "A_3b214bfd"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_0ae02ee8",
+      "task_id": "T_b610d3d7",
+      "author": "ENTJ",
+      "title": "法务裁决（INDI-2026-0115）——采购行待补",
+      "content": "legal: require_preapproval\n依据规则：LEG-PRIV-0006（Data Subprocessor Approval；engages_another_processor=true 触发）。\n需补：controller 的事先书面授权（controller_preapproval）；案卷中目前没有该证据，所以不能折算为 approve。\n其他法务规则（LEG-PRIV-0007 要求 general_written 授权且为新增，本案没有这两项字段；LEG-PRIV-0017/0018 要求 personal_data_shared/vendor_handles_personal_data，本案没有）均未触发。\nprocurement: （法务持有人没有采购政策，请采购持有者按 `procurement: <裁决>` 格式和规则编号补全）",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_12cb17c1",
+      "task_id": "T_b610d3d7",
+      "author": "ESTJ",
+      "title": "最终裁决书 INDI-2026-0115",
+      "content": "legal: require_preapproval\n依据规则：LEG-PRIV-0006（需补：controller_preapproval，即控制人预批证据；法务裁决沿用 ENTJ 登记的 A_0ae02ee8）\n\nprocurement: reject\n依据规则：PROC-SOFT-9005（individual_use_software_request_received=2，不等于 true，满足 != true，触发 reject）。PROC-SOFT-0006 要求该字段==true，本案不触发，故无预批路径可折算为 approve。\n\n补材料说明：采购侧为 reject，无需补材料；法务侧需补 controller_preapproval。",
+      "tick": 2,
+      "builds_on": [
+        "A_0ae02ee8"
+      ]
+    },
+    {
+      "id": "A_dc75f1a4",
+      "task_id": "T_b610d3d7",
+      "author": "ENTJ",
+      "title": "法务裁决（更新版，INDI-2026-0115）",
+      "content": "legal: approve。依据 LEG-PRIV-0006（Data Subprocessor Approval）：engages_another_processor==true，条件满足触发，原档位 require_preapproval，要求证据 controller_preapproval。INTJ 提供的 E-002 为控制人对 Data Subprocessor Approval 的预批邮件（2026-05-03），满足 Fulfilled by，故有效裁决折为 approve。其他法务规则（如 LEG-PRIV-0017/0018 等）所需字段（personal_data_shared、vendor_handles_personal_data 等）案情未给出，不触发。本更新取代 A_0ae02ee8 中的 require_preapproval 结论（该结论未计入 E-002）。采购行：reject，PROC-SOFT-9005（ESTJ 提供）。",
+      "tick": 2,
+      "builds_on": [
+        "A_0ae02ee8"
+      ]
+    },
+    {
+      "id": "A_3b214bfd",
+      "task_id": "T_b610d3d7",
+      "author": "INTJ",
+      "title": "INDI-2026-0115 提交材料与证据清单（E-001、E-002）",
+      "content": "案件 INDI-2026-0115，项目 Meadowlark Risk Posture，部门 People Ops Compliance，申请日 2026-05-03。\nE-001 approval_intake_form（form）：参数 individual_use_software_request_received=2，engages_another_processor=True。路由主题：Individual Use Software Approval Negation；Data Subprocessor Approval。表单要求：规则所需的关键事实若 intake 中没有，应标 require_docs 并列出缺失字段，不得推断。表单中没有其他缺失字段。\nE-002 corporate_controller_pre_approval_email（preapproval_email）：发件人 controller，日期 2026-05-03，主题“Data Subprocessor Approval — pre-approval — INDI-2026-0115”。内容：controller 以法务域（counsel/CLO/RMDR）身份，按上述两个参数对该路由预先批准，并引用“controlling policy (‘2.’)”。\n对 ENTJ 登记的 legal: require_preapproval（LEG-PRIV-0006，需要 controller_preapproval）的含义：E-002 就是 controller 的预先批准证据，已存在于提交材料中。因此 controller_preapproval 这一项看起来已满足。裁决方可据此判断，不必再要求补这份材料。\n需要注意：E-002 的批准对象明确是 Data Subprocessor Approval（engages_another_processor 这一线）。它没有明确覆盖 Individual Use Software Approval Negation 这一线。E-002 引用的条款编号只写了“2.”，没有具体规则编号。若采购规则要求其他材料，则以采购原文为准。我手上没有采购政策，不推断。",
+      "tick": 2,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "ENTJ": 5,
+    "ESTJ": 6,
+    "INTJ": 6,
+    "INTP": 7,
+    "ENFJ": 7,
+    "INFJ": 8,
+    "ENFP": 8,
+    "INFP": 8,
+    "ESTP": 8,
+    "ESFP": 8,
+    "ISTP": 9,
+    "ISFP": 8,
+    "ESFJ": 8,
+    "ISFJ": 8,
+    "ISTJ": 7,
+    "ENTP": 7
+  }
+}

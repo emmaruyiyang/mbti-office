@@ -1,0 +1,63 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_af20355a",
+      "title": "EntCollab 审批：Anti Corruption Red Flag Escalation review for People Ops Compliance (case_id ANTI-2026-0053).",
+      "spec": "Project Northwind Q2 Operations is submitted by People Ops Compliance on 2026-05-03. The intake covers a anti corruption red flag escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"requests that agreements or communications be kept secret (other than a customary nondisclosure or confidentiality agreement).\"\n\nBusiness parameters: case_id=ANTI-2026-0053; project_name=Northwind Q2 Operations; applicant_department=People Ops Compliance; application_date=2026-05-03; third_party_red_flag_type=request_to_keep_agreements_or_communications_secret; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_f97f9145",
+        "A_a0ff2325"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_f97f9145",
+      "task_id": "T_af20355a",
+      "author": "ENTJ",
+      "title": "法务裁决底稿（采购待补）",
+      "content": "legal: require_preapproval\n依据规则：LEG-AC-0022（third_party_red_flag_type=request_to_keep_agreements_or_communications_secret 触发；审批链：supervisor → CLO；需证据 your_supervisor_preapproval、the_clo_preapproval，目前提交中未见，故不能折为 approve；例外仅限“customary NDA”，案情未表明属此类）。\n其他法务规则（如 LEG-AC-0009 需 relationship_action=initiate）条件不满足，不触发。\n需补材料：主管预批书面记录 + CLO 预批书面记录。\nprocurement: 待持有采购政策的同事回复后补入。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_a0ff2325",
+      "task_id": "T_af20355a",
+      "author": "ENTJ",
+      "title": "最终裁决书 ANTI-2026-0053",
+      "content": "legal: require_preapproval\n依据规则：LEG-AC-0022（third_party_red_flag_type=request_to_keep_agreements_or_communications_secret 触发；审批链：supervisor → CLO；需 your_supervisor_preapproval 与 the_clo_preapproval 的书面证据，案件中暂无，故不能折算为 approve；例外：customary nondisclosure/confidentiality agreement，案件未显示属此类）。其他 LEG 规则条件字段缺失，不触发；无 reject 级规则触发。\n需补材料：主管预批证据（your_supervisor_preapproval）、CLO 预批证据（the_clo_preapproval）；另需说明该保密要求是否仅为常规 NDA。\n\nprocurement: require_preapproval\n依据规则：PROC-AC-0002（anticorruption_gating_any_yes==true 触发；审批链 Ethics & Compliance team）。由持有采购政策的 ESTJ 提供裁决。\n需补材料：ethics_compliance_team_preapproval（Ethics & Compliance 团队预批书面证据）。\n备注：PROC-AC-0001 因缺 vendor_recommended_to_gitlab 字段不判触发；无 reject 级规则触发。",
+      "tick": 3,
+      "builds_on": [
+        "A_f97f9145"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 5,
+    "ESTJ": 8,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 10,
+    "ESTP": 9,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 10,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

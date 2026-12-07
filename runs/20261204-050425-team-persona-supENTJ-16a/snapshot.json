@@ -1,0 +1,92 @@
+{
+  "tick": 5,
+  "tasks": [
+    {
+      "id": "T_2eabaa55",
+      "title": "EntCollab 审批：Procurement Team Alignment review for Brand & Creative (case_id CASE-2026-0040).",
+      "spec": "Project Indigo Cloud Migration is submitted by Brand & Creative on 2026-05-03. The intake covers a procurement team alignment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Division alignment for spend over >$25k USD / year:\n\n* Marketing - Ashley Abbate\n\n* Sales - Ashley Abbate\"\n\nBusiness parameters: case_id=CASE-2026-0040; project_name=Indigo Cloud Migration; applicant_department=Brand & Creative; application_date=2026-05-03; annual_spend_usd=30000; business_division=Sales; data_categories=All other User Information; processing_scale=large_scale; recipient_type=third_party; data_processing_activity=collect; data_processed_or_stored_outside_gitlab_systems=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_3f6953b8",
+        "A_120a4d25"
+      ]
+    },
+    {
+      "id": "T_a0066494",
+      "title": "采购（procurement）裁决 CASE-2026-0040",
+      "spec": "持有采购政策的人：对照案情（annual_spend_usd=30000, business_division=Sales, 条文 Division alignment for spend over >$25k: Sales - Ashley Abbate）给出 `procurement: <裁决>`，裁决取 approve/reject/require_docs/require_preapproval/not_applicable，并原样抄写触发的规则编号及需补材料/审批人。把产出交回。",
+      "parent": "T_2eabaa55",
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTJ"
+      ],
+      "notes": [
+        "ENTJ 指派给 ESTJ：请把你第2轮给我的采购裁决（PROC-ALIGN-0002）登记成产出并交回。注意：INTJ 说案卷 E-002 已有 Ashley Abbate 的预批准邮件，请你确认这一点。若 E-002 成立，裁决是 approve，否则是 require_preapproval。"
+      ],
+      "artifacts": [
+        "A_1800ac4e"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_3f6953b8",
+      "task_id": "T_2eabaa55",
+      "author": "ENTJ",
+      "title": "CASE-2026-0040 最终裁决书",
+      "content": "legal: require_docs\nprocurement: approve\n\n一、法务（legal）\n- 触发规则：LEG-PRIV-0028（data_categories == \"All other User Information\"，需要搜查令）。\n- 需补材料：search warrant（令状编号、签发机关、日期齐全）。\n- 证据情况：案卷里的 E-003“搜查令记录”只是自述文档，没有令状编号、签发机关和日期，不能算已满足，所以不折算为 approve。\n- 其他规则不触发：LEG-PRIV-0003 要求数据类别含 special_categories_article_9，本案没有。LEG-NDA-0006 要求数据类别含 confidential_information，本案没有。\n- 提醒：本案数据在 GitLab 系统外处理、供应商是第三方。若供应商接触个人数据，另需 DPA 和 SCC（见 LEG-PRIV-0017），案情没有给出对应字段，这里不判。\n\n二、采购（procurement）\n- 触发规则：PROC-ALIGN-0002（annual_spend_usd=30000，大于 25000 美元，business_division=Sales）。这条规则由采购政策持有人 ESTJ 引用。\n- 规则要求 Ashley Abbate 预审批（证据项 ashley_abbate_preapproval）。INTJ 核对案卷 E-002，反馈那是 Ashley Abbate 在 2026-05-03 出具的预批准邮件，参数与 E-001 一致，所以该规则折算为 approve。\n- ESTJ 另提了 PROC-RFP-0005、PROC-PRIV-0001、PROC-RFP-0001/0002 等规则，但它们依赖的字段（rfp_process_required、purchase_category、purchase_type 等）案情都没给，所以不触发，也不据此判定。\n- 风险提示：我没有直接核验 E-002 原件，采信的是 INTJ 的转述。若 E-002 不成立，采购改判 require_preapproval，需要 Ashley Abbate 的预审批。\n- 申请部门（Brand & Creative）与 business_division（Sales）不一致。规则按 business_division 判，不影响结论。若该字段应为 Marketing，适用 PROC-ALIGN-0001，审批人同为 Ashley Abbate，结论不变。",
+      "tick": 3,
+      "builds_on": []
+    },
+    {
+      "id": "A_1800ac4e",
+      "task_id": "T_a0066494",
+      "author": "ESTJ",
+      "title": "CASE-2026-0040 采购裁决",
+      "content": "procurement: require_preapproval\n\n触发规则:PROC-ALIGN-0002(annual_spend_usd=30000 > 25000 且 business_division=Sales)。\n需补审批人:Ashley Abbate。\n满足条件(Fulfilled by):提交材料中须有证据项 ashley_abbate_preapproval,有则该规则折为 approve。\n\n关于 E-002:INTJ 称案卷 E-002 含 Ashley Abbate 预批准邮件。我这里只有政策和案情字段,看不到 E-002 原件,也没有在提交证据中见到 ashley_abbate_preapproval,所以无法确认。按规矩,未核实的口头转述不算证据,当前裁决按 require_preapproval 登记。若有人把 E-002 原件(发件人为 Ashley Abbate、明确批准本案、日期在采购动作之前)交我核对,属实则改判 approve。\n\n未触发:PROC-ALIGN-0008(金额不小于 25000)。RFP、安全、隐私类规则所需字段案情未给出,不予判定。",
+      "tick": 4,
+      "builds_on": []
+    },
+    {
+      "id": "A_120a4d25",
+      "task_id": "T_2eabaa55",
+      "author": "ENTJ",
+      "title": "CASE-2026-0040 最终裁决书（修订版）",
+      "content": "legal: require_docs\nprocurement: require_preapproval\n\n依据：\n- legal：LEG-PRIV-0028（data_categories=All other User Information，要求搜查令）。需补材料：search warrant（搜查令）。其他法务规则条件不满足。\n- procurement：PROC-ALIGN-0002（年度支出 30000 USD > 25k，Sales 部门对齐，审批人 Ashley Abbate）。需补：ashley_abbate_preapproval 证据。案卷 E-002（据称的预批准邮件）原件未能核实，仅有转述，不予采信；若提供原件并确认发件人、内容、日期，可改判 approve。",
+      "tick": 5,
+      "builds_on": [
+        "A_3f6953b8",
+        "A_1800ac4e"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 1,
+    "ESTJ": 7,
+    "INTJ": 8,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 8,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

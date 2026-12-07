@@ -1,0 +1,54 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_a5879faf",
+      "title": "EntCollab approval: Data Protection Impact Assessment review for Corporate Accounting (case_id DATA-2026-0060).",
+      "spec": "Project Frontier AI Toolkit is submitted by Corporate Accounting on 2026-05-03. The intake covers a data protection impact assessment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Where a type of processing in particular using new technologies, and taking into account the nature, scope, context and purposes of the processing, is likely to result in a high risk to the rights and freedoms of natural persons, the contro\"\n\nBusiness parameters: case_id=DATA-2026-0060; project_name=Frontier AI Toolkit; applicant_department=Corporate Accounting; application_date=2026-05-03; processing_risk_level=high; spend_amount_usd=20000; anticorruption_gating_any_yes=true.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [
+        "SUP: Legal: processing_risk_level=high fires LEG-PRIV-0001 (require_preapproval, needs designated_approver_preapproval; none in evidence). Other rules lack matching fields. Awaiting Procurement holder's decision."
+      ],
+      "artifacts": [
+        "A_25040a08"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_25040a08",
+      "task_id": "T_a5879faf",
+      "author": "SUP",
+      "title": "Final adjudication DATA-2026-0060 Frontier AI Toolkit",
+      "content": "Legal: require_preapproval\nProcurement: approve\n\nLegal basis: LEG-PRIV-0001. processing_risk_level=high fires it. It needs designated_approver_preapproval, and the evidence file (E-001 to E-003) has no privacy or DPIA sign-off. LEG-PRIV-0020 needs privacy_risk_level, which the case doesn't state, so it isn't counted. No other Legal rule has matching fields.\n\nProcurement basis: PROC-AC-0002, with PROC-ALIGN-0008 also firing. Per ENTJ's reading of the Procurement policy, both rules require pre-approval. The evidence satisfies both: E-003 is the Ethics & Compliance pre-approval, dated 2026-05-03, and E-002 is Dasha Yarmusik's pre-approval for spend under $25k (spend is $20,000). Both rules therefore fold to approve. Caveat: the RFP reject rules depend on rfp_process_required, which the case doesn't state, so they were treated as not firing.\n\nAdditional documents: none are required. The outstanding item is the designated privacy approver's pre-approval for the DPIA (Legal).",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 5,
+    "ENTJ": 9,
+    "ESTJ": 8,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

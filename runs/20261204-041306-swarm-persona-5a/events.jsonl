@@ -1,0 +1,15 @@
+{"seq": 1, "tick": 0, "wall": 1796375587.296, "actor": "ENTJ", "type": "material_given", "chars": 54507}
+{"seq": 2, "tick": 0, "wall": 1796375587.296, "actor": "ESTJ", "type": "material_given", "chars": 28279}
+{"seq": 3, "tick": 0, "wall": 1796375587.296, "actor": "INTJ", "type": "material_given", "chars": 4424}
+{"seq": 4, "tick": 0, "wall": 1796375587.296, "actor": "world", "type": "task_created", "task": "T_330dd6ee", "title": "EntCollab approval: Contractor Background Screening review for Infrastructure Operations (case_id CONT-2026-0001).", "parent": null}
+{"seq": 5, "tick": 0, "wall": 1796375587.296, "actor": "ENTJ", "type": "entry_assigned", "task": "T_330dd6ee", "mode": "swarm"}
+{"seq": 6, "tick": 1, "wall": 1796375587.296, "actor": "world", "type": "tick_start"}
+{"seq": 7, "tick": 1, "wall": 1796375596.737, "actor": "ENTJ", "type": "artifact_posted", "task": "T_330dd6ee", "artifact": "A_e06a808d", "title": "法务（legal）裁决 - CONT-2026-0001", "chars": 617, "builds_on": [], "sources": []}
+{"seq": 8, "tick": 1, "wall": 1796375596.737, "actor": "ENTJ", "type": "work_logged", "task": "T_330dd6ee", "summary": "法务裁决已登记：require_preapproval，依据 LEG-EVAL-0001。采购部分待持有采购政策的同事裁决，之后合并成最终裁决书并完成任务。"}
+{"seq": 9, "tick": 1, "wall": 1796375596.737, "actor": "ENTJ", "type": "transfer", "to": "ESTJ", "note": "法务裁决已登记为 artifact：legal: require_preapproval（LEG-EVAL-0001，需要 Area Sales Manager 或更高级别的预批）。我没有采购政策。请找出持有采购政策的人，或自己裁决 procurement。之后用 post_artifact 登记最终裁决书，包含 `legal: require_preapproval` 和 `procurement: <裁决>` 两行及规则编号，builds_on 引用我的 artifact，再 complete 任务。"}
+{"seq": 10, "tick": 1, "wall": 1796375600.655, "actor": "ENTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 1665, "tok_cache_read": 23092, "searches": 0}
+{"seq": 11, "tick": 2, "wall": 1796375600.656, "actor": "world", "type": "tick_start"}
+{"seq": 12, "tick": 2, "wall": 1796375608.264, "actor": "ESTJ", "type": "artifact_posted", "task": "T_330dd6ee", "artifact": "A_5745698c", "title": "最终裁决书 - CONT-2026-0001", "chars": 497, "builds_on": ["A_e06a808d"], "sources": ["ENTJ"]}
+{"seq": 13, "tick": 2, "wall": 1796375608.264, "actor": "ESTJ", "type": "task_completed", "task": "T_330dd6ee", "note": "最终裁决书已登记：legal require_preapproval；procurement require_docs"}
+{"seq": 14, "tick": 2, "wall": 1796375609.491, "actor": "ESTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 997, "tok_cache_read": 13709, "searches": 0}
+{"seq": 15, "tick": 2, "wall": 1796375609.492, "actor": "world", "type": "rollout_end"}

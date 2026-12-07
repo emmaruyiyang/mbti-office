@@ -1,0 +1,52 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_745e4490",
+      "title": "EntCollab approval: Anti Corruption Red Flag Escalation review for Strategic Partnerships (case_id ANTI-2026-0103).",
+      "spec": "Project Summit Renewal Wave is submitted by Strategic Partnerships on 2026-05-03. The intake covers a anti corruption red flag escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"use of a shell or holding company that obscures ownership without credible explanation;\n\n6.\"\n\nBusiness parameters: case_id=ANTI-2026-0103; project_name=Summit Renewal Wave; applicant_department=Strategic Partnerships; application_date=2026-05-03; third_party_red_flag_type=shell_or_holding_company_obscures_ownership; rfp_process_required=2; anticorruption_gating_any_yes=true; purchase_amount_usd=100000.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_f8bd4475"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_f8bd4475",
+      "task_id": "T_745e4490",
+      "author": "SUP",
+      "title": "Final adjudication ANTI-2026-0103 (Summit Renewal Wave)",
+      "content": "legal: require_preapproval\nprocurement: reject\n\nLegal rule: LEG-AC-0014 (third_party_red_flag_type = shell_or_holding_company_obscures_ownership). Approver chain is supervisor, then CLO. The rule folds to approve only if both your_supervisor_preapproval and the_clo_preapproval are in evidence. The evidence shows a CLO email (E-002, dated 2026-05-03). It does not cite the rule and shows no supervisor pre-approval, so the rule is not fulfilled. No other legal rule fires, so the Legal decision is require_preapproval.\n\nProcurement rule: PROC-RFP-9003 (rfp_process_required is not true, purchase amount 100000 USD in the $100K-$250K band). The sibling rules PROC-RFP-9002 and PROC-RFP-9004 also fire and are also reject. PROC-AC-0002 (anticorruption_gating_any_yes=true, Ethics & Compliance pre-approval) also fires, but reject outranks it. This rule id comes from ENTJ, who holds the procurement policy. I have not seen the procurement policy text myself.\n\nDocuments: none are requested for the reject. To resubmit, the requester needs:\n(1) a compliant business-led RFP with 2-3 bids;\n(2) supervisor and CLO pre-approval on the shell/holding-company ownership red flag, plus Ethics & Compliance pre-approval;\n(3) a beneficial-ownership disclosure and a credible explanation of the holding structure.\n\nCaveat: rfp_process_required=2 is not a boolean. If the intake meant true, the procurement decision would become require_preapproval under PROC-AC-0002 and PROC-RFP-0004.",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 6,
+    "ENTJ": 9,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

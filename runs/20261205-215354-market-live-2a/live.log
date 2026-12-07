@@ -1,0 +1,15 @@
+[live] 官方 Anthropic model=claude-sonnet-5-5 effort=medium agents=2 ticks=1 —— 这会消耗 API 额度
+任务：Name one open-source vector database that suits a 50M-document RAG system, and say why in 
+模式：market
+在场：ENTJ, INTP
+日志：/Users/ruyiyang/Documents/project/side_project/personspace/runs/20261205-215354-market-live-2a/events.jsonl
+
+--- 第 1 轮（2 人可行动）---
+  INTP: 1 个动作
+  ENTJ: 2 个动作
+  [累计] 4 次调用，约 $0.01
+
+用量：4 次调用 · 输入 1,724 · 输出 528 · 缓存读 16,117 · 约 $0.01
+
+完成。产出 0 份，事件 10 条。
+分析：python3 -m sim.analyze /Users/ruyiyang/Documents/project/side_project/personspace/runs/20261205-215354-market-live-2a

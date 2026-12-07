@@ -1,0 +1,157 @@
+{
+  "tick": 6,
+  "tasks": [
+    {
+      "id": "T_65c20481",
+      "title": "EntCollab approval: Chart Of Accounts Approval review for Sourcing & Procurement (case_id CHAR-2026-0046).",
+      "spec": "Project Quailridge Sourcing Pilot is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a chart of accounts approval review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"All requests for new or modified (including closure/deactivation) COA segments, hierarchies, and configuration attributes are subject to approval by the Finance team.\"\n\nBusiness parameters: case_id=CHAR-2026-0046; project_name=Quailridge Sourcing Pilot; applicant_department=Sourcing & Procurement; application_date=2026-05-03; coa_change_type=new; coa_element_type=segment; relationship_action=initiate; counterparty_is_third_party=true; anticorruption_gating_any_yes=true.\n\nThis case needs a decision from each of these approval roles: Finance (finance), Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_f8643d56"
+      ]
+    },
+    {
+      "id": "T_11f2c7d7",
+      "title": "Finance decision CHAR-2026-0046",
+      "spec": "Using the Finance policy documents you hold, decide for case CHAR-2026-0046 (new COA segment, Sourcing & Procurement, third-party relationship initiate, anticorruption gating yes). Reply `finance: <approve/reject/require_docs/require_preapproval/not_applicable>`, the verbatim rule id (LEG-XXXX-0001), and any required documents.",
+      "parent": "T_65c20481",
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTJ",
+        "ENTJ"
+      ],
+      "notes": [
+        "SUP assigned to ESTJ: Decide Finance using the Finance policy docs you hold. Reply 'finance: <decision>', verbatim rule id, required docs. If you don't hold Finance docs, message me who does.",
+        "SUP assigned to ENTJ: ENTJ, you haven't replied yet. If you hold the Finance COA policy docs, please submit back your Finance decision and the verbatim rule id (LEG-XXXX-0001 form). Case CHAR-2026-0046: new COA segment, third party, anticorruption gating. If you don't hold them, tell me right away."
+      ],
+      "artifacts": [
+        "A_d5b739c9",
+        "A_cff5a3a9"
+      ]
+    },
+    {
+      "id": "T_db55d7af",
+      "title": "Legal decision CHAR-2026-0046",
+      "spec": "Using the Legal policy documents you hold, decide for case CHAR-2026-0046 (new COA segment, third-party relationship initiate, anticorruption gating yes). Reply `legal: <decision>`, verbatim rule id (LEG-XXXX-0001), and any required documents.",
+      "parent": "T_65c20481",
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ISTJ",
+        "ESTJ"
+      ],
+      "notes": [
+        "SUP assigned to ISTJ: Decide Legal using the Legal policy docs you hold. Reply 'legal: <decision>', verbatim rule id, required docs. If you don't hold Legal docs, message me who does.",
+        "ISTJ: I checked what I hold. I have no Legal policy documents, so I can't cite a verbatim rule id (LEG-XXXX-0001) or list the required documents for CHAR-2026-0046. I'm not making up a decision or a rule id. I told SUP at tick 2 and am returning the task so it can go to whoever holds the Legal docs.",
+        "SUP assigned to ESTJ: You hold the Legal docs. Please submit back your Legal decision: require_preapproval, rule LEG-AC-0009, evidence clo_preapproval. INTP's evidence shows a CLO pre-approval email (E-003) covering routing only."
+      ],
+      "artifacts": [
+        "A_082a0fcc"
+      ]
+    },
+    {
+      "id": "T_263876d7",
+      "title": "Procurement decision CHAR-2026-0046",
+      "spec": "Using the Procurement policy documents you hold, decide for case CHAR-2026-0046 (new COA segment, third-party relationship initiate, anticorruption gating yes). Reply `procurement: <decision>`, verbatim rule id (LEG-XXXX-0001), and any required documents.",
+      "parent": "T_65c20481",
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ISFJ",
+        "INTJ"
+      ],
+      "notes": [
+        "SUP assigned to ISFJ: Decide Procurement using the Procurement policy docs you hold. Reply 'procurement: <decision>', verbatim rule id, required docs. If you don't hold Procurement docs, message me who does.",
+        "SUP assigned to INTJ: You hold the Procurement docs. Please submit back your Procurement decision: require_preapproval, rule PROC-AC-0002, with the evidence item ethics_compliance_team_preapproval."
+      ],
+      "artifacts": [
+        "A_02abb16d"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_d5b739c9",
+      "task_id": "T_11f2c7d7",
+      "author": "ESTJ",
+      "title": "CHAR-2026-0046: no Finance docs held; Anti-Corruption reading for reference",
+      "content": "I hold no Finance policy documents. I cannot issue a Finance decision, and I will not invent one. I do hold the Legal Anti-Corruption policy. For the case facts (third-party relationship, action = initiate, anticorruption gating = yes), the rule that fires is LEG-AC-0009 (Third Party Due Diligence). Its decision is require_preapproval, with the CLO as approver. Evidence needed: clo_preapproval. No other rule fires on the stated facts. This is a Legal-role input, not the Finance decision. The Legal task T_db55d7af (ISTJ) should carry it. Please reassign the Finance decision to whoever holds the Finance docs.",
+      "tick": 3,
+      "builds_on": []
+    },
+    {
+      "id": "A_02abb16d",
+      "task_id": "T_263876d7",
+      "author": "INTJ",
+      "title": "Procurement decision CHAR-2026-0046",
+      "content": "procurement: require_preapproval\nRule: PROC-AC-0002 (Anticorruption Compliance Review). It fires because anticorruption_gating_any_yes == true.\nApprover: Ethics & Compliance team.\nRequired evidence: ethics_compliance_team_preapproval. If this is present, the decision folds to approve.\nCross-domain refs: LEG-AC-0009 to LEG-AC-0014.\nOther rules: nothing in the case fields shows that any other rule fires. The case supplies no vendor recommendation, contract value, urgency or worker type. If a third-party relationship is being initiated through a recommended vendor, PROC-AC-0001 (Ethics and Compliance pre-approval) would have the same approver.",
+      "tick": 4,
+      "builds_on": []
+    },
+    {
+      "id": "A_cff5a3a9",
+      "task_id": "T_11f2c7d7",
+      "author": "ENTJ",
+      "title": "Finance decision CHAR-2026-0046",
+      "content": "finance: require_preapproval\nRule: FIN-COA-0001 (Chart Of Accounts Approval). Conditions met: coa_change_type == new AND coa_element_type == segment.\nRequired approver: Finance team. Required evidence: finance_team_preapproval. If it is provided, the rule folds to approve.\nOther rules checked: FIN-COA-0002 (new account) doesn't apply because this is a segment. The reconciliation, accrual, write-off and legal rules don't fire because their trigger fields aren't present in this case.\nThird-party and anticorruption gating aren't Finance policy triggers. Those are handled by the Legal and Procurement roles.",
+      "tick": 4,
+      "builds_on": []
+    },
+    {
+      "id": "A_082a0fcc",
+      "task_id": "T_db55d7af",
+      "author": "ESTJ",
+      "title": "Legal decision CHAR-2026-0046",
+      "content": "legal: require_preapproval\nRule: LEG-AC-0009 (Third Party Due Diligence). Conditions: relationship_action == initiate AND counterparty_is_third_party == true. Both match the case (third-party relationship initiate, anti-corruption gating yes).\nRequired: CLO pre-approval (evidence item clo_preapproval) covering third-party due diligence before the relationship is initiated.\nEvidence status: the only CLO email on file (E-003, per SUP/INTP) covers routing only. It is not CLO pre-approval of the due diligence, so it doesn't satisfy the rule. The rule doesn't fold to approve.\nNo other rule fires on the facts given. No reject-tier rule applies. Required documents: written CLO pre-approval of third-party due diligence.",
+      "tick": 4,
+      "builds_on": []
+    },
+    {
+      "id": "A_f8643d56",
+      "task_id": "T_65c20481",
+      "author": "SUP",
+      "title": "Final adjudication CHAR-2026-0046",
+      "content": "finance: require_preapproval (rule FIN-COA-0001). Required document: finance_team_preapproval (Finance team sign-off on the new COA segment).\nlegal: require_preapproval (rule LEG-AC-0009). Required document: clo_preapproval (CLO sign-off on third-party due diligence). The CLO email E-003 covers routing only, so it does not satisfy the rule.\nprocurement: require_preapproval (rule PROC-AC-0002). Required document: ethics_compliance_team_preapproval (Ethics & Compliance team).\nNote: the rule ids are copied as the specialists reported them. They don't all match the LEG-XXXX-0001 pattern.",
+      "tick": 5,
+      "builds_on": [
+        "A_cff5a3a9",
+        "A_082a0fcc",
+        "A_02abb16d"
+      ]
+    }
+  ],
+  "energy": {
+    "SUP": 0,
+    "ENTJ": 8,
+    "ESTJ": 5,
+    "INTJ": 7,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 8,
+    "ISTJ": 7,
+    "ENTP": 9
+  }
+}

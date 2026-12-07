@@ -1,0 +1,29 @@
+{
+  "agents": 2,
+  "cast": [
+    "INTJ",
+    "ENFP"
+  ],
+  "ticks": 1,
+  "energy": 10,
+  "steps": 6,
+  "mode": "team",
+  "scenario": "free",
+  "question": "Name two things a new backend engineer should do in week one. One sentence each.",
+  "run_dir": "20261206-150441-team-live-2a",
+  "case": null,
+  "provider": "anthropic",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "neutral": false,
+  "no_search": false,
+  "search_cost": 1,
+  "schedule": "parallel",
+  "concurrency": 8,
+  "live": true,
+  "seed": 0,
+  "tag": "live",
+  "supervisor": "",
+  "task_title": "Name two things a new backend engineer should do in week one. One sentence each.",
+  "task_spec": "Name two things a new backend engineer should do in week one. One sentence each.\n\nWork on this together. Split it up if that helps, hand pieces to whoever fits, and talk to each other when you need something you do not have.\nWhen the answer is ready, register it under this task with post_artifact, then mark the task complete."
+}

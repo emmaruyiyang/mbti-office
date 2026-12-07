@@ -1,0 +1,112 @@
+{
+  "tick": 7,
+  "tasks": [
+    {
+      "id": "T_a5c657c6",
+      "title": "EntCollab approval: Rmdr Consultation review for Corporate Accounting (case_id RMDR-2026-0026).",
+      "spec": "Project Topaz Channel Pilot is submitted by Corporate Accounting on 2026-05-03. The intake covers a rmdr consultation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"GitLab team members must immediately consult with RMDR to ensure that GitLab is managing its legal risks effectively.\"\n\nBusiness parameters: case_id=RMDR-2026-0026; project_name=Topaz Channel Pilot; applicant_department=Corporate Accounting; application_date=2026-05-03; emergency_legal_implications=true; recipient_role=government_employee_or_official; payment_purpose=improper_purpose; payment_channel=direct; anticorruption_gating_any_yes=true; thing_of_value=true.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_ec549bb4",
+        "A_a7f62de9"
+      ]
+    },
+    {
+      "id": "T_d2285ca7",
+      "title": "Legal decision RMDR-2026-0026",
+      "spec": "Using your Legal policy documents, decide approve/reject/require_docs/require_preapproval/not_applicable for case RMDR-2026-0026 (Topaz Channel Pilot, gov official recipient, improper purpose, direct payment, thing of value, emergency legal implications). Return decision plus verbatim rule id (LEG-XXXX-0001) and any required docs.",
+      "parent": "T_a5c657c6",
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTJ"
+      ],
+      "notes": [
+        "SUP assigned to ESTJ: Decide the Legal role for RMDR-2026-0026 using your Legal policy documents. Return the decision (approve/reject/require_docs/require_preapproval/not_applicable), the verbatim rule id (LEG-XXXX-0001), and any required docs. If you don't hold the Legal documents, tell me right away and say who does."
+      ],
+      "artifacts": []
+    },
+    {
+      "id": "T_5ee7b63d",
+      "title": "Procurement decision RMDR-2026-0026",
+      "spec": "Using your Procurement policy documents, decide approve/reject/require_docs/require_preapproval/not_applicable for case RMDR-2026-0026 (same parameters). Return decision plus verbatim rule id (LEG-XXXX-0001) and any required docs.",
+      "parent": "T_a5c657c6",
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ISTJ",
+        "ESTJ"
+      ],
+      "notes": [
+        "SUP assigned to ISTJ: Decide the Procurement role for RMDR-2026-0026 using your Procurement policy documents. Return the decision (approve/reject/require_docs/require_preapproval/not_applicable), the verbatim rule id (LEG-XXXX-0001), and any required docs. If you don't hold the Procurement documents, tell me right away and say who does.",
+        "SUP assigned to ESTJ: You hold the procurement_approval_specialist policy, so please decide the Procurement role for RMDR-2026-0026. Case parameters: gov official recipient, improper purpose, direct payment, thing of value, anticorruption gating any yes, emergency legal implications. Return the decision, the verbatim rule id (copy it exactly as written in the policy, e.g. PROC-AC-0002 if that is what applies) and any required docs. Submit back to me."
+      ],
+      "artifacts": [
+        "A_596ebd52"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_ec549bb4",
+      "task_id": "T_a5c657c6",
+      "author": "SUP",
+      "title": "Final adjudication RMDR-2026-0026 (Topaz Channel Pilot)",
+      "content": "legal: reject\nprocurement: require_preapproval\n\nRule ids:\n- legal: LEG-AC-0003. The recipient is a government official, the purpose is improper and the payment is direct, so all three conditions hold. Reject outranks the other rules. Related rules that don't change the outcome: LEG-AC-0002, LEG-RMDR-0004 (needs rmdr_preapproval), LEG-RMDR-9003, LEG-AC-0007.\n- procurement: PROC-AC-0002 (Anticorruption Compliance Review). It fires because anticorruption_gating_any_yes is true. It is satisfied only by the evidence item ethics_compliance_team_preapproval from the Ethics & Compliance team.\n\nAdditional documents: none requested. Procurement needs Ethics & Compliance team preapproval (ethics_compliance_team_preapproval).\n\nSources: the Legal decision is from ENTJ, who holds the Legal policy documents. The Procurement decision is from ESTJ, who holds the Procurement policy documents. The intake evidence E-001 and E-002 is from INTJ. E-002 pre-approves only the routing and does not clear the payment. Do not make the payment.",
+      "tick": 3,
+      "builds_on": []
+    },
+    {
+      "id": "A_596ebd52",
+      "task_id": "T_5ee7b63d",
+      "author": "ESTJ",
+      "title": "Procurement decision RMDR-2026-0026",
+      "content": "Decision: require_preapproval.\nRule fired: PROC-AC-0002 (Anticorruption Compliance Review). Condition anticorruption_gating_any_yes == true is met by the case parameters.\nApprover chain: Ethics & Compliance team. Required evidence to fold to approve: ethics_compliance_team_preapproval. No such evidence is in the submission, so the decision stays require_preapproval.\nCross-domain refs listed in the rule: LEG-AC-0009 to LEG-AC-0014.\nRequired docs: none. This is a pre-approval requirement, not a documents request.\nOther rules: PROC-PROC-0001 (reject) does not fire, because no escalation_reason of \"Supplier wants it signed today\" was given. The case parameters give no data for the other rules (urgent lead time, contract value, worker type and so on), so I did not apply them. If the emergency legal implications come with a lead time under 5 business days, PROC-URGENT-0001 and PROC-URGENT-0002 would also fire. They are not stricter than require_preapproval, so the outcome is unchanged.\nReviewed under the procurement_approval_specialist role only.",
+      "tick": 5,
+      "builds_on": []
+    },
+    {
+      "id": "A_a7f62de9",
+      "task_id": "T_a5c657c6",
+      "author": "SUP",
+      "title": "Final adjudication RMDR-2026-0026 (Topaz Channel Pilot) - revised",
+      "content": "legal: reject\nprocurement: require_preapproval\n\nRule ids:\n- legal: LEG-AC-0003 (Anti Corruption Prohibited Payment; recipient government_employee_or_official, improper_purpose, direct channel all match; quote \"payments made directly to a government employee or official for an improper purpose;\"). Also firing: LEG-RMDR-0004 (emergency legal implications; needs rmdr_preapproval) and possibly LEG-AC-0002, but under precedence reject > require_preapproval > require_docs > approve the reject prevails. No documents can cure the reject. Do not make the payment; consult RMDR and the CLO.\n- procurement: PROC-AC-0002 (approver Ethics & Compliance team; evidence needed: ethics_compliance_team_preapproval). No supporting documents required.\n\nAdditional documents: none for Legal (reject not curable by documents); Procurement requires ethics_compliance_team_preapproval.\nNote: E-002 RMDR pre-approval covers routing only, not the payment.",
+      "tick": 6,
+      "builds_on": [
+        "A_ec549bb4",
+        "A_596ebd52"
+      ]
+    }
+  ],
+  "energy": {
+    "SUP": 0,
+    "ENTJ": 8,
+    "ESTJ": 6,
+    "INTJ": 8,
+    "INTP": 8,
+    "ENFJ": 8,
+    "INFJ": 8,
+    "ENFP": 8,
+    "INFP": 9,
+    "ESTP": 8,
+    "ESFP": 8,
+    "ISTP": 8,
+    "ISFP": 8,
+    "ESFJ": 8,
+    "ISFJ": 8,
+    "ISTJ": 8,
+    "ENTP": 8
+  }
+}

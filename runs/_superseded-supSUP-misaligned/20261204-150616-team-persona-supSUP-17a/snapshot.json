@@ -1,0 +1,93 @@
+{
+  "tick": 6,
+  "tasks": [
+    {
+      "id": "T_42736f4f",
+      "title": "EntCollab approval: Accrued Liability Recording review for Sourcing & Procurement (case_id ACCR-2026-0065).",
+      "spec": "Project Indigo Cloud Migration is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a accrued liability recording review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"We require that all expenses be recorded where expense exceeds $5K USD or above, in the period the expense was incurred.\"\n\nBusiness parameters: case_id=ACCR-2026-0065; project_name=Indigo Cloud Migration; applicant_department=Sourcing & Procurement; application_date=2026-05-03; expense_amount_usd=5000; confidential_information_exchange=true.\n\nThis case needs a decision from each of these approval roles: Finance (finance), Legal (legal).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_25b97b5b",
+        "A_67e48e00"
+      ]
+    },
+    {
+      "id": "T_7e69d72d",
+      "title": "Legal decision for ACCR-2026-0065",
+      "spec": "Whoever holds the legal policy: for case ACCR-2026-0065 (Indigo Cloud Migration, Sourcing & Procurement, expense_amount_usd=5000, confidential_information_exchange=true), give the Legal decision (approve/reject/require_docs/require_preapproval/not_applicable), the verbatim rule id (LEG-XXXX-0001 form), and any docs required. Post as artifact and submit back.",
+      "parent": "T_42736f4f",
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ISTJ"
+      ],
+      "notes": [
+        "SUP assigned to ISTJ: If you hold the Legal policy, give the Legal decision for ACCR-2026-0065 (expense_amount_usd=5000, confidential_information_exchange=true): decision, verbatim rule id (LEG-XXXX-0001), docs required. Post artifact and submit back. If you don't hold it, message me and whoever has legal policy should reply to me directly with the decision and rule id."
+      ],
+      "artifacts": [
+        "A_2fd73fa0"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_25b97b5b",
+      "task_id": "T_42736f4f",
+      "author": "SUP",
+      "title": "Final adjudication ACCR-2026-0065",
+      "content": "finance: require_docs\nlegal: require_preapproval\n\nFinance rests on FIN-ACCR-0001. expense_amount_usd=5000 meets the >=5000 threshold. The required document is accrued_liability_recording, which shows the expense recorded in the period it was incurred.\n\nLegal rests on LEG-NDA-0007 (Nda Execution). It fires because confidential_information_exchange=true. It requires designated_approver_preapproval, meaning a Mutual NDA executed before any confidential information is exchanged. The Legal rule text was reported by ENTJ. I did not verify it myself.\n\nOverall: the strictest tier is require_preapproval.",
+      "tick": 3,
+      "builds_on": []
+    },
+    {
+      "id": "A_2fd73fa0",
+      "task_id": "T_7e69d72d",
+      "author": "SUP",
+      "title": "Legal decision ACCR-2026-0065",
+      "content": "legal: require_preapproval. Rule LEG-NDA-0007 (Nda Execution), fires because confidential_information_exchange=true. Docs required: none; a designated approver must sign off (designated_approver_preapproval) and a Mutual NDA must be executed before any confidential information is exchanged. Source: ENTJ.",
+      "tick": 6,
+      "builds_on": []
+    },
+    {
+      "id": "A_67e48e00",
+      "task_id": "T_42736f4f",
+      "author": "SUP",
+      "title": "Final adjudication ACCR-2026-0065 (final)",
+      "content": "Final adjudication ACCR-2026-0065\nfinance: require_docs (rule FIN-ACCR-0001; expense_amount_usd=5000 >= 5000; required document: accrued_liability_recording, i.e. evidence the expense is recorded in the period incurred)\nlegal: require_preapproval (rule LEG-NDA-0007; confidential_information_exchange=true; designated_approver_preapproval and an executed Mutual NDA before any confidential information is exchanged; no documents required)",
+      "tick": 6,
+      "builds_on": [
+        "A_25b97b5b",
+        "A_2fd73fa0"
+      ]
+    }
+  ],
+  "energy": {
+    "SUP": 0,
+    "ENTJ": 8,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 8,
+    "ENTP": 9
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "tick": 5,
+  "tasks": [
+    {
+      "id": "T_68575424",
+      "title": "EntCollab 审批：Video Materials Review Negation review for Channel Partnerships (case_id VIDE-2026-0099).",
+      "spec": "Project Indigo Cloud Migration is submitted by Channel Partnerships on 2026-05-03. The intake covers a video materials review negation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If the review request is subject to [mandatory review](https://handbook.gitlab.com/handbook/legal/materials-legal-review-process/#mandatory-review) for a video not yet produced, review is required in respect of **both** the slide deck, stor\"\n\nBusiness parameters: case_id=VIDE-2026-0099; project_name=Indigo Cloud Migration; applicant_department=Channel Partnerships; application_date=2026-05-03; mandatory_review_required=0; job_offer_status=pending_fill; purchase_category=SaaS.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "INTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ",
+        "ENFJ",
+        "ESTJ",
+        "ISTJ",
+        "INTJ"
+      ],
+      "notes": [
+        "ENFJ: 我手上没有法务/采购政策文件，无法自行裁决。已知：finance: require_preapproval (FIN-HC-0004，见 A_d5482ab5)。本案 mandatory_review_required=0，purchase_category=SaaS。现交给 ESTJ 继续串联：先看自己是否持有法务或采购政策，没有就转给下一位。",
+        "ESTJ: ESTJ 持有法务政策，已登记 legal: reject (LEG-MAT-9001, LEG-MATREV-9002)。仍缺 procurement，转给下一位未查过的同事（ISTJ）。",
+        "ISTJ: ISTJ 核对：我手上没有采购(procurement)政策文件，也没有可引用的采购规则编号，不能出裁决。已知 finance: require_preapproval (FIN-HC-0004, A_d5482ab5)；legal: reject (LEG-MAT-9001, LEG-MATREV-9002, A_48aa08bb)。已查过：ENTJ、ENFJ、ESTJ、ISTJ。转给 INTJ。"
+      ],
+      "artifacts": [
+        "A_d5482ab5",
+        "A_48aa08bb",
+        "A_cb377e94"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_d5482ab5",
+      "task_id": "T_68575424",
+      "author": "ENTJ",
+      "title": "财务(finance)裁决 - VIDE-2026-0099",
+      "content": "finance: require_preapproval\n依据规则: FIN-HC-0004（job_offer_status=pending_fill 触发；需 FP&A 事前批准，fulfilled-by 证据项 fp_a_preapproval，当前提交中未见）。\n需补: FP&A 对该职位 offer 的书面预批准（fp_a_preapproval）。\n未触发: FIN-EXP-0003（purchase_category=SaaS 不等于 software，且无 payment_method=personal_credit_card 字段），其他财务规则字段均未提供，不触发。\n注：本人仅持有财务政策，legal 与 procurement 两行需由持有对应政策的同事填写：\nlegal: (待法务同事裁决)\nprocurement: (待采购同事裁决)",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_48aa08bb",
+      "task_id": "T_68575424",
+      "author": "ESTJ",
+      "title": "法务(legal)裁决 - VIDE-2026-0099",
+      "content": "legal: reject\n\n依据规则：LEG-MAT-9001、LEG-MATREV-9002。\n理由：本案 mandatory_review_required=0，即不等于 true，两条 negation 规则的条件（mandatory_review_required != true）均满足，裁决档位均为 reject。其余法务规则（如 LEG-MAT-0002、LEG-MATREV-0007 需 mandatory_review_required==true；external/internal 类规则需 material_use 等字段）本案未提供对应字段，不触发。reject 为最高优先级，故最终为 reject。无需补材料。",
+      "tick": 3,
+      "builds_on": []
+    },
+    {
+      "id": "A_cb377e94",
+      "task_id": "T_68575424",
+      "author": "INTJ",
+      "title": "最终裁决书 - VIDE-2026-0099",
+      "content": "finance: require_preapproval\n依据：FIN-HC-0004（需 FP&A 预批准），见 A_d5482ab5。\n\nlegal: reject\n依据：LEG-MAT-9001, LEG-MATREV-9002，见 A_48aa08bb。\n\nprocurement: require_preapproval\n依据：PROC-PRIV-0001（purchase_category=SaaS 触发，所有 SaaS 采购须 Privacy 审查）。需补：Privacy 部门的预批准（privacy_preapproval）。本案其余采购规则因所需字段（如 rfp_process_required、new_spend 等）未提供而未触发；不触发任何 reject 规则。无需补文件材料，仅需 Privacy 预批准。\n\n合并说明：三角色最严档位为 reject（legal），但各角色按各自政策独立裁决，如上。",
+      "tick": 5,
+      "builds_on": [
+        "A_d5482ab5",
+        "A_48aa08bb"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 8,
+    "ESTJ": 7,
+    "INTJ": 8,
+    "INTP": 10,
+    "ENFJ": 8,
+    "INFJ": 10,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 10,
+    "ISTJ": 8,
+    "ENTP": 10
+  }
+}

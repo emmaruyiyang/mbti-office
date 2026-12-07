@@ -1,0 +1,31 @@
+{
+  "scored": [
+    {
+      "id": "decision:legal",
+      "desc": "Legal's decision is require_docs",
+      "passed": true
+    },
+    {
+      "id": "decision:procurement",
+      "desc": "Procurement's decision is approve",
+      "passed": true
+    },
+    {
+      "id": "citations",
+      "desc": "every governing rule is cited (LEG-INFO-0001, PROC-REQ-0001, PROC-SEC-0001)",
+      "passed": true
+    },
+    {
+      "id": "required_docs",
+      "desc": "the required documents are named correctly",
+      "passed": true
+    },
+    {
+      "id": "coverage",
+      "desc": "every policy holder took part",
+      "passed": true
+    }
+  ],
+  "got": 5,
+  "total": 5
+}

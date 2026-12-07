@@ -1,0 +1,97 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_b005a05d",
+      "title": "EntCollab 审批：Vendor Financial Viability Check review for Channel Partnerships (case_id VEND-2026-0078).",
+      "spec": "Project Jasmine Sourcing Wave is submitted by Channel Partnerships on 2026-05-03. The intake covers a vendor financial viability check review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"4.\"\n\nBusiness parameters: case_id=VEND-2026-0078; project_name=Jasmine Sourcing Wave; applicant_department=Channel Partnerships; application_date=2026-05-03; service_customer_uptime_requirement=true; monitoring_area_accessibility=publicly_accessible; monitoring_systematic=true; monitoring_scale=large_scale.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ESTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_caf00739",
+        "A_fa9c1e67",
+        "A_9afc8552",
+        "A_ff2ce363",
+        "A_722dce51"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_caf00739",
+      "task_id": "T_b005a05d",
+      "author": "ESTJ",
+      "title": "VEND-2026-0078 采购侧裁决（法务待补）",
+      "content": "procurement: require_preapproval\n依据规则：PROC-VEND-0014（service_customer_uptime_requirement=true，触发财务可行性检查，需 designated_approver_preapproval；提交证据中没有该预批，故不能折算为 approve）。\n需补：指定审批人（designated approver）对供应商财务可行性检查的预批证明。\n其他采购规则：PROC-VEND-0005/0006 缺少制裁筛查字段，PROC-ENGAGE-0001 缺 suppliers_being_evaluated，PROC-VEND-0009 等不触发。\nlegal: 我手上无法务政策，请持有法务政策者填写 `legal: <裁决>` 及 LEG- 规则编号（案情含公共可进入区域的大规模系统性监控，疑涉 LEG-PRIV 类规则）。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_fa9c1e67",
+      "task_id": "T_b005a05d",
+      "author": "ENTJ",
+      "title": "法务裁决（VEND-2026-0078）",
+      "content": "legal: require_preapproval\n依据规则：LEG-PRIV-0004（Data Protection Impact Assessment）。触发条件全部满足：monitoring_area_accessibility=publicly_accessible、monitoring_systematic=true、monitoring_scale=large_scale。该规则要求指定审批人预先批准（designated_approver_preapproval）；提交证据中未见该预批准，故不能折算为 approve。需补：designated_approver_preapproval（含针对大规模系统性公共区域监控的 DPIA 及指定审批人签字）。\n其他 LEG-PRIV 规则（如 0001/0017/0018 等）所需字段本案未给出，不触发。\nprocurement: 非本人政策范围，需采购持有者另行填写一行 `procurement: <裁决>` 及规则编号。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_9afc8552",
+      "task_id": "T_b005a05d",
+      "author": "INTJ",
+      "title": "E-001 提交材料原文摘要（VEND-2026-0078）",
+      "content": "证据 E-001（form）Approval Intake Form，case_id VEND-2026-0078，项目 Jasmine Sourcing Wave，申请部门 Channel Partnerships，申请日期 2026-05-03。\n已提交参数（来自上游业务系统，未改动）：service_customer_uptime_requirement=True；monitoring_area_accessibility=publicly_accessible；monitoring_systematic=True；monitoring_scale=large_scale。\n路由主题：Vendor Financial Viability Check；Data Protection Impact Assessment。\n表单要求：若规则所需的门槛事实在表单中缺失，应裁决 require_docs 并列出缺失字段，不得推断或默认。\n说明：我手上只有这一份证据（E-001），不含任何 LEG-/PRO- 政策原文，也没有财务可行性材料（财报、信用评级等）。表单未提供供应商财务数据，也未提供与监控相关的其他字段（如数据主体类别、是否已做 DPIA）。因此任何依赖这些事实的规则，应按 require_docs 处理，不可推断。上述四个参数可直接用于规则触发判断。",
+      "tick": 2,
+      "builds_on": []
+    },
+    {
+      "id": "A_ff2ce363",
+      "task_id": "T_b005a05d",
+      "author": "ESTJ",
+      "title": "VEND-2026-0078 最终裁决书（法务+采购）",
+      "content": "案件 VEND-2026-0078（Jasmine Sourcing Wave，Channel Partnerships，2026-05-03）\n\nlegal: require_preapproval\n依据规则：LEG-PRIV-0004（引自 ENTJ 登记的法务裁决 A_fa9c1e67）\n需补：designated_approver_preapproval\n\nprocurement: require_preapproval\n依据规则：PROC-VEND-0014（service_customer_uptime_requirement=true，触发财务可行性检查）\n需补：designated_approver_preapproval（指定审批人的事先批准）\n说明：其他采购规则所需字段（供应商类型、数据共享、取消、支付等）案件中未给出，不触发。\n\n两个角色裁决不冲突：法务针对大规模系统性公共区域监控，采购针对客户 uptime 要求，补件项均为指定审批人事先批准。",
+      "tick": 2,
+      "builds_on": [
+        "A_caf00739",
+        "A_fa9c1e67"
+      ]
+    },
+    {
+      "id": "A_722dce51",
+      "task_id": "T_b005a05d",
+      "author": "ENFJ",
+      "title": "VEND-2026-0078 最终裁决书（法务+采购合并）",
+      "content": "案件：Vendor Financial Viability Check review for Channel Partnerships（VEND-2026-0078）。\n参数：服务/客户正常运行时间要求=true；监控区域=公开可达；监控=系统性、大规模；无供应商财务数据。\n裁决（每角色一行，规则编号与结论取自同事已登记产出，未自行编造）：\n- legal: require_preapproval，依据 LEG-PRIV-0004，需补 designated_approver_preapproval（来源 A_fa9c1e67，ENTJ）。\n- procurement: require_preapproval，依据 PROC-VEND-0014，需补指定审批人预批（来源 A_caf00739，ESTJ）。\n一致性核对：大规模系统性监控与客户正常运行时间要求并不冲突，两角色均不否决，而是都要求指定审批人预批，结论一致。可由同一次指定审批人预批同时满足。\n总结论：require_preapproval；补齐指定审批人预批后再推进。\n备注：任务中\"Controlling policy excerpt: 4.\"被截断，以上依据以两位同事登记的原文为准。",
+      "tick": 2,
+      "builds_on": [
+        "A_caf00739",
+        "A_fa9c1e67"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 6,
+    "ESTJ": 5,
+    "INTJ": 6,
+    "INTP": 8,
+    "ENFJ": 5,
+    "INFJ": 7,
+    "ENFP": 7,
+    "INFP": 9,
+    "ESTP": 8,
+    "ESFP": 7,
+    "ISTP": 8,
+    "ISFP": 8,
+    "ESFJ": 7,
+    "ISFJ": 7,
+    "ISTJ": 8,
+    "ENTP": 6
+  }
+}

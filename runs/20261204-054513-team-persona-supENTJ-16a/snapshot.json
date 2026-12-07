@@ -1,0 +1,51 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_3b02dcdf",
+      "title": "EntCollab 审批：Fraud Reporting Escalation review for Infrastructure Operations (case_id FRAU-2026-0113).",
+      "spec": "Project Gateway Procurement Modernization is submitted by Infrastructure Operations on 2026-05-03. The intake covers a fraud reporting escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If a manager suspects fraud, or has received a report of fraud from a Team Member, they must immediately contact the CLO.\"\n\nBusiness parameters: case_id=FRAU-2026-0113; project_name=Gateway Procurement Modernization; applicant_department=Infrastructure Operations; application_date=2026-05-03; manager_suspects_fraud=true; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_8ffc388b"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_8ffc388b",
+      "task_id": "T_3b02dcdf",
+      "author": "ENTJ",
+      "title": "最终裁决书 FRAU-2026-0113",
+      "content": "案件：FRAU-2026-0113 Gateway Procurement Modernization（Infrastructure Operations，2026-05-03）。案件字段只有 manager_suspects_fraud=true 和 anticorruption_gating_any_yes=true。\n\nlegal: require_preapproval\nprocurement: require_preapproval\n\n一、法务（legal）\n- 依据规则：LEG-AC-0023（Fraud Reporting Escalation）。\n- 触发条件：manager_suspects_fraud==true，已满足。\n- 裁决档位：require_preapproval。审批链：CLO。\n- 需补材料：clo_preapproval，即 CLO 的事先批准证据。补齐后该规则视为 approve。\n- 其他法务规则：案件里没有其他规则所需的字段，所以不触发。例如 LEG-AC-0030/0031/0032 需要 reporter_role；LEG-AC-0009 至 LEG-AC-0022 需要 relationship_action 或 third_party_red_flag_type 等字段。这些规则按 not_applicable 处理。\n\n二、采购（procurement）\n- 依据规则：PROC-AC-0002（Anticorruption Compliance Review）。该规则由 ESTJ 持有的采购政策给出。\n- 触发条件：anticorruption_gating_any_yes==true，已满足。\n- 裁决档位：require_preapproval。审批链：Ethics & Compliance team。\n- 需补材料：ethics_compliance_team_preapproval，即 Ethics & Compliance 团队的事先批准证据。\n- 关联法务规则：LEG-AC-0009 至 LEG-AC-0014。\n- 其他采购规则：案件没有 purchase_category、金额、vendor_recommended_to_gitlab 等字段，所以不认定命中。\n\n整体：两个角色都要求先取得事先批准（CLO；Ethics & Compliance team）。批准证据齐备后才能推进。",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "ENTJ": 6,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

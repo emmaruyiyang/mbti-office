@@ -1,0 +1,14 @@
+{"seq": 1, "tick": 0, "wall": 1796377807.625, "actor": "ENTJ", "type": "material_given", "chars": 129096}
+{"seq": 2, "tick": 0, "wall": 1796377807.625, "actor": "ESTJ", "type": "material_given", "chars": 60047}
+{"seq": 3, "tick": 0, "wall": 1796377807.625, "actor": "INTJ", "type": "material_given", "chars": 3606}
+{"seq": 4, "tick": 0, "wall": 1796377807.625, "actor": "world", "type": "task_created", "task": "T_fc20278f", "title": "EntCollab approval: Insurance Certificate Distribution review for Corporate Accounting (case_id INSU-2026-0002).", "parent": null}
+{"seq": 5, "tick": 0, "wall": 1796377807.625, "actor": "ENTJ", "type": "entry_assigned", "task": "T_fc20278f", "mode": "swarm"}
+{"seq": 6, "tick": 1, "wall": 1796377807.625, "actor": "world", "type": "tick_start"}
+{"seq": 7, "tick": 1, "wall": 1796377815.996, "actor": "ENTJ", "type": "artifact_posted", "task": "T_fc20278f", "artifact": "A_204c5703", "title": "INSU-2026-0002 法务裁决（legal 部分）", "chars": 411, "builds_on": [], "sources": []}
+{"seq": 8, "tick": 1, "wall": 1796377815.996, "actor": "ENTJ", "type": "transfer", "to": "ESTJ", "note": "任务 T_fc20278f。法务部分已登记：legal: require_docs，依据 LEG-INFO-0001，需补 SFDC Legal case 和 NDA/Subscription 条款证明。请由持有采购政策的人补上 procurement 一行裁决（格式 `procurement: <裁决>`，附规则编号），再发布合并后的最终裁决书并 complete。若你没有采购政策，请转给有的人。案情：保险证书分发，contract_value_usd=0，data_categories=Orange Data，对外披露，数据在 GitLab 系统外处理或存储。"}
+{"seq": 9, "tick": 1, "wall": 1796377820.585, "actor": "ENTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 1558, "tok_cache_read": 52341, "searches": 0}
+{"seq": 10, "tick": 2, "wall": 1796377820.586, "actor": "world", "type": "tick_start"}
+{"seq": 11, "tick": 2, "wall": 1796377829.187, "actor": "ESTJ", "type": "artifact_posted", "task": "T_fc20278f", "artifact": "A_4d56457d", "title": "INSU-2026-0002 最终裁决书（legal + procurement）", "chars": 838, "builds_on": ["A_204c5703"], "sources": ["ENTJ"]}
+{"seq": 12, "tick": 2, "wall": 1796377829.188, "actor": "ESTJ", "type": "task_completed", "task": "T_fc20278f", "note": "已合并 legal 与 procurement 裁决并登记最终裁决书。"}
+{"seq": 13, "tick": 2, "wall": 1796377830.487, "actor": "ESTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 1199, "tok_cache_read": 27122, "searches": 0}
+{"seq": 14, "tick": 2, "wall": 1796377830.487, "actor": "world", "type": "rollout_end"}

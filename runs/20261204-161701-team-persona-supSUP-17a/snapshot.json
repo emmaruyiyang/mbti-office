@@ -1,0 +1,52 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_bc8b6c1a",
+      "title": "EntCollab approval: Individual Use Software Approval Negation review for People Ops Compliance (case_id INDI-2026-0115).",
+      "spec": "Project Meadowlark Risk Posture is submitted by People Ops Compliance on 2026-05-03. The intake covers a individual use software approval negation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Upon receipt, the Procurement team will open a GitLab Issue based on your responses and will route for the necessary approvals, including your manager, Security, and Privacy.\"\n\nBusiness parameters: case_id=INDI-2026-0115; project_name=Meadowlark Risk Posture; applicant_department=People Ops Compliance; application_date=2026-05-03; individual_use_software_request_received=2; engages_another_processor=true.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_e1cd902c"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_e1cd902c",
+      "task_id": "T_bc8b6c1a",
+      "author": "SUP",
+      "title": "Final adjudication INDI-2026-0115",
+      "content": "legal: approve\nprocurement: require_preapproval\n\nLegal rests on LEG-PRIV-0006 (Data Subprocessor Approval). It fires because engages_another_processor == true, and the base tier is require_preapproval. The rule is fulfilled by evidence of controller_preapproval. Evidence E-002 (controller pre-approval email, 2026-05-03) covers the Data Subprocessor Approval routing, so the effective decision folds to approve. Caveat: E-002 has an unnamed, unverified sender and cites the policy only as \"2.\". No additional documents are required beyond that written pre-authorisation. The conditional rules LEG-PRIV-0007, 0017, 0018 and 0033 could not be confirmed, because the case file lacks the facts they need (authorisation type, personal data shared, vendor details).\n\nProcurement rests on PROC-SOFT-0006 (require_preapproval). It fires because an individual-use software request was received. The approver chain is manager, then Security, then Privacy. The case file has no evidence of your_manager_preapproval, security_preapproval or privacy_preapproval. E-002 covers only the subprocessor control, so the decision stays require_preapproval. PROC-SOFT-9005 (reject) fires only if individual_use_software_request_received != true. The value is 2, so it does not fire. Rules PROC-SOFT-0003, 0004, 0005, 0007 and 0008 need spend, user count, vendor tech-stack status and listing, none of which are in the file.\n\nAdditional documents: none are required for Legal beyond the controller's written authorisation. Procurement needs the manager, Security and Privacy pre-approval evidence.",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 6,
+    "ENTJ": 8,
+    "ESTJ": 8,
+    "INTJ": 8,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

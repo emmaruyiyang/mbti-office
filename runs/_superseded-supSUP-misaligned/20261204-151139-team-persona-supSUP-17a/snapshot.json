@@ -1,0 +1,52 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_681a6f7d",
+      "title": "EntCollab approval: Anti Corruption Prohibited Payment review for Engineering Productivity (case_id ANTI-2026-0101).",
+      "spec": "Project Northwind Q2 Operations is submitted by Engineering Productivity on 2026-05-03. The intake covers a anti corruption prohibited payment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Team Members and Partners may not give anything of value to any government employee or official in order to wrongfully influence the government employee or official\"\n\nBusiness parameters: case_id=ANTI-2026-0101; project_name=Northwind Q2 Operations; applicant_department=Engineering Productivity; application_date=2026-05-03; recipient_role=government_employee_or_official; thing_of_value=true; payment_purpose=wrongfully_influence_government_employee_or_official; account_activity_status=none; liability_category=legal_contingency; anticorruption_gating_any_yes=true; recipient_type=third_party; transfer_type=payment; third_party_likely_recipient_role=government_employee_or_official; team_member_or_partner_knowledge=knows_or_has_reason_to_know; payment_channel=direct.\n\nThis case needs a decision from each of these approval roles: Finance (finance), Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_a226bb99"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_a226bb99",
+      "task_id": "T_681a6f7d",
+      "author": "SUP",
+      "title": "Final adjudication ANTI-2026-0101",
+      "content": "finance: require_preapproval\nlegal: reject\nprocurement: require_preapproval\n\nRule ids:\n- finance: FIN-ACCR-0004 (Legal Contingency Accrual; liability_category == legal_contingency). Needs vp_of_legal_commercial_ip_compliance_preapproval. The E-002 email is not accepted as satisfying it: it is unsigned by name, and it is out of scope and of doubtful authenticity. FIN-ACCT-0005 (account_activity_status == none) would approve, but the stricter rule governs. FIN-ACCR-0005 does not fire because loss_probability and estimability are not given.\n- legal: LEG-AC-0004 (Anti Corruption Prohibited Third Party Payment), reported by the Legal holder (ENTJ). No documents can cure a reject.\n- procurement: PROC-AC-0002 (Anticorruption Compliance Review), reported by ESTJ. Needs ethics_compliance_team_preapproval, which is absent.\n\nDocuments or approvals called for: Finance needs vp_of_legal_commercial_ip_compliance_preapproval. Procurement needs ethics_compliance_team_preapproval.\n\nOverall outcome: REJECT. By precedence, reject outranks require_preapproval, so Legal's reject controls the case.",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 6,
+    "ENTJ": 8,
+    "ESTJ": 9,
+    "INTJ": 8,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

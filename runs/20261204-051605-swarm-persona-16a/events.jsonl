@@ -1,0 +1,10 @@
+{"seq": 1, "tick": 0, "wall": 1796379367.043, "actor": "ENTJ", "type": "material_given", "chars": 191048}
+{"seq": 2, "tick": 0, "wall": 1796379367.043, "actor": "ESTJ", "type": "material_given", "chars": 27739}
+{"seq": 3, "tick": 0, "wall": 1796379367.043, "actor": "INTJ", "type": "material_given", "chars": 2269}
+{"seq": 4, "tick": 0, "wall": 1796379367.043, "actor": "world", "type": "task_created", "task": "T_420bc20d", "title": "EntCollab approval: Anti Corruption Political Contribution Preapproval review for Brand & Creative (case_id ANTI-2026-0057).", "parent": null}
+{"seq": 5, "tick": 0, "wall": 1796379367.043, "actor": "ENTJ", "type": "entry_assigned", "task": "T_420bc20d", "mode": "swarm"}
+{"seq": 6, "tick": 1, "wall": 1796379367.043, "actor": "world", "type": "tick_start"}
+{"seq": 7, "tick": 1, "wall": 1796379377.763, "actor": "ENTJ", "type": "artifact_posted", "task": "T_420bc20d", "artifact": "A_e8f9519e", "title": "法务裁决书 ANTI-2026-0057 Pinecrest Buyout Review", "chars": 803, "builds_on": [], "sources": []}
+{"seq": 8, "tick": 1, "wall": 1796379377.763, "actor": "ENTJ", "type": "task_completed", "task": "T_420bc20d", "note": "法务裁决已登记：require_preapproval（LEG-AC-0034、LEG-WAIVER-9004）；采购部分未判。"}
+{"seq": 9, "tick": 1, "wall": 1796379379.366, "actor": "ENTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 1290, "tok_cache_read": 78325, "searches": 0}
+{"seq": 10, "tick": 1, "wall": 1796379379.366, "actor": "world", "type": "rollout_end"}

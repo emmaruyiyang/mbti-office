@@ -1,0 +1,52 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_dc610fef",
+      "title": "EntCollab approval: Procurement Intake review for Engineering Productivity (case_id CASE-2026-0088).",
+      "spec": "Project Riverbend Marketing Reset is submitted by Engineering Productivity on 2026-05-03. The intake covers a procurement intake review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Submit a Zip Request for\n\n1.\"\n\nBusiness parameters: case_id=CASE-2026-0088; project_name=Riverbend Marketing Reset; applicant_department=Engineering Productivity; application_date=2026-05-03; contract_value_usd=0; request_type=contract_review; material_topic=executive_organizational_changes; monitoring_area_accessibility=publicly_accessible; monitoring_systematic=true; monitoring_scale=large_scale; requestor_type=law_enforcement; preservation_extension_request_count=1.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_1652e3e8"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_1652e3e8",
+      "task_id": "T_dc610fef",
+      "author": "SUP",
+      "title": "Final adjudication CASE-2026-0088",
+      "content": "legal: require_preapproval\nprocurement: require_preapproval\n\nRule ids (as reported verbatim by the policy holders):\n- legal: LEG-PRIV-0004 (primary: DPIA for public-area, systematic, large-scale monitoring). Also firing: LEG-EXTMAT-0005 (topic executive_organizational_changes), both require designated_approver_preapproval. LEG-PRIV-0030 (law enforcement preservation extension, count=1) resolves to approve but is outweighed by the stricter rules. No reject rule fires. (Source: ENTJ, Legal holder.)\n- procurement: PROC-ZIP-0005 (Procurement Intake; contract_value_usd==0 and request_type==contract_review) requires designated_approver_preapproval. (Source: ESTJ, Procurement holder.)\n\nAdditional documents: none required. A named designated-approver pre-approval is needed. The attached pre-approval email E-002 is unverified: the approver is unnamed, it has no signature or RACI reference, and it does not cover the law-enforcement, monitoring or preservation topics. Once a valid pre-approval is supplied, the decisions fold to approve.\nNote: PROC-AGREE-0001 (Legal and Security pre-approval) applies only if the document is from a vendor and a signature is requested. The brief does not say, so it was not applied.",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 6,
+    "ENTJ": 9,
+    "ESTJ": 8,
+    "INTJ": 8,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

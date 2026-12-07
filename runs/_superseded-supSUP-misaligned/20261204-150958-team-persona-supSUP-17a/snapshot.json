@@ -1,0 +1,54 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_9eb0f67c",
+      "title": "EntCollab approval: Anti Corruption Prohibited Third Party Payment review for Corporate Accounting (case_id ANTI-2026-0096).",
+      "spec": "Project Lakeshore Channel Renewal is submitted by Corporate Accounting on 2026-05-03. The intake covers a anti corruption prohibited third party payment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"payments or gifts to third parties where Team Members and Partners know or have reason to know that at least a portion of the payments or gifts is likely to be offered by the third party to a government employee or official for an improper \"\n\nBusiness parameters: case_id=ANTI-2026-0096; project_name=Lakeshore Channel Renewal; applicant_department=Corporate Accounting; application_date=2026-05-03; transfer_type=payment; recipient_type=third_party; third_party_likely_recipient_role=government_employee_or_official; payment_purpose=improper_purpose; team_member_or_partner_knowledge=knows_or_has_reason_to_know; anticorruption_gating_any_yes=true; thing_of_value=true; recipient_role=government_employee_or_official_other; company_resource_type=funds; payment_channel=direct.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [
+        "SUP: Legal review: all 5 conditions of LEG-AC-0004 match (payment, third_party, likely gov official recipient, improper purpose, knows/has reason to know) -> reject. Other rules (AC-0002/0003/0034) don't fully match. Awaiting procurement role decision from its policy holder."
+      ],
+      "artifacts": [
+        "A_f92e7230"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_f92e7230",
+      "task_id": "T_9eb0f67c",
+      "author": "SUP",
+      "title": "Final adjudication ANTI-2026-0096 Lakeshore Channel Renewal",
+      "content": "legal: reject\nprocurement: require_preapproval\n\nLegal basis: LEG-AC-0004. All 5 conditions match: transfer_type=payment, recipient_type=third_party, third_party_likely_recipient_role=government_employee_or_official, payment_purpose=improper_purpose, team_member_or_partner_knowledge=knows_or_has_reason_to_know. LEG-AC-0002 and LEG-AC-0003 do not fully match the intake fields, but they point the same way. Reject is the strictest tier and takes precedence.\n\nProcurement basis: PROC-AC-0002 (Anticorruption Compliance Review), as reported by ENTJ, who holds the procurement policy. The intake field anticorruption_gating_any_yes=true fires the rule. The required approver is the Ethics & Compliance team. The rule would fold to approve only with the evidence ethics_compliance_team_preapproval, and none was provided. No additional documents are requested.\n\nOverall: the payment must not proceed, because Legal rejects it. Procurement's preapproval requirement does not change that.",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 5,
+    "ENTJ": 9,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

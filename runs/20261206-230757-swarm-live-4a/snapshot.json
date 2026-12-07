@@ -1,0 +1,39 @@
+{
+  "tick": 1,
+  "tasks": [
+    {
+      "id": "T_d9b7951f",
+      "title": "Write a one-page launch memo for a campus AI study-buddy app: who it is for, the three thi",
+      "spec": "Write a one-page launch memo for a campus AI study-buddy app: who it is for, the three things it does on day one, and the single metric that tells us it worked.\n\nWork on this together. Split it up if that helps, hand pieces to whoever fits, and talk to each other when you need something you do not have.\nWhen the answer is ready, register it under this task with post_artifact, then mark the task complete.",
+      "parent": null,
+      "status": "done",
+      "holder": "INTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "INTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_66c63b50"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_66c63b50",
+      "task_id": "T_d9b7951f",
+      "author": "INTJ",
+      "title": "Launch Memo: Campus AI Study-Buddy App",
+      "content": "LAUNCH MEMO: Campus AI Study-Buddy (working name: \"Buddy\")\n\nPURPOSE\nWe are launching Buddy to help students learn course material faster and with less stress, by turning their own notes, slides and readings into active study sessions. This memo defines the audience, the day-one scope, and the one number that tells us whether it worked.\n\nWHO IT IS FOR\nPrimary: first- and second-year undergraduates in large, exam-heavy gateway courses (intro biology, chemistry, economics, calculus, psychology). They have too much material, little experience studying effectively, and no easy access to office hours or tutors. Launch on one or two campuses, starting with a cohort of roughly 500 students in 3-4 courses, 4-5 weeks before midterms.\nNot for (at launch): graduate students, instructors, or anyone wanting the app to write their assignments. Buddy teaches; it does not do the work for them.\n\nWHAT IT DOES ON DAY ONE (three things only)\n1. Ask-your-materials Q&A: students upload notes, slides or PDFs and ask questions. Answers are grounded in that material and cite the page or slide, and say so when the material does not cover the question.\n2. Practice quizzes and flashcards: Buddy generates questions from the uploaded material, adapts to what the student gets wrong, and resurfaces weak topics using spaced repetition.\n3. Exam-countdown study plan: given an exam date, Buddy builds a day-by-day plan from the student's topics and tracks completion with short daily nudges.\nExplicitly out of scope for day one: essay writing, group features, LMS integrations, voice, social feeds.\n\nTHE SINGLE METRIC\nWeekly active learners completing practice: the percentage of onboarded students who finish at least two practice sessions (quiz or flashcard set of 10+ questions) per week in each of the three weeks before their exam.\nWhy this one: it measures repeated use of the behavior that research shows improves learning (retrieval practice), not curiosity downloads or chat volume. Target: 35% of onboarded students at the 3-week mark. Below 20% we rethink the product; above 50% we expand to more courses.\nGuardrail (monitored, not the headline): students' self-reported confidence and, where volunteers share them, exam scores versus non-users.\n\nKEY RISKS\n- Wrong or hallucinated answers erode trust: mitigate with source-grounding, citations, and an easy \"report an error\" button.\n- Academic-integrity concerns: position as study support, share policy with faculty before launch.\n- Novelty drop-off after week one: daily plan nudges and exam-date framing address this.\n- Privacy of uploaded notes: no training on user data; clear, plain-language policy.\n\nNEXT STEPS\nRecruit pilot courses and faculty sponsors; build the three features; run a 2-week beta with ~50 students; launch to the full cohort ahead of midterms; review the metric weekly.\n",
+      "tick": 1,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "INTJ": 8,
+    "ENTJ": 10,
+    "ENFP": 10,
+    "ISTP": 10
+  }
+}

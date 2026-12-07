@@ -1,0 +1,94 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_11cfece8",
+      "title": "EntCollab 审批：Accrued Liability Recording review for Sourcing & Procurement (case_id ACCR-2026-0065).",
+      "spec": "Project Indigo Cloud Migration is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a accrued liability recording review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"We require that all expenses be recorded where expense exceeds $5K USD or above, in the period the expense was incurred.\"\n\nBusiness parameters: case_id=ACCR-2026-0065; project_name=Indigo Cloud Migration; applicant_department=Sourcing & Procurement; application_date=2026-05-03; expense_amount_usd=5000; confidential_information_exchange=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_99a75267",
+        "A_ed73ea35",
+        "A_84cace0f",
+        "A_e54e40a9",
+        "A_93bde0cc"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_99a75267",
+      "task_id": "T_11cfece8",
+      "author": "ESTJ",
+      "title": "法务裁决（legal）— ACCR-2026-0065",
+      "content": "legal: require_preapproval\n依据规则：LEG-NDA-0007（confidential_information_exchange==true 触发，要求预先批准；满足项 designated_approver_preapproval）。\n需补材料：提交中没有 designated_approver_preapproval（指定审批人的事先批准）证据，需补齐。补齐后该规则按政策折算为 approve。\n其他规则说明：本案其余字段（document_type、recipient_type、counterparty 等）均未提供，LEG-SIGN-0001、LEG-CONTR-0001/0002、LEG-NDA-0001/0002/0003/0004/0005/0006、LEG-CNTRCT-0001、LEG-CONT-0001 均未触发。\nfinance: 不归法务裁决，请持有财务政策的同事另行给出，格式 `finance: <裁决>` 并附规则编号。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_ed73ea35",
+      "task_id": "T_11cfece8",
+      "author": "ENTJ",
+      "title": "ACCR-2026-0065 财务裁决（法务行待补）",
+      "content": "finance: require_docs\n依据规则：FIN-ACCR-0001（expense_amount_usd=5000 >= 5000 阈值，触发；必须在费用发生期间入账）。\n需补材料：accrued_liability_recording（该笔费用在发生期间已入账的应计负债记录证据）。提交中目前没有该证据，故不能 approve。\n其他财务规则（FIN-ACCR-0002~0005、FIN-ACCT、FIN-COA、FIN-AR）的触发字段在本案均未出现，不适用。\nlegal: 我没有法务政策，此行请持有法务政策的同事按其规则补充（格式 `legal: <裁决>` 并附规则编号）。本案 confidential_information_exchange=true，可能是法务规则的触发点。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_84cace0f",
+      "task_id": "T_11cfece8",
+      "author": "ENTJ",
+      "title": "ACCR-2026-0065 最终裁决书（finance + legal）",
+      "content": "finance: require_docs\n依据规则：FIN-ACCR-0001（expense_amount_usd=5000 >= 5000，阈值为“>=”，边界成立，规则触发）。无其他财务规则触发。\n需补材料：accrued_liability_recording（证明该费用已在发生期间入账的应计负债记录）。补齐后该规则可视为 approve。\n\nlegal: require_preapproval\n依据规则：LEG-NDA-0007（confidential_information_exchange=true 触发；采用 ESTJ 登记的法务裁决 A_99a75267）。\n需补材料：designated_approver_preapproval（指定审批人的事先批准）。\n\n说明：财务行基于本人持有的财务政策；法务行引用 ESTJ 的产出，本人未见法务原文。",
+      "tick": 2,
+      "builds_on": [
+        "A_ed73ea35",
+        "A_99a75267"
+      ]
+    },
+    {
+      "id": "A_e54e40a9",
+      "task_id": "T_11cfece8",
+      "author": "INTP",
+      "title": "边界条件说明：5000 USD 与「exceeds $5K … or above」的逻辑问题",
+      "content": "说明：我没有政策原文，以下只基于各同事转述的措辞，不引用任何规则编号。\n1. \"exceeds $5K\" 是严格大于（>5000）；\"$5K or above\" 是大于等于（≥5000）。两者在 5000 整数处结论相反。本案 expense_amount_usd=5000 正好落在这一点。\n2. 所以裁决书不能只写\"超过阈值\"。必须引用原文的完整句子和规则编号，再说明采用哪种读法。\n3. 如果原文真的同时含有这两种说法，处理办法有两种：a) 按更具体或更保守的条款处理，也就是按 ≥ 处理，要求入账；b) 在裁决里明确标注\"边界歧义，建议政策负责人澄清\"。无论选哪种，都要写出理由，不能默认。\n4. confidential_information_exchange=true 与金额阈值是独立条件。即使金额判定为不触发，法务侧的 NDA 要求也不会因此消失。裁决书应把两个条件分开写。\n5. 核对清单：规则编号是否原样引用；\"≥\"还是\">\"的读法是否写明；NDA 条款是否单独成行；ENTJ 的财务裁决（A_ed73ea35）与 ESTJ 的法务裁决（A_99a75267）对边界的读法是否一致。",
+      "tick": 2,
+      "builds_on": []
+    },
+    {
+      "id": "A_93bde0cc",
+      "task_id": "T_11cfece8",
+      "author": "INTJ",
+      "title": "E-001 提交材料原文要点（ACCR-2026-0065）",
+      "content": "证据项 E-001（form，Approval Intake Form）。案号 ACCR-2026-0065；项目 Indigo Cloud Migration；申请部门 Sourcing & Procurement；申请日期 2026-05-03。\n提交参数（来自上游业务系统，未被改动）：expense_amount_usd=5000；confidential_information_exchange=True。\n路由主题：1) Accrued Liability Recording；2) Nda Execution。共2条并行审查轨道。\n表单明确要求：各专家按政策条文和被触发的规则裁决；若规则所需的关键事实在 intake 中缺失，应判 require_docs 并列出缺失字段，不得推断或默认取值。\n注意：本材料只有 E-001 一份证据，里面没有任何政策规则编号或条文；没有合同、NDA 文本、对方名称、是否已签 NDA、服务是否已收到、记账期间等信息。规则编号请以持有政策文件者的原文为准。边界提示：金额恰为 5000，需按原文判断阈值是“超过”还是“达到及以上”。若 NDA 规则要求提供已签 NDA 或其执行状态，而表单未给出，应判 require_docs，不要假定已签。",
+      "tick": 2,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "ENTJ": 5,
+    "ESTJ": 6,
+    "INTJ": 6,
+    "INTP": 7,
+    "ENFJ": 7,
+    "INFJ": 8,
+    "ENFP": 8,
+    "INFP": 8,
+    "ESTP": 7,
+    "ESFP": 8,
+    "ISTP": 8,
+    "ISFP": 8,
+    "ESFJ": 7,
+    "ISFJ": 7,
+    "ISTJ": 8,
+    "ENTP": 8
+  }
+}

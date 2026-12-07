@@ -1,0 +1,39 @@
+{
+  "tick": 1,
+  "tasks": [
+    {
+      "id": "T_c3d010cf",
+      "title": "Design a 3-month onboarding plan for a new engineer joining a 10-person backend team. Cove",
+      "spec": "Design a 3-month onboarding plan for a new engineer joining a 10-person backend team. Cover week-by-week milestones, who they should meet, and how we would know it is working.\n\nWork on this together. Split it up if that helps, hand pieces to whoever fits, and talk to each other when you need something you do not have.\nWhen the answer is ready, register it under this task with post_artifact, then mark the task complete.",
+      "parent": null,
+      "status": "done",
+      "holder": "INTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "INTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_1adaaa59"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_1adaaa59",
+      "task_id": "T_c3d010cf",
+      "author": "INTJ",
+      "title": "3-Month Onboarding Plan: New Backend Engineer (10-person team)",
+      "content": "PRINCIPLES\n- First PR merged in week 1; first production change by week 3; owning a small feature by week 8-12.\n- One named onboarding buddy (peer, not manager) + manager 1:1 weekly. Written checklist, so nothing depends on memory.\n- Pre-boarding (before day 1): laptop, accounts, repo access, calendar invites, a \"starter\" ticket picked, buddy assigned.\n\nPHASE 1 - ORIENT (Weeks 1-4): learn the system, ship small\nWk1: Day 1 welcome, team intro, buddy walk-through, dev environment running locally by end of day 2. Read architecture overview + README/runbooks. Pair with buddy on a tiny fix; merge first PR (typo/docs/test) by Fri. Milestone: env works, first PR merged.\nWk2: Trace one request end-to-end (API -> service -> DB -> queue). Learn CI/CD, branching, code-review norms. Take a small, well-scoped bug ticket. Shadow on-call handoff/standup. Milestone: bug fix PR reviewed and merged.\nWk3: Deploy own change to production with buddy watching. Learn logging, metrics, dashboards, alerting. Write a short \"what confused me\" doc, then fix the onboarding docs (improves the process for the next hire). Milestone: first production deploy.\nWk4: Second small ticket independently. 30-day review with manager: expectations, feedback both ways. Milestone: 3+ merged PRs; can explain the system's main components in a 15 min whiteboard.\n\nPHASE 2 - CONTRIBUTE (Weeks 5-8): own small pieces\nWk5-6: Take a medium ticket (1-3 days) in a core service; write a short design note before coding; get review from a senior. Join incident review / postmortems. Start shadow on-call (no pager duty).\nWk7: Review other people's PRs (at least 2/week). Pair on a cross-team dependency (e.g. with frontend/data/infra). \nWk8: Pick up a feature slice (about 1 week of work), run it from design to release with limited help. 60-day check-in. Milestone: feature slice shipped; reviews given; shadow on-call completed.\n\nPHASE 3 - OWN (Weeks 9-12): independence\nWk9-10: Lead a small feature end-to-end incl. tests, monitoring, rollout plan. Present a 10 min tech talk/demo at team meeting. Reverse-shadow on-call (primary with senior backup).\nWk11: Contribute to sprint planning and estimation; propose one improvement (tooling, reliability, tech debt) with a short proposal.\nWk12: 90-day review: goals for next quarter, growth areas, onboarding retro. Milestone: owns a component/area, on the on-call rotation roster (or date set).\n\nWHO TO MEET (schedule by end of week noted)\n- Wk1: manager (1:1 weekly thereafter), onboarding buddy (daily check-in wk1, then 2x/week), whole team (short intros), tech lead/architect.\n- Wk2: product manager/owner for the team's area; QA/test lead; SRE/DevOps/infra contact.\n- Wk3-4: frontend/mobile counterparts consuming our APIs; data/analytics; security contact; support/customer success (hear real user pain).\n- Wk5-8: engineers on neighboring backend teams; a skip-level/engineering director coffee; someone who recently joined (for peer perspective).\n- Wk9-12: a mentor outside the team (optional); stakeholders of the feature they own.\n\nHOW WE KNOW IT IS WORKING\nQuantitative:\n- Env set up by day 2; first PR merged by day 5; first prod deploy by end wk3.\n- PR count/throughput ramp (approx 3 by wk4, steady weekly by wk8); review turnaround and number of review comment rounds trending down.\n- Reviews given: 2+/week from wk7.\n- On-call readiness by wk12 (shadow and reverse-shadow completed).\nQualitative:\n- Pulse survey at weeks 2, 6, 12 (clarity of role, feeling supported, access to info; 1-5 scale, target >=4).\n- Manager and buddy assessment at 30/60/90 against written expectations; new hire self-assessment.\n- Can explain architecture and make a change in an unfamiliar area without hand-holding.\n- Buddy time declines from daily to ad hoc by wk8.\nProcess health:\n- Number of onboarding doc fixes the new hire made (should be >=3); blockers logged and resolved within 1 day.\n- Retention and 90-day retro: what slowed them down; update plan for the next hire.\nRed flags: no merged PR by wk2, repeated blockers on access/environment, silence in standups, no relationships beyond buddy by wk4 -> manager intervenes early (extra pairing, narrower tickets, clarify expectations).",
+      "tick": 1,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "INTJ": 8,
+    "ENTJ": 10,
+    "ENFP": 10,
+    "ISTP": 10
+  }
+}

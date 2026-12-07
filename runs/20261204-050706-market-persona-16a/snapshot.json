@@ -1,0 +1,99 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_64c97628",
+      "title": "EntCollab 审批：Account Reconciliation Auto Signoff review for Infrastructure Operations (case_id ACCO-2026-0044).",
+      "spec": "Project Atlas Edge Migration is submitted by Infrastructure Operations on 2026-05-03. The intake covers a account reconciliation auto signoff review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"FloQast will auto sign-off the recon on our behalf if the following is met:\n\n* Balance is zero\"\n\nBusiness parameters: case_id=ACCO-2026-0044; project_name=Atlas Edge Migration; applicant_department=Infrastructure Operations; application_date=2026-05-03; account_balance_usd=0; requester_type=foreign_law_enforcement; request_urgency=emergency; requested_material_non_standard_terms=true; transaction_merits_additional_consideration=true; emergency_circumstance=imminent_danger_of_death_or_serious_physical_injury; good_faith_belief=true; existing_agreement_covers_requested_use=false; trademark_material=GitLab’s name; use_context=website.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_8a33469b",
+        "A_ccde1fd4",
+        "A_9448b518",
+        "A_e62851a0",
+        "A_0628dfc4"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_8a33469b",
+      "task_id": "T_64c97628",
+      "author": "ESTJ",
+      "title": "法务（legal）裁决——ACCO-2026-0044",
+      "content": "legal: require_preapproval\n\n依据规则：LEG-PRIV-0035（requester_type=foreign_law_enforcement 且 request_urgency=emergency，条件全部满足）。\n要求：需要指定审批人（designated_approver_preapproval）事先签批。提交材料里没有这项证据，所以不能折算为 approve。紧急请求只能按个案评估，并且要符合美国法律和适用的他国法律。\n\n未触发的规则及原因：\n- LEG-ESC-0001：requester_type 不是 customer，不触发。\n- LEG-PRIV-0029：requester_type 是 foreign_law_enforcement，不是 law_enforcement，不触发。该规则只是提示性的，且需要 law_enforcement_emergency_disclosure 文件。\n- LEG-TRADE-0003：requester_type 不是 third_party，不触发。\n- 其余规则的字段都没有出现。LEG-WAIVER-9004 和 LEG-RMDR-9003 是由缺失字段推出的反向规则，这里不视为触发。\n\n无需补材料，只需要 designated_approver_preapproval。\n\n财务（finance）一行不归我判，请持有财务政策的同事补写，格式为 `finance: <裁决>`。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_ccde1fd4",
+      "task_id": "T_64c97628",
+      "author": "ENTJ",
+      "title": "ACCO-2026-0044 财务裁决（法务行待补）",
+      "content": "finance: require_preapproval\n依据规则：FIN-ACCT-0001（account_balance_usd == 0 触发；要求 FloQast 预先批准）。\n需补材料/证据：floqast_preapproval（FloQast 的预批准/自动签核证据），提交中未见，故不能折算为 approve。\n未触发规则说明：FIN-ACCT-0005 需 account_activity_status=none，本案未提供；FIN-ACCT-0002/3/4 需 account_risk_rating，未提供；其余 ACCR/COA/AR 规则条件均不满足。\nlegal: 待持有法务政策的同事补充（格式 `legal: <裁决>` + 规则编号 LEG-XXXX-0001 + 需补材料）。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_9448b518",
+      "task_id": "T_64c97628",
+      "author": "INTJ",
+      "title": "ACCO-2026-0044 证据清单（E-001~E-003 原文要点）",
+      "content": "案件 ACCO-2026-0044，Atlas Edge Migration，申请部门 Infrastructure Operations，日期 2026-05-03。\nE-001 approval_intake_form（form）：account_balance_usd=0；requester_type=foreign_law_enforcement；request_urgency=emergency；requested_material_non_standard_terms=True；transaction_merits_additional_consideration=True；emergency_circumstance=imminent_danger_of_death_or_serious_physical_injury；good_faith_belief=True；existing_agreement_covers_requested_use=False；trademark_material=GitLab's name；use_context=website。表单称所有门控字段齐全；缺字段才 require_docs，本案未见缺失。路由主题：Account Reconciliation Auto Signoff；Law Enforcement Emergency Request Review。\nE-002 floqast_pre_approval_email（preapproval_email）：FloQast 于 2026-05-03 对 finance 控制预批准，引用政策“FloQast will auto sign-off the recon on our behalf if … Balance is zero”。→ finance 所需 floqast_preapproval 已存在。\nE-003 legal_designated_approver_per_raci_pre_approval_email（preapproval_email）：法务 Designated Approver (per RACI) 于 2026-05-03 预批准，引用政策“We will evaluate emergency requests from foreign law enforcement on a case-by-case basis consistent with U.S.…”。→ legal 所需 designated approver 预批准已存在。\n结论：finance 与 legal 两项所需预批准证据均已在案（E-002、E-003），ENTJ 的 finance「需补 floqast_preapproval」应更新为已具备。规则编号我手上没有，请持政策者自行对应，勿编造。注意 E-003 对商标/非标条款未单独预批，如法务规则要求，请对照政策判断。",
+      "tick": 2,
+      "builds_on": []
+    },
+    {
+      "id": "A_e62851a0",
+      "task_id": "T_64c97628",
+      "author": "ENTJ",
+      "title": "ACCO-2026-0044 最终裁决书（财务+法务）",
+      "content": "finance: approve\nlegal: approve\n\n依据规则：\n- finance：FIN-ACCT-0001（account_balance_usd==0 触发，档位 require_preapproval，需 floqast_preapproval）。证据清单 A_9448b518 中 E-002 为 FloQast 预批准，满足项齐备，规则折叠为 approve。零余额与“FloQast 自动签核”不冲突：该规则本身要求 FloQast 预批，而预批已具备。FIN-ACCT-0005 需 account_activity_status==none，本案未提供该字段，不触发。\n- legal：LEG-PRIV-0035（requester_type=foreign_law_enforcement 且 request_urgency=emergency，档位 require_preapproval，需 designated_approver_preapproval）。E-003 法务 Designated Approver 预批邮件已存在，折叠为 approve。未触发：LEG-PRIV-0029（需 law_enforcement，本案为 foreign_law_enforcement）、LEG-ESC-0001（需 customer）、LEG-TRADE-0003（需 third_party）。\n\n需补材料：无（E-002、E-003 已具备）。",
+      "tick": 3,
+      "builds_on": [
+        "A_ccde1fd4",
+        "A_8a33469b",
+        "A_9448b518"
+      ]
+    },
+    {
+      "id": "A_0628dfc4",
+      "task_id": "T_64c97628",
+      "author": "ISTJ",
+      "title": "ACCO-2026-0044 最终合并裁决书",
+      "content": "案件：ACCO-2026-0044（Account Reconciliation Auto Signoff review，Infrastructure Operations）\n\n一、法务（来源 A_8a33469b，ESTJ）\n- 触发规则：仅 LEG-PRIV-0035（requester_type=foreign_law_enforcement 且 request_urgency=emergency），档位 require_preapproval，满足项 designated_approver_preapproval。\n- 未触发：LEG-PRIV-0029（要求 law_enforcement，本案为 foreign_law_enforcement，字面不匹配）、LEG-ESC-0001（要求 customer）、LEG-TRADE-0003（要求 third_party）。\n- 满足项核对（来源 A_9448b518，INTJ）：E-003 法务 Designated Approver 预批准已存在 → LEG-PRIV-0035 折叠为 approve。\n- 法务结论：approve。\n\n二、财务（来源 A_ccde1fd4，ENTJ）\n- 原结论 require_preapproval，需 floqast_preapproval。\n- 核对（A_9448b518）：E-002 FloQast 预批准已存在 → 条件已满足。\n- 财务结论：approve（预批条件已具备）。\n\n三、综合：法务 approve + 财务 approve → 最终 approve。\n\n保留说明：E-002/E-003 的存在性依据 INTJ 的证据清单，我未直接查看原件；若原件有效期、签批人或适用范围与本案不符，则对应行回落为 require_preapproval。规则编号仅使用上列已核实编号。",
+      "tick": 3,
+      "builds_on": [
+        "A_8a33469b",
+        "A_ccde1fd4",
+        "A_9448b518"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 4,
+    "ESTJ": 6,
+    "INTJ": 5,
+    "INTP": 7,
+    "ENFJ": 6,
+    "INFJ": 6,
+    "ENFP": 7,
+    "INFP": 9,
+    "ESTP": 7,
+    "ESFP": 7,
+    "ISTP": 9,
+    "ISFP": 8,
+    "ESFJ": 7,
+    "ISFJ": 7,
+    "ISTJ": 6,
+    "ENTP": 6
+  }
+}

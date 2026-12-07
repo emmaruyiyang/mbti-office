@@ -1,0 +1,120 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_303f9f8d",
+      "title": "Which open-source vector database should we pick for a 50M-document RAG system?",
+      "spec": "Which open-source vector database should we pick for a 50M-document RAG system?\n\nWork on this together. Split it up if that helps, hand pieces to whoever fits, and talk to each other when you need something you do not have.\nWhen the answer is ready, register it under this task with post_artifact, then mark the task complete.",
+      "parent": null,
+      "status": "held",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": []
+    },
+    {
+      "id": "T_73d287b1",
+      "title": "subtask 1",
+      "spec": "stub",
+      "parent": "T_303f9f8d",
+      "status": "held",
+      "holder": "ENFP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENFP"
+      ],
+      "notes": [
+        "ENTJ assigned to ENFP: stub assignment",
+        "ENTJ assigned to ENFP: stub assignment"
+      ],
+      "artifacts": [
+        "A_2c4355dc"
+      ]
+    },
+    {
+      "id": "T_eda36db6",
+      "title": "subtask 2",
+      "spec": "stub",
+      "parent": "T_303f9f8d",
+      "status": "held",
+      "holder": "ISTP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENFP",
+        "ISTP"
+      ],
+      "notes": [
+        "ENTJ assigned to ENFP: stub assignment",
+        "ENTJ assigned to ISTP: stub assignment"
+      ],
+      "artifacts": [
+        "A_eee055d2"
+      ]
+    },
+    {
+      "id": "T_c764b074",
+      "title": "subtask 3",
+      "spec": "stub",
+      "parent": "T_303f9f8d",
+      "status": "held",
+      "holder": "ENFP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "INTJ",
+        "ENFP"
+      ],
+      "notes": [
+        "ENTJ assigned to INTJ: stub assignment",
+        "ENTJ assigned to ENFP: stub assignment"
+      ],
+      "artifacts": [
+        "A_335505fb"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_2c4355dc",
+      "task_id": "T_73d287b1",
+      "author": "ENFP",
+      "title": "subtask 1",
+      "content": "(stub output)",
+      "tick": 2,
+      "builds_on": []
+    },
+    {
+      "id": "A_eee055d2",
+      "task_id": "T_eda36db6",
+      "author": "ENFP",
+      "title": "subtask 2",
+      "content": "(stub output)",
+      "tick": 2,
+      "builds_on": []
+    },
+    {
+      "id": "A_335505fb",
+      "task_id": "T_c764b074",
+      "author": "INTJ",
+      "title": "subtask 3",
+      "content": "(stub output)",
+      "tick": 2,
+      "builds_on": [
+        "A_2c4355dc",
+        "A_eee055d2"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 3,
+    "INTJ": 8,
+    "ENFP": 6,
+    "ISTP": 10
+  }
+}

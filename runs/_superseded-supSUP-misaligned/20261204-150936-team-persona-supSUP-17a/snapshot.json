@@ -1,0 +1,52 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_285631e5",
+      "title": "EntCollab approval: Charitable Contribution Payment review for Procurement Operations (case_id CHAR-2026-0093).",
+      "spec": "Project Atlas Edge Migration is submitted by Procurement Operations on 2026-05-03. The intake covers a charitable contribution payment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"if the donation is >$5,000, we will need to set the recipient up in Coupa and follow the PO process in order to issue payment.\"\n\nBusiness parameters: case_id=CHAR-2026-0093; project_name=Atlas Edge Migration; applicant_department=Procurement Operations; application_date=2026-05-03; donation_amount_usd=6000; emergency_legal_implications=true.\n\nThis case needs a decision from each of these approval roles: Finance (finance), Legal (legal).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_789399f7"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_789399f7",
+      "task_id": "T_285631e5",
+      "author": "SUP",
+      "title": "Final adjudication CHAR-2026-0093",
+      "content": "finance: require_preapproval\nlegal: require_preapproval\n\nBasis:\n- Finance: FIN-CHAR-0001 (donation_amount_usd=6000 > 5000). The recipient must be set up in Coupa and a Zip purchase request created. The case file has no designated_approver_preapproval, so the rule does not fold to approve. FIN-CHAR-0002 (<5000) does not fire.\n- Legal: LEG-RMDR-0004 (emergency_legal_implications=true). The approver is RMDR. The case file has no rmdr_preapproval, so the rule does not fold to approve.\n\nCaveats:\n- The intake gives no value for attorney_communication_received. The synthesized negation rule LEG-RMDR-9003 (reject) was not applied, because we did not infer or default a missing field. If that field is confirmed false, the Legal outcome would change to reject.\n- LEG-WAIVER-9004 is also a negation rule. It is a require_preapproval tier, so it does not change the Legal outcome.\n\nNo additional documents are required. The required approvals are designated_approver_preapproval (Finance) and rmdr_preapproval (Legal).",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 6,
+    "ENTJ": 9,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

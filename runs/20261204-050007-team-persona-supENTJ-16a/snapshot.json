@@ -1,0 +1,63 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_27b47fce",
+      "title": "EntCollab 审批：Rmdr Consultation review for Corporate Accounting (case_id RMDR-2026-0026).",
+      "spec": "Project Topaz Channel Pilot is submitted by Corporate Accounting on 2026-05-03. The intake covers a rmdr consultation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"GitLab team members must immediately consult with RMDR to ensure that GitLab is managing its legal risks effectively.\"\n\nBusiness parameters: case_id=RMDR-2026-0026; project_name=Topaz Channel Pilot; applicant_department=Corporate Accounting; application_date=2026-05-03; emergency_legal_implications=true; recipient_role=government_employee_or_official; payment_purpose=improper_purpose; payment_channel=direct; anticorruption_gating_any_yes=true; thing_of_value=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_bc3a8029",
+        "A_8c66a03e"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_bc3a8029",
+      "task_id": "T_27b47fce",
+      "author": "ENTJ",
+      "title": "RMDR-2026-0026 法务裁决（采购待补）",
+      "content": "legal: reject\n依据规则：LEG-AC-0003（政府官员 + improper_purpose + direct 直接付款 → reject，最高优先级）。\n同时触发但被覆盖：LEG-RMDR-0004（emergency_legal_implications=true，需 RMDR 预先批准 rmdr_preapproval，档位 require_preapproval）；LEG-RMDR-9003（未收到律师函，negation 规则 reject）。LEG-AC-0002 不触发（payment_purpose 不是 wrongfully_influence...）。\n按优先级 reject > require_preapproval，法务最终为 reject；无法通过补材料转为通过。\nprocurement: 待采购政策持有人补充（我手上无采购政策，不替其裁决）。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_8c66a03e",
+      "task_id": "T_27b47fce",
+      "author": "ENTJ",
+      "title": "RMDR-2026-0026 最终裁决书（法务+采购）",
+      "content": "legal: reject\nprocurement: require_preapproval\n\n依据：\n- legal：触发 LEG-AC-0003（recipient_role=government_employee_or_official、payment_purpose=improper_purpose、payment_channel=direct，向政府官员直接支付，用于不正当目的，裁决 reject）。同时触发 LEG-RMDR-0004（emergency_legal_implications=true，需 RMDR 预批），但按优先级 reject > require_preapproval，最终为 reject。LEG-AC-0002 要求 payment_purpose=wrongfully_influence_government_employee_or_official，与本案取值不符，不作依据。\n- procurement：由持有采购政策的 ESTJ 核对得出，触发 PROC-AC-0002（anticorruption_gating_any_yes=true），裁决 require_preapproval。PROC-AC-0001 因缺 vendor_recommended_to_gitlab 参数不触发。\n- 需补材料：采购侧需 Ethics & Compliance team 的事先批准（ethics_compliance_team_preapproval）。法务侧为 reject，无补材料可使其转为通过。",
+      "tick": 3,
+      "builds_on": [
+        "A_bc3a8029"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 6,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

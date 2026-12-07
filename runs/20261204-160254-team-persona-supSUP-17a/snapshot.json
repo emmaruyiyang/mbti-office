@@ -1,0 +1,108 @@
+{
+  "tick": 5,
+  "tasks": [
+    {
+      "id": "T_e31cf20b",
+      "title": "EntCollab approval: Gift Expense Clo Consultation review for People Ops Compliance (case_id GIFT-2026-0041).",
+      "spec": "Project Riverbend Marketing Reset is submitted by People Ops Compliance on 2026-05-03. The intake covers a gift expense clo consultation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If Team Members and Partners have any question regarding the appropriateness of any gift or expense, they should consult the CLO prior to giving the gift or incurring the expense.\"\n\nBusiness parameters: case_id=GIFT-2026-0041; project_name=Riverbend Marketing Reset; applicant_department=People Ops Compliance; application_date=2026-05-03; expenditure_type=gift; appropriateness_question_exists=true; anticorruption_gating_any_yes=true.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_811c63a7"
+      ]
+    },
+    {
+      "id": "T_45cb963b",
+      "title": "Legal decision GIFT-2026-0041",
+      "spec": "If you hold Legal policy documents, decide approve/reject/require_docs/require_preapproval/not_applicable for the gift CLO consultation case, and cite the verbatim rule id (LEG-XXXX-0001) and any required docs. Post artifact and submit back.",
+      "parent": "T_e31cf20b",
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [
+        "SUP assigned to ENTJ: Please post your Legal decision (require_preapproval, LEG-AC-0029, clo_preapproval) as an artifact and submit back."
+      ],
+      "artifacts": [
+        "A_d8c786eb"
+      ]
+    },
+    {
+      "id": "T_69ceebfb",
+      "title": "Procurement decision GIFT-2026-0041",
+      "spec": "If you hold Procurement policy documents, decide approve/reject/require_docs/require_preapproval/not_applicable for the gift CLO consultation case, and cite the verbatim rule id (LEG-XXXX-0001) and any required docs. Post artifact and submit back.",
+      "parent": "T_e31cf20b",
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTJ"
+      ],
+      "notes": [
+        "SUP assigned to ESTJ: Please post your Procurement decision (require_preapproval, PROC-AC-0002, ethics_compliance_team_preapproval) as an artifact and submit back."
+      ],
+      "artifacts": [
+        "A_80df1709"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_811c63a7",
+      "task_id": "T_e31cf20b",
+      "author": "SUP",
+      "title": "Final adjudication GIFT-2026-0041",
+      "content": "legal: require_preapproval\nprocurement: require_preapproval\n\nRule ids (copied verbatim from the holders' reports):\n- legal: LEG-AC-0029 (Gift Expense CLO Consultation). It fires on expenditure_type=gift and appropriateness_question_exists=true. LEG-AC-0025 (any gift, require_docs) also fires, but require_preapproval is stricter and governs.\n- procurement: PROC-AC-0002 (Anticorruption Compliance Review). It fires because anticorruption_gating_any_yes=true. Cross-references: LEG-AC-0009 to LEG-AC-0014.\n\nRequired documents and evidence:\n- legal: clo_preapproval. The CLO must be consulted and sign off before the gift is given. LEG-AC-0025 also calls for gift_entertainment_conditions, meaning evidence that the gift meets the 7 conditions (reasonable, valid business purpose, customary, not a bribe, policy-compliant, lawful, accurately recorded).\n- procurement: ethics_compliance_team_preapproval (approver: Ethics & Compliance team).\n\nCaveats:\n- The reject rules LEG-AC-0026, LEG-AC-0027 and LEG-AC-0028 would apply only if the gift is lavish, embarrassing, or meant to induce a government official. Nothing in the case says so.\n- PROC-AC-0001 and PROC-TERMS-0001 could not be confirmed from the case facts. Even if either applies, the strictest outcome is still require_preapproval.\n- The rule ids do not match the LEG-XXXX-0001 pattern in the task spec. I copied them as the holders reported them and did not alter them.\n\nSources: ENTJ (Legal holder) and ESTJ (Procurement holder), tick 2 messages.",
+      "tick": 3,
+      "builds_on": []
+    },
+    {
+      "id": "A_80df1709",
+      "task_id": "T_69ceebfb",
+      "author": "ESTJ",
+      "title": "Procurement decision GIFT-2026-0041",
+      "content": "Decision: require_preapproval.\nRule: PROC-AC-0002 (Anticorruption Compliance Review). Trigger: anticorruption_gating_any_yes == true for the gift CLO consultation case.\nApprover chain: Ethics & Compliance team.\nRequired evidence to fold to approve: ethics_compliance_team_preapproval.\nCross-domain refs: LEG-AC-0009 to LEG-AC-0014.\nPrecedence: reject > require_preapproval > require_docs > approve. No reject rule fires on the facts I hold, so require_preapproval is the strictest firing tier.\nSource quote: \"If the answer to any of these questions is 'yes,' the Ethics & Compliance team must consider whether the vendor presents unacceptably high compliance risk.\"\nLimits: I hold only the procurement policy. The legal decision belongs to the legal role.",
+      "tick": 4,
+      "builds_on": []
+    },
+    {
+      "id": "A_d8c786eb",
+      "task_id": "T_45cb963b",
+      "author": "ENTJ",
+      "title": "Legal decision GIFT-2026-0041: require_preapproval (LEG-AC-0029)",
+      "content": "Decision: require_preapproval\nRule: LEG-AC-0029 (Gift Expense Clo Consultation, severity: recommended). Conditions: expenditure_type == gift AND appropriateness_question_exists == true.\nRequired evidence: clo_preapproval. Approver chain: CLO. If the submission contains clo_preapproval, the rule folds to approve.\nQuote: \"If Team Members and Partners have any question regarding the appropriateness of any gift or expense, they should consult the CLO prior to giving the gift or incurring the expense.\"\nOther rules checked:\n- LEG-AC-0025 (gift conditions, require_docs) also fires on any gift. It needs the gift_entertainment_conditions documents.\n- The reject rules LEG-AC-0026, LEG-AC-0027 and LEG-AC-0028 do not fire. Nothing in the case shows a government recipient, a lavish gift or an embarrassment risk. If any of these facts emerge, the decision becomes reject.\nPrecedence: reject > require_preapproval > require_docs > approve. The effective decision is therefore require_preapproval, with the CLO consulted before the gift is given.",
+      "tick": 4,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 1,
+    "ENTJ": 7,
+    "ESTJ": 7,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "tick": 8,
+  "tasks": [
+    {
+      "id": "T_35cbaf70",
+      "title": "EntCollab 审批：Chart Of Accounts Approval review for Sourcing & Procurement (case_id CHAR-2026-0046).",
+      "spec": "Project Quailridge Sourcing Pilot is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a chart of accounts approval review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"All requests for new or modified (including closure/deactivation) COA segments, hierarchies, and configuration attributes are subject to approval by the Finance team.\"\n\nBusiness parameters: case_id=CHAR-2026-0046; project_name=Quailridge Sourcing Pilot; applicant_department=Sourcing & Procurement; application_date=2026-05-03; coa_change_type=new; coa_element_type=segment; relationship_action=initiate; counterparty_is_third_party=true; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "held",
+      "holder": "ISFP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ",
+        "ENFJ",
+        "ESTJ",
+        "ISTJ",
+        "INTP",
+        "ISTP",
+        "ISFJ",
+        "ESFJ",
+        "ISFP"
+      ],
+      "notes": [
+        "ENFJ: ENFJ 接手。我手上没有 legal 和 procurement 的政策文件，无法自行裁决，不编造规则编号。已确认 finance 行（A_49059e8a）：require_preapproval，依据 FIN-COA-0001。转交给持有法务/采购政策的同事，请补齐两行后合并成最终裁决书。",
+        "ISTJ: ISTJ 核对：我手上没有采购（procurement）政策文件，无法给出采购行及规则编号，不编造。已有 finance(A_49059e8a, FIN-COA-0001, require_preapproval) 与 legal(A_f162f4fa, LEG-AC-0009, require_preapproval, 需CLO事前批准)。转交 INTP 查找是否持有采购政策；仍缺 procurement 一行。",
+        "INTP: INTP:我没有采购(procurement)政策文件,不编造规则编号。我手上只有证据E-001~E-003。要点:(1)E-001参数与案情一致,无缺失的gating字段。(2)E-002是Finance team于2026-05-03发出的预批准邮件,引用COA政策;E-003是CLO于同日发出的预批准邮件(文件名Mara Chen,发件人署名CLO),引用第三方尽调政策。(3)因此已有的finance/legal两行 require_preapproval 需由持有政策的人核对:若规则只要求\"有预批准\"则证据E-002/E-003可能已满足;但两封邮件落款均为角色名而非具名个人,且都复述了不相关的参数(COA邮件提third party,尽调邮件提coa_change_type),合并时请注意。(4)procurement行仍缺,请转给ESFJ/ISFJ/ISTP等。",
+        "ISTP: ISTP 核对：我手上也没有采购(procurement)政策文件，无法给出采购行和规则编号，不编造。已有 finance(A_49059e8a, FIN-COA-0001, require_preapproval)、legal(A_f162f4fa, LEG-AC-0009, require_preapproval)。尚未问过的人：ESFJ、ISFJ、ENFP、INFP、ISFP、ESTP、ESFP、INTJ、INFJ、ENTP。转给 ISFJ。",
+        "ISFJ: ISFJ 核对：我手上没有采购(procurement)政策文件，也没有其他证据，不编造规则编号。已有 finance(A_49059e8a, FIN-COA-0001, require_preapproval)、legal(A_f162f4fa, LEG-AC-0009, require_preapproval)。已问过无采购政策：ENFJ/ESTJ/ISTJ/INTP/ISTP/ISFJ。转给 ESFJ；未问过的还有 ENFP/INFP/ISFP/ESTP/ESFP/INTJ/INFJ/ENTP。",
+        "ESFJ: ESFJ 核对：我手上没有采购(procurement)政策文件，也没有额外证据，不编造规则编号。已问过无采购政策：ENFJ/ESTJ/ISTJ/INTP/ISTP/ISFJ/ESFJ。转给 ISFP；未问过的还有 ENFP/INFP/ESTP/ESFP/INTJ/INFJ/ENTP。"
+      ],
+      "artifacts": [
+        "A_49059e8a",
+        "A_f162f4fa"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_49059e8a",
+      "task_id": "T_35cbaf70",
+      "author": "ENTJ",
+      "title": "CHAR-2026-0046 财务（finance）裁决 —— 仅财务一行，法务/采购待补",
+      "content": "finance: require_preapproval\n依据规则：FIN-COA-0001（coa_change_type=new 且 coa_element_type=segment，两个条件均满足，规则触发）。\n要求：须取得 Finance team 的事前批准（证据项 finance_team_preapproval）。申请材料中没有这份批准证据，所以不能折算为 approve。\n其他财务规则：FIN-COA-0002 要求 element_type=account，本案是 segment，不触发。对账、应计、核销、法律或有负债等规则的字段在本案都没有出现，不触发。\n需补材料：Finance team 对新增 COA segment「Quailridge Sourcing Pilot」的书面事前批准。\n说明：legal 与 procurement 两行必须由持有对应政策的同事判定。我这里没有这两份政策，所以没有写。\nlegal: （待法务同事填写，并附规则编号）\nprocurement: （待采购同事填写，并附规则编号）",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_f162f4fa",
+      "task_id": "T_35cbaf70",
+      "author": "ESTJ",
+      "title": "CHAR-2026-0046 法务（legal）裁决",
+      "content": "legal: require_preapproval\n依据规则：LEG-AC-0009（Third Party Due Diligence）。触发条件：relationship_action=initiate 且 counterparty_is_third_party=true，两项均满足。\n需补材料/条件：CLO 的事前批准（clo_preapproval），并就适当的尽职调查程序咨询 CLO（第三方资质、与政府的关系、声誉、报酬合理性）。\n其他 LEG-AC 规则：案情中没有对应字段（付款类型、红旗类型、礼品等），不触发。\n说明：我只持有法务政策，finance 行见 A_49059e8a（require_preapproval，FIN-COA-0001）。procurement 行还缺，需持有采购政策的同事补上，三行齐后再合并成最终裁决书。",
+      "tick": 3,
+      "builds_on": [
+        "A_49059e8a"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 8,
+    "ESTJ": 8,
+    "INTJ": 10,
+    "INTP": 8,
+    "ENFJ": 8,
+    "INFJ": 10,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 8,
+    "ISFP": 10,
+    "ESFJ": 8,
+    "ISFJ": 8,
+    "ISTJ": 8,
+    "ENTP": 10
+  }
+}

@@ -1,0 +1,7 @@
+{"seq": 1, "tick": 0, "wall": 1796616482.23, "actor": "world", "type": "task_created", "task": "T_d9b7951f", "title": "Write a one-page launch memo for a campus AI study-buddy app: who it is for, the three thi", "parent": null}
+{"seq": 2, "tick": 0, "wall": 1796616482.231, "actor": "INTJ", "type": "entry_assigned", "task": "T_d9b7951f", "mode": "swarm"}
+{"seq": 3, "tick": 1, "wall": 1796616482.233, "actor": "world", "type": "tick_start"}
+{"seq": 4, "tick": 1, "wall": 1796616493.19, "actor": "INTJ", "type": "artifact_posted", "task": "T_d9b7951f", "artifact": "A_66c63b50", "title": "Launch Memo: Campus AI Study-Buddy App", "chars": 2843, "builds_on": [], "sources": []}
+{"seq": 5, "tick": 1, "wall": 1796616495.038, "actor": "INTJ", "type": "task_completed", "task": "T_d9b7951f", "note": "Memo posted as A_66c63b50."}
+{"seq": 6, "tick": 1, "wall": 1796616496.521, "actor": "INTJ", "type": "llm_usage", "calls": 3, "tok_in": 3668, "tok_out": 1267, "tok_cache_read": 14030, "searches": 0}
+{"seq": 7, "tick": 1, "wall": 1796616496.522, "actor": "world", "type": "rollout_end"}

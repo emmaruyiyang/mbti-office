@@ -1,0 +1,52 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_8c9f08bd",
+      "title": "EntCollab approval: Video Materials Review Negation review for Channel Partnerships (case_id VIDE-2026-0099).",
+      "spec": "Project Indigo Cloud Migration is submitted by Channel Partnerships on 2026-05-03. The intake covers a video materials review negation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If the review request is subject to [mandatory review](https://handbook.gitlab.com/handbook/legal/materials-legal-review-process/#mandatory-review) for a video not yet produced, review is required in respect of **both** the slide deck, stor\"\n\nBusiness parameters: case_id=VIDE-2026-0099; project_name=Indigo Cloud Migration; applicant_department=Channel Partnerships; application_date=2026-05-03; mandatory_review_required=0; job_offer_status=pending_fill; purchase_category=SaaS.\n\nThis case needs a decision from each of these approval roles: Finance (finance), Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_e63a830d"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_e63a830d",
+      "task_id": "T_8c9f08bd",
+      "author": "SUP",
+      "title": "Final adjudication VIDE-2026-0099",
+      "content": "finance: require_preapproval\nlegal: reject\nprocurement: require_preapproval\n\nRule ids:\n- finance: FIN-HC-0004 (job_offer_status == pending_fill; approver FP&A; it folds to approve if fp_a_preapproval is present). No other finance rule fires. The case has no payment_method, and purchase_category is SaaS, not software.\n- legal: LEG-MATREV-9002 (Video Materials Review Negation; mandatory_review_required != true). The sibling rule LEG-MAT-9001 also fires with reject. Neither has a Fulfilled-by item. The decision flips only if mandatory_review_required is corrected to true. This rule id was reported by the Legal holder (ENTJ). I have not seen the Legal policy text myself.\n- procurement: PROC-PRIV-0001 (purchase_category == SaaS; approver Privacy; it folds to approve if privacy_preapproval is present). This rule id was reported by the Procurement holder (ESTJ). I have not seen the Procurement policy text myself.\n\nDocuments: none required. Pre-approvals needed: fp_a_preapproval (finance) and privacy_preapproval (procurement). Legal reject outranks all of this and can't be cured by documents.",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 6,
+    "ENTJ": 9,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

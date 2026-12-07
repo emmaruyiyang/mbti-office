@@ -1,0 +1,63 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_8c29c3df",
+      "title": "EntCollab 审批：Anti Corruption Red Flag Escalation review for Sourcing & Procurement (case_id ANTI-2026-0066).",
+      "spec": "Project Topaz Channel Pilot is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a anti corruption red flag escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"whether the representative or joint venture partner has been recommended by an official of the potential government customer;\n\n12.\"\n\nBusiness parameters: case_id=ANTI-2026-0066; project_name=Topaz Channel Pilot; applicant_department=Sourcing & Procurement; application_date=2026-05-03; third_party_red_flag_type=recommended_by_potential_government_customer_official; hiring_plan_cycle=AOP; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_544ede5b",
+        "A_11f859b8"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_544ede5b",
+      "task_id": "T_8c29c3df",
+      "author": "ENTJ",
+      "title": "ANTI-2026-0066 财务裁决（草稿，待并入法务/采购）",
+      "content": "finance: require_preapproval\n依据规则：FIN-HC-0002（hiring_plan_cycle==AOP 触发；AOP 周期的招聘计划须 Board of Directors 预批）。\n需补：board_of_directors_preapproval（董事会预批证据）。提交材料中无该证据，故不能折算为 approve。\n其他财务规则（FIN-HC-0001/0003/0004/0005、FIN-PAY-0001/0002、FIN-PAYROLL-0001、FIN-RLOA-0001）条件字段均未出现在本案参数中，不触发。\nlegal: 待法务持有人提供\nprocurement: 待采购持有人提供",
+      "tick": 2,
+      "builds_on": []
+    },
+    {
+      "id": "A_11f859b8",
+      "task_id": "T_8c29c3df",
+      "author": "ENTJ",
+      "title": "ANTI-2026-0066 最终裁决书（Topaz Channel Pilot）",
+      "content": "finance: require_preapproval\nlegal: require_preapproval\nprocurement: require_preapproval\n\n依据规则：\n- finance：FIN-HC-0002（Hiring Plan Approval）。hiring_plan_cycle == AOP 触发。原文：“Hiring Plans are approved by Board of Directors (during AOP) or CFO & e-group (during RLOA).” 需补：board_of_directors_preapproval（董事会预先批准）。案件证据里没有董事会批准记录。其他财务规则的条件字段本案未给出，不触发。\n- legal：LEG-AC-0020（Anti Corruption Red Flag Escalation）。third_party_red_flag_type == recommended_by_potential_government_customer_official 触发。需补：your_supervisor_preapproval 和 the_clo_preapproval，链条为 supervisor → CLO，两项齐备才视为 approve。LEG-AC-0009 因缺 relationship_action=initiate 和 counterparty_is_third_party=true 字段，不认定触发。\n- procurement：PROC-AC-0002（Anticorruption Compliance Review）。anticorruption_gating_any_yes == true 触发。需补：ethics_compliance_team_preapproval（Ethics & Compliance 团队预先批准）。PROC-AC-0001 的条件字段 vendor_recommended_to_gitlab 本案未给出，不计入。\n\n补充材料汇总（供申请方准备）：\n1. 董事会对 AOP 招聘计划的预批证据。\n2. supervisor 和 CLO 的实质性书面预批。证据中的 CLO 邮件只预批了 routing，不算实质放行。\n3. Ethics & Compliance 团队的预批。\n4. 建议一并提供：第三方尽调和身份、推荐关系说明、缓解措施。\n整体结论：不是 reject，因为没有直接拒绝条款。上述预批齐备前不得放行。",
+      "tick": 3,
+      "builds_on": [
+        "A_544ede5b"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 5,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 6,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

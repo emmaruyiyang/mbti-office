@@ -1,0 +1,8 @@
+{"seq": 1, "tick": 0, "wall": 1794252042.315, "actor": "world", "type": "task_created", "task": "T_7e4ed8bd", "title": "调研：video understanding agent 目前是怎么做的", "parent": null}
+{"seq": 2, "tick": 0, "wall": 1794252042.315, "actor": "ENTJ", "type": "entry_assigned", "task": "T_7e4ed8bd", "mode": "swarm"}
+{"seq": 3, "tick": 1, "wall": 1794252042.315, "actor": "world", "type": "tick_start"}
+{"seq": 4, "tick": 1, "wall": 1794252123.585, "actor": "ENTJ", "type": "artifact_posted", "task": "T_7e4ed8bd", "artifact": "A_d6bbcf43", "title": "调研报告：Video Understanding Agent 目前是怎么做的（v1）", "chars": 4644, "builds_on": [], "sources": []}
+{"seq": 5, "tick": 1, "wall": 1794252128.215, "actor": "ENTJ", "type": "work_logged", "task": "T_7e4ed8bd", "summary": "检索 10 组关键词（综述、VideoAgent×2、VideoTree、Video-RAG/VideoRAG、DrVideo、DVD、记忆 agent、Socratic、基准），整理成 5 条路线并写完报告 A–D，产出 A_d6bbcf43。证据等级标为【已核】/【待核】。缺口：LLoVi 链接、RL 类工作、成本实测数字、没细读综述 2609.31713。"}
+{"seq": 6, "tick": 1, "wall": 1794252128.216, "actor": "ENTJ", "type": "task_completed", "task": "T_7e4ed8bd", "note": "报告 A_d6bbcf43 已覆盖 A/B/C/D 四块，附链接，不确定处已标注；遗留缺口列在报告末尾。"}
+{"seq": 7, "tick": 1, "wall": 1794252130.218, "actor": "ENTJ", "type": "llm_usage", "calls": 3, "tok_in": 28231, "tok_out": 5376, "tok_cache_read": 29799, "searches": 12}
+{"seq": 8, "tick": 1, "wall": 1794252130.219, "actor": "world", "type": "rollout_end"}

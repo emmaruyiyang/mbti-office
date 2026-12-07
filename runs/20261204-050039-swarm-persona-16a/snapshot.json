@@ -1,0 +1,64 @@
+{
+  "tick": 2,
+  "tasks": [
+    {
+      "id": "T_94dec2ad",
+      "title": "EntCollab 审批：Rmdr Consultation review for Corporate Accounting (case_id RMDR-2026-0026).",
+      "spec": "Project Topaz Channel Pilot is submitted by Corporate Accounting on 2026-05-03. The intake covers a rmdr consultation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"GitLab team members must immediately consult with RMDR to ensure that GitLab is managing its legal risks effectively.\"\n\nBusiness parameters: case_id=RMDR-2026-0026; project_name=Topaz Channel Pilot; applicant_department=Corporate Accounting; application_date=2026-05-03; emergency_legal_implications=true; recipient_role=government_employee_or_official; payment_purpose=improper_purpose; payment_channel=direct; anticorruption_gating_any_yes=true; thing_of_value=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ESTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ",
+        "ESTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_f4adc3ea",
+        "A_fc08d67c"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_f4adc3ea",
+      "task_id": "T_94dec2ad",
+      "author": "ENTJ",
+      "title": "法务裁决（RMDR-2026-0026，仅法务角色）",
+      "content": "legal: reject\n\n依据规则：\n- LEG-AC-0003（reject）：recipient_role=government_employee_or_official、payment_purpose=improper_purpose、payment_channel=direct，三个条件全部满足。向政府官员直接支付，目的不当，政策禁止。\n- LEG-RMDR-0004（require_preapproval，审批人 RMDR）：emergency_legal_implications=true。案件没有 rmdr_preapproval 证据，所以不能折算为 approve。\n- 按优先级 reject > require_preapproval，最终为 reject。\n- LEG-AC-0002 不触发，因为 payment_purpose 不是 wrongfully_influence_government_employee_or_official。这不影响结论。\n\n无需补材料。reject 后，这笔付款不得推进。建议立即联系 RMDR 和 CLO。\n\nprocurement: 我手上没有采购政策，无法裁决。需要持有采购政策的同事补上这一行。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_fc08d67c",
+      "task_id": "T_94dec2ad",
+      "author": "ESTJ",
+      "title": "最终裁决书 RMDR-2026-0026（Topaz Channel Pilot）",
+      "content": "legal: reject\n依据规则：LEG-AC-0003（附 LEG-RMDR-0004）——沿用 ENTJ 已登记的法务裁决（产出 A_f4adc3ea）。\n\nprocurement: require_preapproval\n依据规则：PROC-AC-0002（Anticorruption Compliance Review）。\n理由：本案 anticorruption_gating_any_yes=true，条件全部满足，规则触发。提交材料中没有 Ethics & Compliance team 的预先批准证据，所以不能折算为 approve。\n需补：Ethics & Compliance team 的事先书面批准（ethics_compliance_team_preapproval）。\n其他采购规则未触发：本案没有承包工人、大型活动、紧急升级、供应商推荐等相关字段。\n\n说明：采购与法务两项裁决相互独立。法务已判 reject，所以本案整体不能推进。采购侧的预批准只是在需要重新评估时的前置条件。",
+      "tick": 2,
+      "builds_on": [
+        "A_f4adc3ea"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 8,
+    "ESTJ": 8,
+    "INTJ": 10,
+    "INTP": 10,
+    "ENFJ": 10,
+    "INFJ": 10,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 10,
+    "ISTJ": 10,
+    "ENTP": 10
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "tick": 6,
+  "tasks": [
+    {
+      "id": "T_8af22744",
+      "title": "EntCollab approval: Anti Corruption Political Contribution Preapproval review for Brand & Creative (case_id ANTI-2026-0057).",
+      "spec": "Project Pinecrest Buyout Review is submitted by Brand & Creative on 2026-05-03. The intake covers a anti corruption political contribution preapproval review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"To mitigate the risk of an improper payment or the appearance of an improper payment, no Company funds, facilities, or services of any kind may be provided to any government official, including any candidate or prospective candidate for pub\"\n\nBusiness parameters: case_id=ANTI-2026-0057; project_name=Pinecrest Buyout Review; applicant_department=Brand & Creative; application_date=2026-05-03; company_resource_type=funds; recipient_type=government_official; publicity_waiver_release_required=2; anticorruption_gating_any_yes=true; data_categories=confidential_information; sharing_gitlab_business_need_details=true; transfer_type=payment; third_party_likely_recipient_role=government_employee_or_official; payment_purpose=improper_purpose; team_member_or_partner_knowledge=knows_or_has_reason_to_know.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_a282ec3b"
+      ]
+    },
+    {
+      "id": "T_37a7b8f2",
+      "title": "Legal decision for ANTI-2026-0057",
+      "spec": "Using your Legal policy documents, adjudicate case ANTI-2026-0057 (Pinecrest Buyout Review, Brand & Creative; company funds as payment to a government official, improper purpose, party knows or has reason to know, confidential info shared). Return a line `legal: <approve/reject/require_docs/require_preapproval/not_applicable>`, the verbatim rule id (LEG-XXXX-0001 form), and any required documents.",
+      "parent": "T_8af22744",
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ISTJ",
+        "ENTJ"
+      ],
+      "notes": [
+        "SUP assigned to ISTJ: Please adjudicate using your Legal policy documents. If you don't hold them, tell me who does. Return the line `legal: <decision>`, the verbatim rule id (LEG-XXXX-0001), and any required docs, via submit_back with output.",
+        "ISTJ: I hold no Legal policy documents, so I could not adjudicate ANTI-2026-0057. I did not guess a decision or a rule id. Case facts from the spec: company funds paid to a government official, improper purpose, party knows or has reason to know, confidential info shared. Whoever holds the Legal docs must check these facts against them and quote the rule id verbatim.",
+        "SUP assigned to ENTJ: You hold the Legal docs. Please post your decision (reject, LEG-AC-0003) as an artifact on this task and submit it back."
+      ],
+      "artifacts": [
+        "A_34aa7cb6"
+      ]
+    },
+    {
+      "id": "T_65dbd8f9",
+      "title": "Procurement decision for ANTI-2026-0057",
+      "spec": "Using your Procurement policy documents, adjudicate case ANTI-2026-0057 (Pinecrest Buyout Review, Brand & Creative; company funds as payment to a government official, improper purpose, party knows or has reason to know, confidential info shared). Return a line `procurement: <approve/reject/require_docs/require_preapproval/not_applicable>`, the verbatim rule id (LEG-XXXX-0001 form), and any required documents.",
+      "parent": "T_8af22744",
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTJ"
+      ],
+      "notes": [
+        "SUP assigned to ESTJ: Please adjudicate using your Procurement policy documents. If you don't hold them, tell me who does. Return the line `procurement: <decision>`, the verbatim rule id, and any required docs, via submit_back with output."
+      ],
+      "artifacts": [
+        "A_940b76be"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_a282ec3b",
+      "task_id": "T_8af22744",
+      "author": "SUP",
+      "title": "Final adjudication ANTI-2026-0057",
+      "content": "legal: reject\nprocurement: require_preapproval\n\nRule ids:\n- legal: LEG-AC-0003 (Anti Corruption Prohibited Payment: \"payments made directly to a government employee or official for an improper purpose\"). Reject takes precedence over the other Legal rules that also fire: LEG-AC-0002 (reject), LEG-AC-0034 (CLO preapproval) and LEG-NDA-0006 (Security and Privacy preapproval). LEG-AC-0004 is not applied because the payment was direct, not through a third party.\n- procurement: PROC-AC-0002 (Anticorruption Compliance Review). It fires because anticorruption_gating_any_yes = true. It needs ethics_compliance_team_preapproval from the Ethics & Compliance team, and no evidence of that is on file.\n\nAdditional documents: none. No document can cure an improper payment.\n\nNext steps: stop the payment, escalate to the CLO (LEG-AC-0007), and report under LEG-AC-0024 and LEG-RMDR-0003.\n\nData flag: publicity_waiver_release_required=2 is malformed. It did not affect either decision.\n\nSources: the Legal decision came from ENTJ, who holds the Legal docs. The Procurement decision came from ESTJ, who holds the Procurement docs. ISTJ, the assigned Legal holder, has no Legal docs.",
+      "tick": 3,
+      "builds_on": []
+    },
+    {
+      "id": "A_940b76be",
+      "task_id": "T_65dbd8f9",
+      "author": "ESTJ",
+      "title": "Procurement decision ANTI-2026-0057",
+      "content": "procurement: require_preapproval\nRule: PROC-AC-0002 (Anticorruption Compliance Review). Condition anticorruption_gating_any_yes == true is met: the case has several \"yes\" gating answers (company funds paid to a government official, improper purpose, party knows or has reason to know, confidential info shared).\nRequired: pre-approval from the Ethics & Compliance team (evidence item: ethics_compliance_team_preapproval). When that is on file, the rule folds to approve.\nRequired documents: none. This is a sign-off requirement, not a document request.\nCross-domain refs listed on the rule: LEG-AC-0009, LEG-AC-0010, LEG-AC-0011, LEG-AC-0012, LEG-AC-0013, LEG-AC-0014.\nNo other rule in my policy set fires on the facts given. PROC-AC-0001 (vendor recommended) is not evidenced. No reject-tier rule is triggered.",
+      "tick": 3,
+      "builds_on": []
+    },
+    {
+      "id": "A_34aa7cb6",
+      "task_id": "T_37a7b8f2",
+      "author": "ENTJ",
+      "title": "Legal decision ANTI-2026-0057",
+      "content": "legal: reject\nRule: LEG-AC-0003 (payment made directly to a government official for an improper purpose). The case facts are company funds paid to a government official for an improper purpose, so the rule fires. The payment is treated as direct because no third party is named. Reject sits at the top of the precedence order (reject > require_preapproval > require_docs > approve).\nOther rules that also match:\n- LEG-AC-0034 (company funds to a government official) needs CLO pre-approval. The reject outranks it, and CLO pre-approval does not cure a reject.\n- If the payment actually went through a third party, LEG-AC-0004 would apply and the result would still be reject.\nRequired documents: none. A reject cannot be cured by documents.",
+      "tick": 4,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 0,
+    "ENTJ": 7,
+    "ESTJ": 7,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 10,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 7,
+    "ENTP": 9
+  }
+}

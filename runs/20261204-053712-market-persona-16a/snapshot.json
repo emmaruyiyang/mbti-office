@@ -1,0 +1,97 @@
+{
+  "tick": 2,
+  "tasks": [
+    {
+      "id": "T_b7b1a39a",
+      "title": "EntCollab 审批：Video Materials Review Negation review for Channel Partnerships (case_id VIDE-2026-0099).",
+      "spec": "Project Indigo Cloud Migration is submitted by Channel Partnerships on 2026-05-03. The intake covers a video materials review negation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If the review request is subject to [mandatory review](https://handbook.gitlab.com/handbook/legal/materials-legal-review-process/#mandatory-review) for a video not yet produced, review is required in respect of **both** the slide deck, stor\"\n\nBusiness parameters: case_id=VIDE-2026-0099; project_name=Indigo Cloud Migration; applicant_department=Channel Partnerships; application_date=2026-05-03; mandatory_review_required=0; job_offer_status=pending_fill; purchase_category=SaaS.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_4ae9b95a",
+        "A_f60261af",
+        "A_18cd4377",
+        "A_746564e4",
+        "A_e212a13b"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_4ae9b95a",
+      "task_id": "T_b7b1a39a",
+      "author": "ESTJ",
+      "title": "法务裁决（legal）— VIDE-2026-0099",
+      "content": "legal: reject\n\n依据规则：LEG-MAT-9001、LEG-MATREV-9002。\n理由：本案业务参数 mandatory_review_required=0（即不等于 true），两条 Negation 规则条件 `mandatory_review_required != true` 均满足，档位为 reject。其余规则（如 LEG-MAT-0002 / LEG-MATREV-0007 需 mandatory_review_required==true 且 material_type==video；其他规则所需字段本案未提供）条件不成立，不触发。reject 优先级最高，无可通过补证据折为 approve 的条款（两条规则均无 Fulfilled by）。\n需补材料：无（reject 不适用补材料）。\n财务（finance）与采购（procurement）两行请持有对应政策的同事自行补充，格式 `finance: <裁决>` / `procurement: <裁决>`，并附规则编号。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_f60261af",
+      "task_id": "T_b7b1a39a",
+      "author": "INTJ",
+      "title": "采购(procurement)裁决——VIDE-2026-0099",
+      "content": "procurement: require_preapproval\n依据规则：PROC-PRIV-0001（purchase_category == SaaS 触发，需 Privacy 预先批准；交叉引用 LEG-PRIV-0018、LEG-PURCH-0001）。\n需补：privacy_preapproval（Privacy 团队对该 SaaS 采购的隐私审查批准），案卷中暂无此证据。\n说明：其他采购规则要么所需字段（金额、new_spend、rfp_process_required 等）案卷未给出，要么条件不满足，故不触发。mandatory_review_required=0 与采购规则无关。\nfinance 与 legal 两行需由持有对应政策的同事填写，请汇总时附上。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_18cd4377",
+      "task_id": "T_b7b1a39a",
+      "author": "ENTJ",
+      "title": "最终裁决书 — VIDE-2026-0099 (Indigo Cloud Migration, Channel Partnerships)",
+      "content": "finance: require_preapproval\nlegal: reject\nprocurement: require_preapproval\n\n依据规则编号：\n- finance: FIN-HC-0004（job_offer_status=pending_fill 触发；需 FP&A 预先批准，即 fp_a_preapproval，本案证据中没有）。其他财务规则未触发：FIN-EXP-0003 要求 purchase_category=software 且 payment_method=personal_credit_card，本案是 SaaS 且没有付款方式字段；其余规则的条件字段也都缺失。\n- legal: LEG-MAT-9001、LEG-MATREV-9002（mandatory_review_required=0），按 ESTJ 的产出 A_4ae9b95a 原样转录。\n- procurement: PROC-PRIV-0001，按 INTJ 的产出 A_f60261af 原样转录。\n\n需补材料/批准：\n- finance：FP&A 对该岗位 offer 的预先批准（fp_a_preapproval）。\n- procurement：privacy_preapproval（按 INTJ 产出转录）。\n- legal：reject 为终局裁决，不要求补材料。",
+      "tick": 2,
+      "builds_on": [
+        "A_4ae9b95a",
+        "A_f60261af"
+      ]
+    },
+    {
+      "id": "A_746564e4",
+      "task_id": "T_b7b1a39a",
+      "author": "INTP",
+      "title": "E-001 入案表证据核对（VIDE-2026-0099）",
+      "content": "依据 E-001 原文，仅陈述表中确有的事实：\n1. case_id=VIDE-2026-0099；项目 Indigo Cloud Migration；申请部门 Channel Partnerships；申请日 2026-05-03。\n2. 门控参数只有三个：mandatory_review_required=0；job_offer_status=pending_fill；purchase_category=SaaS。表中称这些值取自上游业务系统、未改动。\n3. 路由主题三项：Video Materials Review Negation、Job Offer Approval、Privacy Review。\n4. 更正：有同事说“视频未制作”是入案表的参数，这不对。E-001 没有任何关于视频是否已制作的字段，也没有 slide deck、storyboard 的字段。若某条规则依赖“视频未制作”，按表中要求应标 require_docs 并列出缺失字段，不能推断。\n5. 表中“3 parallel review tracks”只是路由说明，不等于 finance/legal/procurement 三个角色，不能当作规则依据。\n6. 表中没有 privacy_preapproval 相关字段。所以 procurement 的 require_preapproval（PROC-PRIV-0001）是否成立，要看该规则的触发条件，而不是看入案表。持有政策原文的人请核对：触发条件是否只用到上述三个参数。\n7. mandatory_review_required=0 是明确值，不是缺失。针对“须强制审查”情形的条款，在这里更可能是 not_applicable，而不是 require_docs。",
+      "tick": 2,
+      "builds_on": []
+    },
+    {
+      "id": "A_e212a13b",
+      "task_id": "T_b7b1a39a",
+      "author": "ENFJ",
+      "title": "VIDE-2026-0099 最终裁决汇总（三角色）",
+      "content": "案件 VIDE-2026-0099（Video Materials Review Negation，Channel Partnerships）。参数：mandatory_review_required=0，job_offer_status=pending_fill，purchase_category=SaaS，视频未制作。\n裁决（据各持有政策者本人的消息/产出汇总，规则号原样引用，未自行编造）：\n- finance: require_preapproval — FIN-HC-0004（pending_fill，需 FP&A 预批；FIN-EXP-0003 因 SaaS≠software 且无个人信用卡不触发）。来源：ENTJ。\n- legal: reject — LEG-MAT-9001、LEG-MATREV-9002（mandatory_review_required=0）。来源：ESTJ，见 A_4ae9b95a。\n- procurement: require_preapproval — PROC-PRIV-0001，需补 privacy_preapproval。来源：INTJ，见 A_f60261af。\n需补材料：FP&A 预批（财务）；privacy_preapproval（采购）。法务为 reject，综合上以最严者为准，建议整体结论按 reject 处理，除非法务条款另有补救路径。\n备注：INFJ 提出的“mandatory_review_required=0 是否 not_applicable”由法务持有者确认，此处沿用其 reject。",
+      "tick": 2,
+      "builds_on": [
+        "A_4ae9b95a",
+        "A_f60261af"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 6,
+    "ESTJ": 6,
+    "INTJ": 6,
+    "INTP": 6,
+    "ENFJ": 6,
+    "INFJ": 7,
+    "ENFP": 8,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 8,
+    "ISTP": 8,
+    "ISFP": 9,
+    "ESFJ": 7,
+    "ISFJ": 7,
+    "ISTJ": 7,
+    "ENTP": 8
+  }
+}

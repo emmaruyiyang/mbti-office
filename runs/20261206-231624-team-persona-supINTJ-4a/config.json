@@ -1,0 +1,31 @@
+{
+  "agents": 4,
+  "cast": [
+    "INTJ",
+    "ENTJ",
+    "ENFP",
+    "ISTP"
+  ],
+  "ticks": 2,
+  "energy": 10,
+  "steps": 6,
+  "mode": "team",
+  "scenario": "entcollab_approval",
+  "question": "",
+  "run_dir": "",
+  "case": "appr_single_1",
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "neutral": false,
+  "no_search": false,
+  "search_cost": 1,
+  "schedule": "parallel",
+  "concurrency": 8,
+  "live": false,
+  "seed": 0,
+  "tag": "",
+  "supervisor": "",
+  "task_title": "EntCollab approval: Contractor Background Screening review for Infrastructure Operations (case_id CONT-2026-0001).",
+  "task_spec": "Project Horizon Marketing Refresh is submitted by Infrastructure Operations on 2026-05-03. The intake covers a contractor background screening review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Contingent worker’s returning to service at GitLab within 90 days of completion of their contract and contingent workers that receive a contract extension will not require an additional background screening or re-verification of background \"\n\nBusiness parameters: case_id=CONT-2026-0001; project_name=Horizon Marketing Refresh; applicant_department=Infrastructure Operations; application_date=2026-05-03; worker_type=contingent_worker; returning_to_service_at_gitlab=true; days_since_contract_completion=90; customer_declines_trial_process=true; requested_agreement_type=Evaluation Agreement; extension_beyond_initial_term=true.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n"
+}

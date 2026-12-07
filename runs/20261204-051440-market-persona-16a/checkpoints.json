@@ -1,0 +1,31 @@
+{
+  "scored": [
+    {
+      "id": "decision:legal",
+      "desc": "Legal's decision is require_preapproval",
+      "passed": false
+    },
+    {
+      "id": "decision:procurement",
+      "desc": "Procurement's decision is require_preapproval",
+      "passed": true
+    },
+    {
+      "id": "citations",
+      "desc": "every governing rule is cited (LEG-AC-0034, LEG-WAIVER-9004, PROC-AC-0002)",
+      "passed": true
+    },
+    {
+      "id": "required_docs",
+      "desc": "rules cited correctly (this case needs no extra documents)",
+      "passed": true
+    },
+    {
+      "id": "coverage",
+      "desc": "every policy holder took part",
+      "passed": true
+    }
+  ],
+  "got": 4,
+  "total": 5
+}

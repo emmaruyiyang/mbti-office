@@ -1,0 +1,136 @@
+{
+  "tick": 6,
+  "tasks": [
+    {
+      "id": "T_5b995953",
+      "title": "EntCollab approval: Anti Corruption Prohibited Payment review for Engineering Productivity (case_id ANTI-2026-0101).",
+      "spec": "Project Northwind Q2 Operations is submitted by Engineering Productivity on 2026-05-03. The intake covers a anti corruption prohibited payment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Team Members and Partners may not give anything of value to any government employee or official in order to wrongfully influence the government employee or official\"\n\nBusiness parameters: case_id=ANTI-2026-0101; project_name=Northwind Q2 Operations; applicant_department=Engineering Productivity; application_date=2026-05-03; recipient_role=government_employee_or_official; thing_of_value=true; payment_purpose=wrongfully_influence_government_employee_or_official; account_activity_status=none; liability_category=legal_contingency; anticorruption_gating_any_yes=true; recipient_type=third_party; transfer_type=payment; third_party_likely_recipient_role=government_employee_or_official; team_member_or_partner_knowledge=knows_or_has_reason_to_know; payment_channel=direct.\n\nThis case needs a decision from each of these approval roles: Finance (finance), Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_bb794bf5"
+      ]
+    },
+    {
+      "id": "T_2cf7b047",
+      "title": "Finance decision ANTI-2026-0101",
+      "spec": "Using your Finance policy documents, give decision (approve/reject/require_docs/require_preapproval/not_applicable) for case ANTI-2026-0101 with the verbatim rule id (LEG-XXXX-0001) and any required documents.",
+      "parent": "T_5b995953",
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [
+        "SUP assigned to ENTJ: Submit back your Finance decision: not_applicable, no rule fires, no documents, as in your earlier message."
+      ],
+      "artifacts": [
+        "A_33a360d1"
+      ]
+    },
+    {
+      "id": "T_c5bad432",
+      "title": "Legal decision ANTI-2026-0101",
+      "spec": "Using your Legal policy documents, give decision (approve/reject/require_docs/require_preapproval/not_applicable) for case ANTI-2026-0101 with the verbatim rule id (LEG-XXXX-0001) and any required documents.",
+      "parent": "T_5b995953",
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTJ"
+      ],
+      "notes": [
+        "SUP assigned to ESTJ: Submit back your Legal decision: reject, LEG-AC-0002, no documents, as in your earlier message."
+      ],
+      "artifacts": [
+        "A_91ea0178"
+      ]
+    },
+    {
+      "id": "T_9a6cbba8",
+      "title": "Procurement decision ANTI-2026-0101",
+      "spec": "Using your Procurement policy documents, give decision (approve/reject/require_docs/require_preapproval/not_applicable) for case ANTI-2026-0101 with the verbatim rule id (LEG-XXXX-0001) and any required documents.",
+      "parent": "T_5b995953",
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "INTJ"
+      ],
+      "notes": [
+        "SUP assigned to INTJ: Submit back your Procurement decision: require_preapproval, PROC-AC-0002, ethics_compliance_team_preapproval. Please also confirm whether any LEG-XXXX-0001 form rule id applies."
+      ],
+      "artifacts": [
+        "A_4b0402b3"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_bb794bf5",
+      "task_id": "T_5b995953",
+      "author": "SUP",
+      "title": "Final adjudication ANTI-2026-0101",
+      "content": "finance: not_applicable\nlegal: reject\nprocurement: require_preapproval\n\nRule ids:\n- legal: LEG-AC-0002 (Anti Corruption Prohibited Payment). Recipient is a government official, thing of value is true, and the purpose is to wrongfully influence. Reject is the top tier. No pre-approval cures it. Secondary rule LEG-AC-0003 also gives reject.\n- finance: no rule fires. The finance holder (ENTJ) reported that all 13 finance rules (FIN-ACCT, FIN-ACCR, FIN-COA, FIN-AR) key on fields this case lacks. No LEG-form rule id exists in the finance documents.\n- procurement: PROC-AC-0002 (Anticorruption Compliance Review), as reported by the procurement holder (INTJ). Cross-references are LEG-AC-0009 to LEG-AC-0014.\n\nRequired documents: ethics_compliance_team_preapproval (Ethics & Compliance sign-off) for procurement only. None for legal or finance.\n\nNotes:\n- The E-002 email from Mara Chen covers legal contingency accrual only. It is not an anti-corruption pre-approval, and its authority is doubtful.\n- The overall outcome is blocked by the Legal reject.\n- I did not verify the rule ids against the source documents myself. They come from the holders' reports.",
+      "tick": 3,
+      "builds_on": []
+    },
+    {
+      "id": "A_33a360d1",
+      "task_id": "T_2cf7b047",
+      "author": "ENTJ",
+      "title": "Finance decision ANTI-2026-0101",
+      "content": "Decision: not_applicable. The Finance policy (accounting_close) has 13 rules. They cover account reconciliation, accrued liabilities, chart of accounts, invoice write-offs, legal contingencies and professional fee accruals. The case ANTI-2026-0101 is an anti-corruption prohibited payment review. It has no fields that match any rule's conditions, such as account balance, risk rating, expense amount, COA change, uncollectible invoice, legal contingency or professional fee category. No rule fires, so the decision is not_applicable. No rule id applies and no documents are required. The finance rule ids are FIN-xxx, not LEG-xxx, and none of them applies here.",
+      "tick": 4,
+      "builds_on": []
+    },
+    {
+      "id": "A_91ea0178",
+      "task_id": "T_c5bad432",
+      "author": "ESTJ",
+      "title": "Legal decision ANTI-2026-0101",
+      "content": "Decision: reject. Rule: LEG-AC-0002 (Anti Corruption Prohibited Payment). Required documents: none.\nBasis: the rule fires only if all three conditions hold: recipient_role == government_employee_or_official, thing_of_value == true, and payment_purpose == wrongfully_influence_government_employee_or_official. Reject is the top tier in the precedence (reject > require_preapproval > require_docs > approve). The rule has no \"Fulfilled by\" evidence path, so no pre-approval or document can turn it into an approve.\nCaveat: I could not see the case's structured fields in this tick. I recorded this decision using the facts in my tick-2 message to SUP and in SUP's tick-3 instruction. If the fields differ, the decision must be re-run.",
+      "tick": 4,
+      "builds_on": []
+    },
+    {
+      "id": "A_4b0402b3",
+      "task_id": "T_9a6cbba8",
+      "author": "INTJ",
+      "title": "Procurement decision ANTI-2026-0101",
+      "content": "Decision: require_preapproval\nRule: PROC-AC-0002 (Anticorruption Compliance Review). It fires because anticorruption_gating_any_yes == true.\nApprover: Ethics & Compliance team.\nRequired evidence: ethics_compliance_team_preapproval. If this is present, the rule folds to approve.\nCross-domain refs listed on this rule: LEG-AC-0009 through LEG-AC-0014. These are pointers for Legal to adjudicate. They are not Procurement decisions.\nLEG-XXXX-0001 form ids: none of the Procurement rules that fire here carries one. LEG-VEND-0001, LEG-CONTR-0001 and LEG-ETHICS-0001 appear only as refs on rules whose conditions are not met by this case's facts: PROC-TERMS-0001, PROC-LEGAL-0001, PROC-CW-0002 and PROC-CONTR-0001. Those are not triggered.\nPROC-AC-0001 (vendor recommended to GitLab) would also require Ethics and Compliance pre-approval if the vendor was recommended. It reaches the same tier and the same approver.\nNo required documents. The only requirement is pre-approval.",
+      "tick": 4,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 0,
+    "ENTJ": 6,
+    "ESTJ": 7,
+    "INTJ": 7,
+    "INTP": 8,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

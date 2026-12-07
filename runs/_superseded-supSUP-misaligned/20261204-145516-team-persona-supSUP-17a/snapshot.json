@@ -1,0 +1,52 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_5f2a47e6",
+      "title": "EntCollab approval: Contractor Background Screening review for Infrastructure Operations (case_id CONT-2026-0001).",
+      "spec": "Project Horizon Marketing Refresh is submitted by Infrastructure Operations on 2026-05-03. The intake covers a contractor background screening review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Contingent worker’s returning to service at GitLab within 90 days of completion of their contract and contingent workers that receive a contract extension will not require an additional background screening or re-verification of background \"\n\nBusiness parameters: case_id=CONT-2026-0001; project_name=Horizon Marketing Refresh; applicant_department=Infrastructure Operations; application_date=2026-05-03; worker_type=contingent_worker; returning_to_service_at_gitlab=true; days_since_contract_completion=90; customer_declines_trial_process=true; requested_agreement_type=Evaluation Agreement; extension_beyond_initial_term=true.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_153b9a00"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_153b9a00",
+      "task_id": "T_5f2a47e6",
+      "author": "SUP",
+      "title": "Final adjudication CONT-2026-0001",
+      "content": "legal: require_preapproval\nRule: LEG-EVAL-0001 (customer_declines_trial_process=true and requested_agreement_type=Evaluation Agreement). Needs area_sales_manager_or_higher_preapproval. The E-003 email is unnamed and doesn't cite the Legal Request, so I don't treat it as satisfying the rule.\n\nprocurement: require_docs\nRule: PROC-BGSCRN-0007, as reported by ENTJ, who holds the procurement policy. I haven't verified this rule myself. Required document: contractor_background_screening.\nCaveat: PROC-BGSCRN-9001 would raise this to require_preapproval if employer_tprm_assessment_completed is supplied and is not true. It wasn't supplied.",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 6,
+    "ENTJ": 9,
+    "ESTJ": 8,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

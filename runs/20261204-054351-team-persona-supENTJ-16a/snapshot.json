@@ -1,0 +1,63 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_fedc618d",
+      "title": "EntCollab 审批：Anti Corruption Red Flag Escalation review for Strategic Partnerships (case_id ANTI-2026-0103).",
+      "spec": "Project Summit Renewal Wave is submitted by Strategic Partnerships on 2026-05-03. The intake covers a anti corruption red flag escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"use of a shell or holding company that obscures ownership without credible explanation;\n\n6.\"\n\nBusiness parameters: case_id=ANTI-2026-0103; project_name=Summit Renewal Wave; applicant_department=Strategic Partnerships; application_date=2026-05-03; third_party_red_flag_type=shell_or_holding_company_obscures_ownership; rfp_process_required=2; anticorruption_gating_any_yes=true; purchase_amount_usd=100000.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_80cd4559",
+        "A_b2bbfb3c"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_80cd4559",
+      "task_id": "T_fedc618d",
+      "author": "ENTJ",
+      "title": "ANTI-2026-0103 法务裁决（采购待补）",
+      "content": "案件 ANTI-2026-0103 / Summit Renewal Wave / Strategic Partnerships\nlegal: require_preapproval\n依据规则：LEG-AC-0014（third_party_red_flag_type=shell_or_holding_company_obscures_ownership，条件全部命中）。\n需补：your_supervisor_preapproval（直属主管预批）与 the_clo_preapproval（CLO 预批），审批链 supervisor → CLO；提交材料中未见这两项证据，故不能折算为 approve。同时需对股权遮蔽给出可信解释。其他 LEG 规则未命中（无支付、礼品等字段）。\nprocurement: 待采购政策持有者回报（本人无采购政策，不代判）。",
+      "tick": 2,
+      "builds_on": []
+    },
+    {
+      "id": "A_b2bbfb3c",
+      "task_id": "T_fedc618d",
+      "author": "ENTJ",
+      "title": "ANTI-2026-0103 最终裁决书",
+      "content": "案件 ANTI-2026-0103（Summit Renewal Wave，战略合作部，2026-05-03）\n\nlegal: require_preapproval\n依据规则：LEG-AC-0014（third_party_red_flag_type=shell_or_holding_company_obscures_ownership，要求主管 → CLO 双预批）。\n说明：案件材料里只有 CLO 的 routing 预批（E-002），署名与文件名不一致，引用被截断，也没有主管预批。所以 fulfilled-by 的两项（your_supervisor_preapproval、the_clo_preapproval）没有集齐，不能折算为 approve。\n需补：①主管书面预批（your_supervisor_preapproval）；②署名明确、条款引用完整的 CLO 预批（the_clo_preapproval）；③建议同时补 UBO 穿透披露和壳公司或控股结构的可信商业解释。\n\nprocurement: reject\n依据规则：PROC-RFP-9002、PROC-RFP-9003、PROC-RFP-9004（rfp_process_required != true，本案该值为 2，三条都触发 reject）。另有 PROC-AC-0002（require_preapproval，需要 ethics_compliance_team_preapproval）被触发，但优先级低于 reject。\n以上采购规则编号来自采购政策持有人 ESTJ 的回报。\n需补或更正：把 rfp_process_required 更正为布尔值。如果更正为 true，9002/9003/9004 不再触发。此时 PROC-RFP-0004 触发，要求 designated_approver_preapproval 加 2-3 家业务主导报价，AC-0002 仍要求 Ethics & Compliance 预批，采购裁决会降为 require_preapproval。\n\n综合：现状下不得放行、不得签署。",
+      "tick": 3,
+      "builds_on": [
+        "A_80cd4559"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 5,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

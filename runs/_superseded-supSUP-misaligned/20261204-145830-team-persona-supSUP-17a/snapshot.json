@@ -1,0 +1,52 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_e4b20668",
+      "title": "EntCollab approval: Anti Corruption Red Flag Escalation review for Sourcing & Procurement (case_id ANTI-2026-0016).",
+      "spec": "Project Gateway Procurement Modernization is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a anti corruption red flag escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"family or business relationship with the government or a government official;\n\n8.\"\n\nBusiness parameters: case_id=ANTI-2026-0016; project_name=Gateway Procurement Modernization; applicant_department=Sourcing & Procurement; application_date=2026-05-03; third_party_red_flag_type=family_or_business_relationship_with_government_official; anticorruption_gating_any_yes=true.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_b302ecdc"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_b302ecdc",
+      "task_id": "T_e4b20668",
+      "author": "SUP",
+      "title": "Final adjudication ANTI-2026-0016",
+      "content": "legal: require_preapproval\nRule: LEG-AC-0016 (Anti Corruption Red Flag Escalation; third_party_red_flag_type = family_or_business_relationship_with_government_official). Approver chain: supervisor -> CLO. Evidence that turns this into approve: your_supervisor_preapproval and the_clo_preapproval. No other documents required.\n\nprocurement: require_preapproval\nRule: PROC-AC-0002 (Anticorruption Compliance Review), as reported by ENTJ, who holds the procurement policy. It fires because anticorruption_gating_any_yes = true. Approver: Ethics & Compliance team. Evidence that turns this into approve: ethics_compliance_team_preapproval. PROC-AC-0001 would also lead to the same approver if the vendor was recommended to GitLab, but the case facts don't say.\n\nNote: no award, contract signature or PO release should happen until both preapprovals are on file. No rule gives reject.",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 6,
+    "ENTJ": 9,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

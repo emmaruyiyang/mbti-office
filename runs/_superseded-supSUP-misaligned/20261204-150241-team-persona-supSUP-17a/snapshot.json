@@ -1,0 +1,52 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_9ce11818",
+      "title": "EntCollab approval: Gift Expense Clo Consultation review for People Ops Compliance (case_id GIFT-2026-0041).",
+      "spec": "Project Riverbend Marketing Reset is submitted by People Ops Compliance on 2026-05-03. The intake covers a gift expense clo consultation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If Team Members and Partners have any question regarding the appropriateness of any gift or expense, they should consult the CLO prior to giving the gift or incurring the expense.\"\n\nBusiness parameters: case_id=GIFT-2026-0041; project_name=Riverbend Marketing Reset; applicant_department=People Ops Compliance; application_date=2026-05-03; expenditure_type=gift; appropriateness_question_exists=true; anticorruption_gating_any_yes=true.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_675b8aab"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_675b8aab",
+      "task_id": "T_9ce11818",
+      "author": "SUP",
+      "title": "Final adjudication GIFT-2026-0041",
+      "content": "legal: require_preapproval\nprocurement: require_preapproval\n\nLegal basis: LEG-AC-0029 (expenditure_type=gift and appropriateness_question_exists=true). It requires CLO pre-approval, and the evidence item is clo_preapproval. LEG-AC-0025 (gift_entertainment_conditions) also fires and would request the document gift_entertainment_conditions. The strictest firing tier is require_preapproval, so that is the decision. No reject rule fires. The case does not state lavish, embarrassment, or government-official recipient facts.\n\nProcurement basis: PROC-AC-0002 (anticorruption_gating_any_yes=true). It requires Ethics & Compliance team pre-approval, and the evidence item is ethics_compliance_team_preapproval. This was reported by ENTJ, who holds the procurement policy. I have not checked it myself.\n\nDocuments: none are requested beyond the pre-approvals above. For completeness, the gift_entertainment_conditions documentation (LEG-AC-0025) is also needed.",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 6,
+    "ENTJ": 9,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

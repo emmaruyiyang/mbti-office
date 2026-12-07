@@ -1,0 +1,52 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_cd1f0007",
+      "title": "EntCollab approval: Accrued Liability Recording review for Sourcing & Procurement (case_id ACCR-2026-0065).",
+      "spec": "Project Indigo Cloud Migration is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a accrued liability recording review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"We require that all expenses be recorded where expense exceeds $5K USD or above, in the period the expense was incurred.\"\n\nBusiness parameters: case_id=ACCR-2026-0065; project_name=Indigo Cloud Migration; applicant_department=Sourcing & Procurement; application_date=2026-05-03; expense_amount_usd=5000; confidential_information_exchange=true.\n\nThis case needs a decision from each of these approval roles: Finance (finance), Legal (legal).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_6478d5e5"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_6478d5e5",
+      "task_id": "T_cd1f0007",
+      "author": "SUP",
+      "title": "Final adjudication ACCR-2026-0065 (Indigo Cloud Migration)",
+      "content": "finance: require_docs\nlegal: require_preapproval\n\nRule ids (copied verbatim from the role holders):\n- finance: FIN-ACCR-0001 (Accrued Liability Recording). The condition expense_amount_usd >= 5000 is met, since the expense is exactly 5000. Quote: \"We require that all expenses be recorded where expense exceeds $5K USD or above, in the period the expense was incurred.\"\n- legal: LEG-NDA-0007 (Nda Execution). The condition confidential_information_exchange == true is met. Quote: \"Prior to exchanging any confidential information, GitLab and a potential Vendor should execute a Mutual Non-Disclosure Agreement.\"\n\nAdditional documents:\n- Finance requires accrued_liability_recording. This is evidence that the expense is recorded in the period it was incurred. The intake gives no service period or period-incurred date. If the evidence is supplied, the rule folds to approve.\n- Legal requires designated_approver_preapproval and no documents. The rule does not name the approver chain. With that preapproval, the rule folds to approve.\n\nCaveats:\n- The Finance rules on legal contingency (FIN-ACCR-0004) and legal professional fee (FIN-ACCR-0002) were not triggered, because nothing in the case says it is either.\n- The Legal rules LEG-NDA-0001, 0004, 0005, 0006 and LEG-CNTRCT-0001 need fields the intake doesn't give. These are new counterparty, vendor type and vendor work. If any of them applies, it would be at the same tier or a lighter one.\n- The intake shows no NDA status.",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 6,
+    "ENTJ": 8,
+    "ESTJ": 8,
+    "INTJ": 8,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

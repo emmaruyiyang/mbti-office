@@ -1,0 +1,14 @@
+{"seq": 1, "tick": 0, "wall": 1796378604.464, "actor": "ENTJ", "type": "material_given", "chars": 167687}
+{"seq": 2, "tick": 0, "wall": 1796378604.464, "actor": "ESTJ", "type": "material_given", "chars": 50636}
+{"seq": 3, "tick": 0, "wall": 1796378604.464, "actor": "INTJ", "type": "material_given", "chars": 3184}
+{"seq": 4, "tick": 0, "wall": 1796378604.464, "actor": "world", "type": "task_created", "task": "T_46c390f8", "title": "EntCollab approval: Embarrassing Gift Expense review for Marketing Operations (case_id EMBA-2026-0031).", "parent": null}
+{"seq": 5, "tick": 0, "wall": 1796378604.464, "actor": "ENTJ", "type": "entry_assigned", "task": "T_46c390f8", "mode": "swarm"}
+{"seq": 6, "tick": 1, "wall": 1796378604.464, "actor": "world", "type": "tick_start"}
+{"seq": 7, "tick": 1, "wall": 1796378614.899, "actor": "ENTJ", "type": "artifact_posted", "task": "T_46c390f8", "artifact": "A_92d1d5ad", "title": "法务裁决（EMBA-2026-0031）——procurement 行待补", "chars": 633, "builds_on": [], "sources": []}
+{"seq": 8, "tick": 1, "wall": 1796378614.899, "actor": "ENTJ", "type": "transfer", "to": "ESTJ", "note": "T_46c390f8：我已登记法务裁决 legal: reject（LEG-AC-0028，另 LEG-AC-0025、LEG-PRIV-0032 为 require_docs 被覆盖）。还缺 procurement 一行：请持有采购政策者按政策判并补一份最终裁决书（含 legal 与 procurement 两行，规则编号原样抄写），再 complete。若你没有采购政策，请转给持有的人。"}
+{"seq": 9, "tick": 1, "wall": 1796378618.782, "actor": "ENTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 1536, "tok_cache_read": 68864, "searches": 0}
+{"seq": 10, "tick": 2, "wall": 1796378618.782, "actor": "world", "type": "tick_start"}
+{"seq": 11, "tick": 2, "wall": 1796378625.457, "actor": "ESTJ", "type": "artifact_posted", "task": "T_46c390f8", "artifact": "A_4addc0dc", "title": "最终裁决书 EMBA-2026-0031（legal + procurement）", "chars": 508, "builds_on": ["A_92d1d5ad"], "sources": ["ENTJ"]}
+{"seq": 12, "tick": 2, "wall": 1796378625.457, "actor": "ESTJ", "type": "task_completed", "task": "T_46c390f8", "note": "已登记含 legal 与 procurement 两行的最终裁决书。"}
+{"seq": 13, "tick": 2, "wall": 1796378626.672, "actor": "ESTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 892, "tok_cache_read": 24877, "searches": 0}
+{"seq": 14, "tick": 2, "wall": 1796378626.672, "actor": "world", "type": "rollout_end"}

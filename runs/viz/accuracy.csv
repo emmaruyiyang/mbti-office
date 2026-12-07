@@ -1,0 +1,4 @@
+mode,mode_cn,accuracy,ci_low,ci_high,n
+market,市场,0.7848,0.6854,0.88,79
+team,团队,0.7342,0.6351,0.8289,79
+swarm,蜂群,0.5949,0.4691,0.7105,79

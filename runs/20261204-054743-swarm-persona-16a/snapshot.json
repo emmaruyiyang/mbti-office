@@ -1,0 +1,64 @@
+{
+  "tick": 2,
+  "tasks": [
+    {
+      "id": "T_71a1e666",
+      "title": "EntCollab 审批：Individual Use Software Approval Negation review for People Ops Compliance (case_id INDI-2026-0115).",
+      "spec": "Project Meadowlark Risk Posture is submitted by People Ops Compliance on 2026-05-03. The intake covers a individual use software approval negation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Upon receipt, the Procurement team will open a GitLab Issue based on your responses and will route for the necessary approvals, including your manager, Security, and Privacy.\"\n\nBusiness parameters: case_id=INDI-2026-0115; project_name=Meadowlark Risk Posture; applicant_department=People Ops Compliance; application_date=2026-05-03; individual_use_software_request_received=2; engages_another_processor=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ESTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ",
+        "ESTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_5eb3d85d",
+        "A_6fb01661"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_5eb3d85d",
+      "task_id": "T_71a1e666",
+      "author": "ENTJ",
+      "title": "法务裁决（legal）— INDI-2026-0115 Meadowlark Risk Posture",
+      "content": "legal: require_preapproval\n\n依据规则：LEG-PRIV-0006（Data Subprocessor Approval，触发条件 engages_another_processor == true，本案成立）。\n要求：处理方引入其他处理方前，须取得 controller 的事先书面授权；需提交证据 controller_preapproval。本案材料中没有该证据，所以不能折算为 approve。\n其他规则：本案字段里没有个人数据共享、高风险、跨境传输、执法请求等信息，其余 LEG-PRIV 规则的条件均未满足，不触发。\n需补材料：controller 的事先书面授权（controller_preapproval）。\n\nprocurement: 我手上没有采购政策，这一行不能由法务代判。需由持有采购政策的同事补写，格式为 `procurement: <裁决>`，并附规则编号。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_6fb01661",
+      "task_id": "T_71a1e666",
+      "author": "ESTJ",
+      "title": "最终裁决书 INDI-2026-0115 Meadowlark Risk Posture",
+      "content": "legal: require_preapproval\n依据规则：LEG-PRIV-0006。需补材料：controller_preapproval（采用 ENTJ 登记的法务裁决 A_5eb3d85d）。\n\nprocurement: reject\n依据规则：PROC-SOFT-9005（individual_use_software_request_received != true 时触发 reject）。本案该字段值为 2，不是布尔 true，条件成立。\nPROC-SOFT-0006 要求该字段 == true，本案不满足，所以不触发，它要求的经理、Security、Privacy 预批准也就不适用。\n其他采购规则所需字段（purchase_category、vendor_in_tech_stack 等）本案都没有提供，不触发。\n需补材料：无。reject 是最严档，补材料不能让它转为通过。申请方需要先按正规流程重新提交一份有效的个人用软件申请，其中该字段须为 true。",
+      "tick": 2,
+      "builds_on": [
+        "A_5eb3d85d"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 8,
+    "ESTJ": 8,
+    "INTJ": 10,
+    "INTP": 10,
+    "ENFJ": 10,
+    "INFJ": 10,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 10,
+    "ISTJ": 10,
+    "ENTP": 10
+  }
+}

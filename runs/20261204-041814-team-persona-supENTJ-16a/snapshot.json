@@ -1,0 +1,63 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_2c029cdf",
+      "title": "EntCollab 审批：Contractor Background Screening review for Infrastructure Operations (case_id CONT-2026-0001).",
+      "spec": "Project Horizon Marketing Refresh is submitted by Infrastructure Operations on 2026-05-03. The intake covers a contractor background screening review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Contingent worker’s returning to service at GitLab within 90 days of completion of their contract and contingent workers that receive a contract extension will not require an additional background screening or re-verification of background \"\n\nBusiness parameters: case_id=CONT-2026-0001; project_name=Horizon Marketing Refresh; applicant_department=Infrastructure Operations; application_date=2026-05-03; worker_type=contingent_worker; returning_to_service_at_gitlab=true; days_since_contract_completion=90; customer_declines_trial_process=true; requested_agreement_type=Evaluation Agreement; extension_beyond_initial_term=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_3ee984c8",
+        "A_e1abca5c"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_3ee984c8",
+      "task_id": "T_2c029cdf",
+      "author": "ENTJ",
+      "title": "法务（legal）裁决 - CONT-2026-0001（采购行待补）",
+      "content": "legal: require_preapproval\n依据规则：LEG-EVAL-0001（customer_declines_trial_process=true 且 requested_agreement_type=Evaluation Agreement，触发）。\n需补：Area Sales Manager 或更高级别的预批准（area_sales_manager_or_higher_preapproval）。提交材料中没有该证据，所以不能折算为 approve。\n其他法务规则（材料审查、SAFE 披露等）所需字段在本案中都没有，不触发。LEG-MAT-9001 和 LEG-MATREV-9002 针对的是视频材料场景，本案没有该场景，所以我没有适用。\nprocurement: （待持有采购政策的同事给出裁决后合并）",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_e1abca5c",
+      "task_id": "T_2c029cdf",
+      "author": "ENTJ",
+      "title": "最终裁决书 - CONT-2026-0001",
+      "content": "legal: require_preapproval\nprocurement: require_preapproval\n\n【法务依据】LEG-EVAL-0001（customer_declines_trial_process=true 且 requested_agreement_type=Evaluation Agreement，两条件均满足，规则触发）。裁决档位 require_preapproval。需补：Area Sales Manager 或更高职级的具名预批（area_sales_manager_or_higher_preapproval）。现有 E-003 预批邮件签发人未具名、无确切职级、自称法务领域且只批 routing，不足以视为满足，需重新提供。另需补 Legal Request 及其 Request Form（含客户联系人、评估时长、用户数等）。其余 LEG 规则所需字段本案未提供，不触发。\n\n【采购依据】PROC-BGSCRN-9001（employer_tprm_assessment_completed 未给出，按非 true 处理）→ require_preapproval，需补指定审批人预批，或提供雇主 TPRM 评估已完成且 favorable 的证据。另 PROC-BGSCRN-0007 触发（contingent_worker、returning=true、days=90）→ require_docs，需补 contractor_background_screening 证据。取最严档为 require_preapproval。（采购规则由 ESTJ 核对，非本人持有政策。）\n\n补充说明：90 天按“≤90”处于豁免范围；背景审查报告提到的缓解措施附录缺失，建议一并补齐。",
+      "tick": 3,
+      "builds_on": [
+        "A_3ee984c8"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 6,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 10,
+    "ENFJ": 10,
+    "INFJ": 10,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 10,
+    "ISTJ": 10,
+    "ENTP": 10
+  }
+}

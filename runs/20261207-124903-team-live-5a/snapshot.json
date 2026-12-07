@@ -1,0 +1,40 @@
+{
+  "tick": 1,
+  "tasks": [
+    {
+      "id": "T_37e18483",
+      "title": "Plan a two-day team offsite for 16 people on a $4,000 budget: the agenda, the one decision",
+      "spec": "Plan a two-day team offsite for 16 people on a $4,000 budget: the agenda, the one decision that must come out of it, and who owns each session.\n\nWork on this together. Split it up if that helps, hand pieces to whoever fits, and talk to each other when you need something you do not have.\nWhen the answer is ready, register it under this task with post_artifact, then mark the task complete.",
+      "parent": null,
+      "status": "done",
+      "holder": "INTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "INTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_f4fb0888"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_f4fb0888",
+      "task_id": "T_37e18483",
+      "author": "INTJ",
+      "title": "Two-day offsite plan: 16 people, $4,000",
+      "content": "THE ONE DECISION: Which single priority the team commits to for the next two quarters, and what we stop doing to make room for it. Output = one-page written commitment with named owner, success metric, and a 'stop list', signed off by the team lead before leaving Day 2.\n\nBUDGET ($250/person; local venue, no travel): venue/meeting room 2 days $900; food and drinks $1,700 (lunches, snacks, coffee, one working dinner portion); team dinner/activity Day 1 evening $700; materials, printing, facilitation supplies $250; contingency $450. Total $4,000.\n\nAGENDA\nDay 1 (9:00-17:30, dinner 18:30)\n- 9:00-9:30 Opening: goal, the decision, ground rules. Owner: ENFJ (also hosts/sets tone)\n- 9:30-11:00 State of the team: data on results, pain points, anonymous pre-survey readout. Owner: INTJ\n- 11:15-12:30 Customer/market reality check: 3 lessons, 3 threats. Owner: ISTP\n- 12:30-13:30 Lunch\n- 13:30-15:30 Idea generation in 4 groups of 4: candidate priorities (diverge, then cluster to 5-6 options). Owner: ENFP\n- 15:45-17:30 Criteria and scoring: impact, effort, risk, fit; shortlist to 3. Owner: ENTJ\n- 18:30 Team dinner/casual activity (budgeted $700). Owner: ENFJ\nDay 2 (9:00-16:00)\n- 9:00-9:30 Recap, overnight reflections. Owner: ENFJ\n- 9:30-11:30 Stress test the 3 finalists: pre-mortem and red team. Owner: INTJ\n- 11:45-12:45 DECISION session: fist-of-five consensus, lead breaks tie; record the stop list. Owner: ENTJ (facilitates), team lead decides\n- 12:45-13:45 Lunch\n- 13:45-15:15 Turn decision into 90-day plan: milestones, owners, metrics. Owner: ENTJ with ISTP for feasibility\n- 15:15-15:45 Commitments and risks: each person states one commitment. Owner: ENFJ\n- 15:45-16:00 Retro and close; circulate the one-pager within 48h. Owner: INTJ\n\nPRE-WORK (week before): book venue (ISTP), send anonymous survey (ENFJ), pre-read data pack (INTJ), logistics/food order (ISTP), ideas pre-submission (ENFP).\nFOLLOW-UP: 30-day check-in on the commitment, owned by the named priority owner.\nRISKS: sprawl (ENFP ideas) controlled by time-boxing and scoring criteria; no decision, so the lead tie-break is agreed in advance; overspend, covered by contingency.",
+      "tick": 1,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "INTJ": 8,
+    "ENTJ": 10,
+    "ENFJ": 10,
+    "ENFP": 10,
+    "ISTP": 10
+  }
+}

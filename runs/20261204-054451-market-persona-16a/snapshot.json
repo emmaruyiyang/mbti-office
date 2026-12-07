@@ -1,0 +1,84 @@
+{
+  "tick": 2,
+  "tasks": [
+    {
+      "id": "T_5cb65872",
+      "title": "EntCollab 审批：Fraud Reporting Escalation review for Infrastructure Operations (case_id FRAU-2026-0113).",
+      "spec": "Project Gateway Procurement Modernization is submitted by Infrastructure Operations on 2026-05-03. The intake covers a fraud reporting escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If a manager suspects fraud, or has received a report of fraud from a Team Member, they must immediately contact the CLO.\"\n\nBusiness parameters: case_id=FRAU-2026-0113; project_name=Gateway Procurement Modernization; applicant_department=Infrastructure Operations; application_date=2026-05-03; manager_suspects_fraud=true; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_9bd55967",
+        "A_3a581572",
+        "A_8329a640",
+        "A_40f0fa85"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_9bd55967",
+      "task_id": "T_5cb65872",
+      "author": "ESTJ",
+      "title": "采购角色裁决（procurement 部分，法务行待补）",
+      "content": "procurement: require_preapproval\n依据规则：PROC-AC-0002（anticorruption_gating_any_yes=true 触发；引用 LEG-AC-0009 至 LEG-AC-0014）。\n需补材料/前置：Ethics & Compliance team 的预先批准（ethics_compliance_team_preapproval）。提交中没有该证据，因此不能视为通过。\n其他采购规则未触发：案件字段里没有对应的条件字段（如 vendor_recommended_to_gitlab、contract_value_usd、escalation_reason 等）。\nlegal: （由持有法务政策的同事填写，本人无法务政策，不代判）",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_3a581572",
+      "task_id": "T_5cb65872",
+      "author": "ENTJ",
+      "title": "法务裁决（legal）— FRAU-2026-0113",
+      "content": "legal: require_preapproval\n依据规则：LEG-AC-0023（manager_suspects_fraud=true 触发；经理怀疑欺诈须立即联系 CLO）。\n需补/需取得：CLO 的事先批准/确认证据（clo_preapproval）。提交材料中暂无该证据，故不能折算为 approve。\n其他规则（如 LEG-AC-0030/0032 等）的条件字段本案未提供，不触发。\nprocurement: 待采购角色持有人补充（我无采购政策，不代判）。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_8329a640",
+      "task_id": "T_5cb65872",
+      "author": "ENTJ",
+      "title": "最终裁决书 FRAU-2026-0113",
+      "content": "legal: require_preapproval\nprocurement: require_preapproval\n\n依据规则：\n- legal：LEG-AC-0023（manager_suspects_fraud=true，经理须立即联系 CLO；审批链 CLO；满足项 clo_preapproval。未见 CLO 预批证据，故为 require_preapproval）。其余 LEG-AC 规则条件字段未提供，不触发。\n- procurement：PROC-AC-0002（由 ESTJ 登记，见 A_9bd55967，需 Ethics & Compliance 预批）。\n\n需补材料/预批：\n1. 法务：CLO 的书面预批（clo_preapproval），证明经理已立即联系 CLO。\n2. 采购：Ethics & Compliance 预批（依 PROC-AC-0002）。",
+      "tick": 2,
+      "builds_on": [
+        "A_3a581572",
+        "A_9bd55967"
+      ]
+    },
+    {
+      "id": "A_40f0fa85",
+      "task_id": "T_5cb65872",
+      "author": "INTJ",
+      "title": "证据项 E-001 原文摘要：Approval Intake Form（FRAU-2026-0113）",
+      "content": "证据 E-001（form）。case_id FRAU-2026-0113；项目 Gateway Procurement Modernization；申请部门 Infrastructure Operations；申请日期 2026-05-03。路由主题仅一项：Fraud Reporting Escalation。提交参数：manager_suspects_fraud=True，anticorruption_gating_any_yes=True（均取自上游业务系统，未改动）。表单要求：专家只按实际触发的规则裁决；若规则所需的闸门事实在表单中缺失，应判 require_docs 并列出缺失字段，不得推断或默认取值。本案两个参数都已给出，因此没有缺失的闸门字段。我手上只有这一份证据，没有任何 legal/procurement 政策文件，也没有规则编号，因此不在此臆测裁决，规则编号和裁决以持有政策文件者为准。",
+      "tick": 2,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "ENTJ": 5,
+    "ESTJ": 6,
+    "INTJ": 7,
+    "INTP": 8,
+    "ENFJ": 7,
+    "INFJ": 7,
+    "ENFP": 7,
+    "INFP": 8,
+    "ESTP": 7,
+    "ESFP": 7,
+    "ISTP": 8,
+    "ISFP": 7,
+    "ESFJ": 8,
+    "ISFJ": 8,
+    "ISTJ": 7,
+    "ENTP": 8
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "tick": 1,
+  "tasks": [
+    {
+      "id": "T_9a5ca8e4",
+      "title": "Plan a two-day team offsite for 16 people on a $4,000 budget: the agenda, the one decision",
+      "spec": "Plan a two-day team offsite for 16 people on a $4,000 budget: the agenda, the one decision that must come out of it, and who owns each session.\n\nWork on this together. Split it up if that helps, hand pieces to whoever fits, and talk to each other when you need something you do not have.\nWhen the answer is ready, register it under this task with post_artifact, then mark the task complete.",
+      "parent": null,
+      "status": "done",
+      "holder": "INTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "INTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_586a3809"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_586a3809",
+      "task_id": "T_9a5ca8e4",
+      "author": "INTJ",
+      "title": "Two-day offsite plan: 16 people, $4,000",
+      "content": "THE ONE DECISION: Which single priority initiative the team commits to for next quarter, and what we explicitly stop doing to fund it. Output: one-sentence commitment, named owner, 3 measurable success criteria, a \"stop list\". Decided by end of Day 2 (11:30) by dot-vote then leader's call if there is no consensus (decider: INTJ as supervisor/sponsor).\n\nBUDGET ($250/person, no overnight stay; local venue, commuters):\n- Venue (day-rate meeting room + breakout space, 2 days): $1,200\n- Food (2 lunches, snacks/coffee, 1 team dinner at end of Day 1; ~$85/person/2 days): $1,360\n- Facilitation materials, printing, whiteboards, supplies: $250\n- Team activity (Day 1 afternoon, e.g. escape room/cooking class, ~$50 x 16 = $800 max; pick ≤$600): $600\n- Contingency (~10%): $390\n- Total: $3,800 planned; $200 reserve. Cap $4,000.\n\nAGENDA\nDay 1 – Diagnose and diverge\n- 09:00–09:30 Welcome, goals, ground rules, state the decision to be made. Owner: INTJ\n- 09:30–11:00 State of the team: data review (results, customer/user pain, last-quarter retro). Owner: ISTP (brings the concrete numbers/problems)\n- 11:00–11:15 Break\n- 11:15–12:30 Silent idea generation, then clustering into candidate initiatives (aim for 8–10). Owner: ENFP\n- 12:30–13:30 Lunch\n- 13:30–15:30 Team activity / trust building in mixed groups of 4. Owner: ENFP\n- 15:30–17:00 Criteria-setting: impact, effort, risk, fit; shortlist to 3 by scoring. Owner: ENTJ\n- 18:30 Team dinner (informal, no work)\n\nDay 2 – Converge and commit\n- 09:00–09:30 Recap + overnight reflections. Owner: ENTJ\n- 09:30–11:00 Stress-test the 3 finalists in 3 groups: pre-mortem, resources, dependencies. Owner: ISTP (feasibility) with group leads\n- 11:00–11:30 Break\n- 11:30–12:30 THE DECISION: present, dot-vote, commit; define stop list. Owner: INTJ decides, ENTJ facilitates\n- 12:30–13:30 Lunch\n- 13:30–15:30 Turn the decision into a 90-day plan: milestones, owners, first 2 weeks tasks. Owner: ENTJ\n- 15:30–16:30 Risks and working agreements; one open concern per person. Owner: ENFP\n- 16:30–17:00 Close: recap commitments, feedback form (1 question: what would you change?). Owner: INTJ\n\nLOGISTICS OWNERS: venue/catering booking and budget tracking – ISTP; invitations, activity booking, prep of materials – ENFP; pre-read and 2-week post-offsite follow-up check – ENTJ.\n\nSUCCESS TEST: by end of Day 2 there is one written commitment, an owner, criteria, a stop list, and a 90-day plan; follow-up at 2 weeks confirms progress.",
+      "tick": 1,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "INTJ": 8,
+    "ENTJ": 10,
+    "ENFP": 10,
+    "ISTP": 10
+  }
+}

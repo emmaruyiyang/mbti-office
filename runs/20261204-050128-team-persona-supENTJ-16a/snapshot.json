@@ -1,0 +1,63 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_8c4f2263",
+      "title": "EntCollab 审批：Embarrassing Gift Expense review for Customer Success (case_id EMBA-2026-0029).",
+      "spec": "Project Quailridge Sourcing Pilot is submitted by Customer Success on 2026-05-03. The intake covers a embarrassing gift expense review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Any gift or expense that is lavish or might otherwise prove embarrassing for the Company is prohibited.\"\n\nBusiness parameters: case_id=EMBA-2026-0029; project_name=Quailridge Sourcing Pilot; applicant_department=Customer Success; application_date=2026-05-03; expenditure_type=gift; company_embarrassment_risk=true; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_f1f0d025",
+        "A_8d3caca4"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_f1f0d025",
+      "task_id": "T_8c4f2263",
+      "author": "ENTJ",
+      "title": "法务裁决（EMBA-2026-0029）— 待并入采购",
+      "content": "legal: reject\n依据：LEG-AC-0028（expenditure_type=gift 且 company_embarrassment_risk=true → reject；原文\"Any gift or expense that is lavish or might otherwise prove embarrassing for the Company is prohibited.\"）。\n同时触发但被覆盖的规则：LEG-AC-0025（gift → require_docs，需补 gift_entertainment_conditions 七项条件证明）。优先级 reject 最高，故最终为 reject。\n未触发：LEG-AC-0026（无政府官员/不当目的）、LEG-AC-0027（未给出 expenditure_lavish=true）。\nprocurement: 待采购政策持有者回复后补入。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_8d3caca4",
+      "task_id": "T_8c4f2263",
+      "author": "ENTJ",
+      "title": "最终裁决书 EMBA-2026-0029",
+      "content": "legal: reject\nprocurement: require_preapproval\n\n一、法务（legal）依据规则：LEG-AC-0028（expenditure_type=gift 且 company_embarrassment_risk=true，触发 reject）。原文：“Any gift or expense that is lavish or might otherwise prove embarrassing for the Company is prohibited.”\n同时触发但档位较低的规则：LEG-AC-0025（gift，要求补 gift_entertainment_conditions 证据）。按优先级 reject > require_preapproval > require_docs，最终为 reject。\nLEG-AC-0027（lavish）、LEG-AC-0026（政府官员）、LEG-AC-0029（有疑问咨询 CLO）的条件字段（expenditure_lavish、recipient_category、appropriateness_question_exists）本案未提供，不触发。\n\n二、采购（procurement）依据规则：PROC-AC-0002（anticorruption_gating_any_yes=true）。该裁决由持有采购政策的 ESTJ 提供，我未亲自核对原文。\n需补材料：ethics_compliance_team_preapproval（Ethics & Compliance 团队的事先批准证据）。补齐后采购规则折为 approve。\n待确认：若案件涉及 GitLab 采购（purchase_made_by_gitlab=true），PROC-TERMS-0001 会要求 executed terms and conditions，本案暂无该字段，未计入。\n\n三、补充说明：提交材料缺金额、收礼方身份、礼品描述和具体哪几项 gating 为 yes。法务裁决为 reject，不依赖这些字段。若申请人要重新提交，需补齐这些信息和 gift_entertainment_conditions 证据。",
+      "tick": 3,
+      "builds_on": [
+        "A_f1f0d025"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 6,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 10,
+    "INFJ": 10,
+    "ENFP": 9,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 9,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 10,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

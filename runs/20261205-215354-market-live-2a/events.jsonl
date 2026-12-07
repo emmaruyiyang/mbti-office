@@ -1,0 +1,10 @@
+{"seq": 1, "tick": 0, "wall": 1796525635.928, "actor": "world", "type": "task_created", "task": "T_2d35a363", "title": "Name one open-source vector database that suits a 50M-document RAG system, and say why in ", "parent": null}
+{"seq": 2, "tick": 1, "wall": 1796525635.929, "actor": "world", "type": "tick_start"}
+{"seq": 3, "tick": 1, "wall": 1796525648.174, "actor": "INTP", "type": "claim_intent", "task": "T_2d35a363", "bid": 7, "why": "Small, precise task; I can answer it directly."}
+{"seq": 4, "tick": 1, "wall": 1796525648.238, "actor": "ENTJ", "type": "claim_intent", "task": "T_2d35a363", "bid": 9, "why": "Small, well-defined task; I can decide and deliver it directly."}
+{"seq": 5, "tick": 1, "wall": 1796525649.25, "actor": "INTP", "type": "llm_usage", "calls": 2, "tok_in": 859, "tok_out": 171, "tok_cache_read": 8043, "searches": 0}
+{"seq": 6, "tick": 1, "wall": 1796525650.221, "actor": "ENTJ", "type": "message_sent", "to": ["INTP"], "body": "I've claimed T_2d35a363. My pick is Milvus (distributed, supports billion-scale, HNSW/IVF/DiskANN indexes). If you see a real flaw, such as ops complexity or a better fit like Qdrant, tell me in one line. Otherwise I'll post the answer next tick."}
+{"seq": 7, "tick": 1, "wall": 1796525650.221, "actor": "ENTJ", "type": "llm_usage", "calls": 2, "tok_in": 865, "tok_out": 357, "tok_cache_read": 8074, "searches": 0}
+{"seq": 8, "tick": 1, "wall": 1796525650.221, "actor": "ENTJ", "type": "claim", "task": "T_2d35a363", "contested": true, "bid": 9, "rivals": ["INTP"], "all_bids": {"INTP": 7, "ENTJ": 9}}
+{"seq": 9, "tick": 1, "wall": 1796525650.221, "actor": "INTP", "type": "claim_denied", "task": "T_2d35a363", "holder": "ENTJ", "bid": 7, "win_bid": 9}
+{"seq": 10, "tick": 1, "wall": 1796525650.221, "actor": "world", "type": "rollout_end"}

@@ -1,0 +1,86 @@
+{
+  "tick": 8,
+  "tasks": [
+    {
+      "id": "T_063a4c15",
+      "title": "EntCollab approval: Gift Expense Clo Consultation review for Revenue Operations (case_id GIFT-2026-0022).",
+      "spec": "Project Cascade Identity Pilot is submitted by Revenue Operations on 2026-05-03. The intake covers a gift expense clo consultation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nBusiness parameters: case_id=GIFT-2026-0022; project_name=Cascade Identity Pilot; applicant_department=Revenue Operations; application_date=2026-05-03; expenditure_type=gift; anticorruption_gating_any_yes=true.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": []
+    },
+    {
+      "id": "T_2464f028",
+      "title": "Legal review GIFT-2026-0022",
+      "spec": "Using the Legal policy documents you hold, adjudicate case GIFT-2026-0022 (gift expense, Revenue Operations, Cascade Identity Pilot, anticorruption_gating_any_yes=true). Return 'legal: <approve/reject/require_docs/require_preapproval/not_applicable>', the verbatim rule id (LEG-XXXX-0001 form), and any required documents.",
+      "parent": "T_063a4c15",
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ISTJ"
+      ],
+      "notes": [
+        "SUP assigned to ISTJ: If you hold the Legal policy docs, adjudicate and submit back with decision, verbatim rule id, required docs. If you don't hold them, say so and who might."
+      ],
+      "artifacts": []
+    },
+    {
+      "id": "T_51b58d65",
+      "title": "Procurement review GIFT-2026-0022",
+      "spec": "Using the Procurement policy documents you hold, adjudicate case GIFT-2026-0022 (gift expense, Revenue Operations, Cascade Identity Pilot, anticorruption_gating_any_yes=true). Return 'procurement: <decision>', the verbatim rule id, and any required documents.",
+      "parent": "T_063a4c15",
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTJ"
+      ],
+      "notes": [
+        "SUP assigned to ESTJ: If you hold the Procurement policy docs, adjudicate and submit back with decision, verbatim rule id, required docs. If you don't hold them, say so and who might."
+      ],
+      "artifacts": [
+        "A_3aadb67e"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_3aadb67e",
+      "task_id": "T_51b58d65",
+      "author": "ESTJ",
+      "title": "Procurement adjudication GIFT-2026-0022",
+      "content": "procurement: require_preapproval\nRule: PROC-AC-0002 (Anticorruption Compliance Review). Trigger: anticorruption_gating_any_yes == true.\nApprover: Ethics & Compliance team must consider whether the vendor presents unacceptably high compliance risk.\nRequired evidence/docs: ethics_compliance_team_preapproval. With this evidence, the rule folds to approve.\nOther rules: none fire on the stated fields. PROC-AC-0001 would fire only if the vendor was recommended to GitLab, and that is not stated. PROC-TERMS-0001 would fire only if purchase_made_by_gitlab is true, and that is not stated. The urgent-request rules would fire only if the lead time is under 5 days, and that is not stated.\nCross-domain refs: LEG-AC-0009 to LEG-AC-0014.",
+      "tick": 2,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 2,
+    "ENTJ": 8,
+    "ESTJ": 6,
+    "INTJ": 9,
+    "INTP": 10,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 9,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 9,
+    "ISTJ": 8,
+    "ENTP": 10
+  }
+}

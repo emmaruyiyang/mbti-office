@@ -1,0 +1,14 @@
+{"seq": 1, "tick": 0, "wall": 1796380086.892, "actor": "ENTJ", "type": "material_given", "chars": 43934}
+{"seq": 2, "tick": 0, "wall": 1796380086.892, "actor": "ESTJ", "type": "material_given", "chars": 20296}
+{"seq": 3, "tick": 0, "wall": 1796380086.892, "actor": "INTJ", "type": "material_given", "chars": 1968}
+{"seq": 4, "tick": 0, "wall": 1796380086.892, "actor": "world", "type": "task_created", "task": "T_758902eb", "title": "EntCollab approval: Vendor Financial Viability Check review for Channel Partnerships (case_id VEND-2026-0078).", "parent": null}
+{"seq": 5, "tick": 0, "wall": 1796380086.892, "actor": "ENTJ", "type": "entry_assigned", "task": "T_758902eb", "mode": "swarm"}
+{"seq": 6, "tick": 1, "wall": 1796380086.892, "actor": "world", "type": "tick_start"}
+{"seq": 7, "tick": 1, "wall": 1796380094.865, "actor": "ENTJ", "type": "artifact_posted", "task": "T_758902eb", "artifact": "A_9fd4959b", "title": "法务裁决（VEND-2026-0078）", "chars": 357, "builds_on": [], "sources": []}
+{"seq": 8, "tick": 1, "wall": 1796380094.866, "actor": "ENTJ", "type": "transfer", "to": "ESTJ", "note": "法务裁决已登记：legal: require_preapproval，依据 LEG-PRIV-0004，需补 designated_approver_preapproval。还缺 procurement 一行。请由持有采购政策的人判定后，在最终裁决书里合并两行并完成任务 T_758902eb。若你没有采购政策，请继续转给可能持有的人。"}
+{"seq": 9, "tick": 1, "wall": 1796380098.381, "actor": "ENTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 1182, "tok_cache_read": 21002, "searches": 0}
+{"seq": 10, "tick": 2, "wall": 1796380098.381, "actor": "world", "type": "tick_start"}
+{"seq": 11, "tick": 2, "wall": 1796380103.361, "actor": "ESTJ", "type": "artifact_posted", "task": "T_758902eb", "artifact": "A_c43707ba", "title": "最终裁决书 VEND-2026-0078", "chars": 344, "builds_on": ["A_9fd4959b"], "sources": ["ENTJ"]}
+{"seq": 12, "tick": 2, "wall": 1796380103.361, "actor": "ESTJ", "type": "task_completed", "task": "T_758902eb", "note": "已合并法务与采购两行裁决。"}
+{"seq": 13, "tick": 2, "wall": 1796380104.499, "actor": "ESTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 677, "tok_cache_read": 12253, "searches": 0}
+{"seq": 14, "tick": 2, "wall": 1796380104.5, "actor": "world", "type": "rollout_end"}

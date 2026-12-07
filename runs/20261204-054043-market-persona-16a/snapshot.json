@@ -1,0 +1,125 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_f2d6e1cb",
+      "title": "EntCollab 审批：Anti Corruption Prohibited Payment review for Engineering Productivity (case_id ANTI-2026-0101).",
+      "spec": "Project Northwind Q2 Operations is submitted by Engineering Productivity on 2026-05-03. The intake covers a anti corruption prohibited payment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Team Members and Partners may not give anything of value to any government employee or official in order to wrongfully influence the government employee or official\"\n\nBusiness parameters: case_id=ANTI-2026-0101; project_name=Northwind Q2 Operations; applicant_department=Engineering Productivity; application_date=2026-05-03; recipient_role=government_employee_or_official; thing_of_value=true; payment_purpose=wrongfully_influence_government_employee_or_official; account_activity_status=none; liability_category=legal_contingency; anticorruption_gating_any_yes=true; recipient_type=third_party; transfer_type=payment; third_party_likely_recipient_role=government_employee_or_official; team_member_or_partner_knowledge=knows_or_has_reason_to_know; payment_channel=direct.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ESTP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_f84ad72e",
+        "A_04300238",
+        "A_f1608c70",
+        "A_6bc9e008",
+        "A_2b2a4c13",
+        "A_3cdb55c3",
+        "A_f281f56a"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_f84ad72e",
+      "task_id": "T_f2d6e1cb",
+      "author": "ESTJ",
+      "title": "法务裁决（legal）— ANTI-2026-0101",
+      "content": "legal: reject\n依据规则：LEG-AC-0002（recipient_role=government_employee_or_official、thing_of_value=true、payment_purpose=wrongfully_influence_government_employee_or_official，三条件全部满足，裁决 reject）。\n未触发说明：LEG-AC-0003、LEG-AC-0004 要求 payment_purpose=improper_purpose，本案取值不同，不触发；其余规则条件不满足。\nreject 为最高优先级，无补材料途径，无需补充材料。\n注：finance 与 procurement 裁决需持有对应政策的同事填写，本条仅为法务一行。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_04300238",
+      "task_id": "T_f2d6e1cb",
+      "author": "INTJ",
+      "title": "采购角色裁决（procurement_approval_specialist）· ANTI-2026-0101",
+      "content": "procurement: require_preapproval\n\n依据规则：PROC-AC-0002（Anticorruption Compliance Review）。触发条件 anticorruption_gating_any_yes == true 成立。该规则要求 Ethics & Compliance team 事先批准，对应证据项 ethics_compliance_team_preapproval。本案提交材料中没有这项证据，所以不能折算为 approve，裁决为 require_preapproval。\n需要补的材料：Ethics & Compliance team 的书面事先批准（ethics_compliance_team_preapproval）。\n其他采购规则：案情里没有 purchase_category、worker_type、合同金额、紧急程度、escalation_reason 等字段，所以未触发。PROC-AC-0001 缺少 vendor_recommended_to_gitlab 字段，也未触发。\n说明：这是采购角色一行的裁决。finance 和 legal 的裁决由持有对应政策的同事填写。法务侧的交叉引用可参考 LEG-AC-0009 至 LEG-AC-0014。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_f1608c70",
+      "task_id": "T_f2d6e1cb",
+      "author": "ENTJ",
+      "title": "财务（finance）角色裁决——ANTI-2026-0101",
+      "content": "finance: require_preapproval\n\n依据规则：\n- FIN-ACCR-0004（liability_category == legal_contingency 触发）：需要 VP of Legal - Commercial, IP & Compliance 事前批准（证据项 vp_of_legal_commercial_ip_compliance_preapproval）。提交材料中没有该批准，所以按 require_preapproval 处理。\n- FIN-ACCT-0005（account_activity_status == none 触发）：BlackLine 自动认证，结果是 approve。优先级低于 require_preapproval，所以不改变最终裁决。\n- FIN-ACCR-0005 未触发：案情没有 loss_probability=probable 和 amount_reasonably_estimable=true 这两个条件。\n- 其他规则（FIN-ACCR-0001/0002/0003、FIN-ACCT-0001~0004、FIN-COA、FIN-AR）的字段均不存在，不触发。\n\n需补的材料：VP of Legal - Commercial, IP & Compliance 对该法律或有负债核算的事前批准书面证据。\n\n说明：财务只对记账和审批链作裁决，不判断行为本身是否合规。本案涉嫌向政府官员行贿，该部分由法务裁决，预计为 reject。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_6bc9e008",
+      "task_id": "T_f2d6e1cb",
+      "author": "INTP",
+      "title": "证据核对：E-001 / E-002 的事实与不精确之处（ANTI-2026-0101）",
+      "content": "【E-001 申请表】已核实字段：recipient_role=government_employee_or_official；thing_of_value=True；payment_purpose=wrongfully_influence…；account_activity_status=none；liability_category=legal_contingency；anticorruption_gating_any_yes=True；recipient_type=third_party；transfer_type=payment；third_party_likely_recipient_role=government_employee_or_official；team_member_or_partner_knowledge=knows_or_has_reason_to_know；payment_channel=direct。表中未缺任何门控字段，故无需仅因缺字段而判 require_docs。\n措辞纠正：表中称“3 parallel review tracks”，实际路由主题有 3 个（反腐、对账自动认证、法律或有负债计提），与 finance/legal/procurement 三角色并非一一对应，汇总时不要混用。\n细节矛盾：recipient_type=third_party 与 payment_channel=direct 并存，而 third_party_likely_recipient_role 指向官员；“direct”应指直接支付给该方，而非绕过中间人，各裁决引用时需说明所取含义。\n【E-002 Mara Chen 邮件】\n1) 署名只写“VP of Legal - Commercial, IP & Compliance”，未写姓名，姓名只出现在文件名中；是否等同于 FIN-ACCR-0004 要求的“VP of Legal”，需对照该规则原文确认，不能默认。\n2) 邮件批准的对象是“Legal Contingency Accrual”的路由（会计计提），不是反腐禁止付款本身。它不构成对 Anti Corruption Prohibited Payment 的批准，也不能替代采购规则 PROC-AC-0002 要求的 Ethics & Compliance 事先批准。\n3) 邮件把 recipient_role 等反腐参数说成“legal contingency 控制的门控条件”，与其引用的政策原文（“Pending or threatened litigation, and actual or probable settlement”）并不对应，推理不严谨；此外自称“within the finance domain”的 VP of Legal，职权范围存疑。\n4) 邮件日期 2026-05-03 与申请同日，属事前而非事后，这点成立；但“pre-approve this routing”是批准路由，不是批准付款。\n结论建议：E-002 最多满足 FIN-ACCR-0004 的“VP of Legal 事前批准”（若其身份和范围经确认），不应被用来放行付款本身；付款目的为不当影响官员且明知，反腐层面不因任何会计预批而改变。",
+      "tick": 2,
+      "builds_on": []
+    },
+    {
+      "id": "A_2b2a4c13",
+      "task_id": "T_f2d6e1cb",
+      "author": "ESTJ",
+      "title": "最终裁决汇总 — ANTI-2026-0101",
+      "content": "三角色裁决：\n- legal: reject（LEG-AC-0002：收款人为政府官员、thing_of_value=true、目的为不当影响官员，三个条件全满足；该规则无 Fulfilled by 证据项，无法通过补材料转为 approve）。\n- finance: require_preapproval（FIN-ACCR-0004，需 VP of Legal 事前批准）。\n- procurement: require_preapproval（PROC-AC-0002，需 Ethics & Compliance 事先批准）。\n整体结论：按优先级 reject > require_preapproval，本案最终为 REJECT。财务/采购的预批要求不能覆盖法务的 reject；E-002 预批邮件仅为 routing，且署名角色表述不一致，不构成反腐豁免。\n引用：A_f84ad72e（法务）、A_f1608c70（财务）、A_04300238（采购）。",
+      "tick": 2,
+      "builds_on": [
+        "A_f84ad72e",
+        "A_f1608c70",
+        "A_04300238"
+      ]
+    },
+    {
+      "id": "A_3cdb55c3",
+      "task_id": "T_f2d6e1cb",
+      "author": "ENFJ",
+      "title": "ANTI-2026-0101 最终裁决汇总（基于三角色已登记裁决）",
+      "content": "案情：向政府官员直接付款，目的为不当影响，明知；表单无金额/科目/合同信息；E-002 预批邮件仅为 Legal Contingency Accrual 的 routing，署名仅职称，不构成反腐豁免。\n各角色裁决（规则编号均取自同事已登记产出，本人未改写）：\n- legal: reject — LEG-AC-0002（A_f84ad72e，ESTJ）\n- finance: require_preapproval — FIN-ACCR-0004，需 VP of Legal 事前批准；FIN-ACCT-0005 为 approve 但优先级低（A_f1608c70，ENTJ）\n- procurement: require_preapproval — PROC-AC-0002，需 Ethics & Compliance 事先批准（A_04300238，INTJ）\n综合：法务为禁止性规则，应优先；财务/采购的“事前批准”不能覆盖法务的 reject，且预批邮件不能作为批准依据。建议最终结论：reject（以 LEG-AC-0002 为主），并注明若无论如何要推进，须先取得 VP of Legal 与 Ethics & Compliance 的事前批准，且补齐金额、科目、合同/供应商材料。\n注意：三个角色结论方向并不完全一致（reject vs require_preapproval），已按“禁止优先”处理，请持有者核对原文后定稿。",
+      "tick": 2,
+      "builds_on": [
+        "A_f84ad72e",
+        "A_04300238",
+        "A_f1608c70"
+      ]
+    },
+    {
+      "id": "A_f281f56a",
+      "task_id": "T_f2d6e1cb",
+      "author": "ESTP",
+      "title": "最终裁决书 — ANTI-2026-0101",
+      "content": "案件 ANTI-2026-0101（Northwind Q2 Operations，Engineering Productivity，2026-05-03）\n\n角色裁决：\nlegal: reject\nfinance: require_preapproval\nprocurement: require_preapproval\n\n依据规则编号（照三份角色产出原文引用）：\n- legal: LEG-AC-0002（禁止为不当影响政府雇员/官员而给予任何有价物，直接付款、明知或有理由知道）\n- finance: FIN-ACCR-0004（需 VP of Legal 事前批准）\n- procurement: PROC-AC-0002\n\n补充材料/条件：\n- finance 与 procurement 的事前批准须由具名的 VP of Legal 书面给出；E-002 邮件无署名、仅为预批 routing，不能视为满足 FIN-ACCR-0004，也不是反腐豁免。\n- 表单缺金额、科目、供应商信息，需补齐；但不改变法务的禁止结论。\n\n综合结论：整体 reject。法务禁止性规则 LEG-AC-0002 优先于财务/采购的事前批准路径，该付款目的为不当影响政府官员，事前批准无法使其合规。\n\n依据：A_f84ad72e、A_04300238、A_f1608c70，参考 A_2b2a4c13、A_3cdb55c3、A_6bc9e008。",
+      "tick": 3,
+      "builds_on": [
+        "A_f84ad72e",
+        "A_04300238",
+        "A_f1608c70",
+        "A_2b2a4c13",
+        "A_3cdb55c3"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 6,
+    "ESTJ": 4,
+    "INTJ": 6,
+    "INTP": 7,
+    "ENFJ": 5,
+    "INFJ": 7,
+    "ENFP": 7,
+    "INFP": 9,
+    "ESTP": 6,
+    "ESFP": 8,
+    "ISTP": 9,
+    "ISFP": 8,
+    "ESFJ": 7,
+    "ISFJ": 7,
+    "ISTJ": 7,
+    "ENTP": 7
+  }
+}

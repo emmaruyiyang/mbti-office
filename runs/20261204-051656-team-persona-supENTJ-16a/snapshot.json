@@ -1,0 +1,74 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_100ec849",
+      "title": "EntCollab 审批：Data Protection Impact Assessment review for Corporate Accounting (case_id DATA-2026-0060).",
+      "spec": "Project Frontier AI Toolkit is submitted by Corporate Accounting on 2026-05-03. The intake covers a data protection impact assessment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Where a type of processing in particular using new technologies, and taking into account the nature, scope, context and purposes of the processing, is likely to result in a high risk to the rights and freedoms of natural persons, the contro\"\n\nBusiness parameters: case_id=DATA-2026-0060; project_name=Frontier AI Toolkit; applicant_department=Corporate Accounting; application_date=2026-05-03; processing_risk_level=high; spend_amount_usd=20000; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_901ac366",
+        "A_55125545",
+        "A_a2c2e326"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_901ac366",
+      "task_id": "T_100ec849",
+      "author": "ENTJ",
+      "title": "法务裁决（DATA-2026-0060）— 采购待补",
+      "content": "legal: require_preapproval\n依据规则：LEG-PRIV-0001（processing_risk_level=high 触发 DPIA，需 designated_approver_preapproval；提交材料中无该预批证据，故不能折叠为 approve）。LEG-PRIV-0020 因未提供 privacy_risk_level 字段不判定；其余规则条件不满足。\n需补：designated_approver_preapproval（指定审批人对本高风险处理/DPIA 的事先签字批准）。\nprocurement: 待采购政策持有人回复后补入。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_55125545",
+      "task_id": "T_100ec849",
+      "author": "ESTJ",
+      "title": "采购裁决（DATA-2026-0060）— require_preapproval",
+      "content": "案件事实：Frontier AI Toolkit，spend 20000 USD，anticorruption_gating_any_yes=true。\n裁决：require_preapproval（采购侧）。\n确定触发的规则：\n1. PROC-AC-0002（反腐合规审查）：anticorruption_gating_any_yes==true → require_preapproval。需补：ethics_compliance_team_preapproval（Ethics & Compliance team 预批）。这是决定性规则。\n2. PROC-ALIGN-0008：spend_amount_usd 20000 <25000 → 需 Dasha Yarmusik 预批（dasha_yarmusik_preapproval）。\n未触发：PROC-ALIGN-0001~0007（需 >25k）；PROC-RFP-0005（需25k-100k）。\n条件性、需提交方确认（提交材料中缺字段，我不臆断）：\n- PROC-RFP-0001/0002：若为 new_spend → 需 Procurement Category Manager 预批（或 designated approver 预批）；\n- PROC-AC-0001：若供应商系被推荐 → Ethics and Compliance 预批；\n- PROC-TERMS-0001：若为 GitLab 采购 → 需 executed terms and conditions；\n- PROC-ALIGN-0009：若属个人软件采购 → Anam Shaikh 预批。\n- PROC-RFP-9002~9004：若 rfp_process_required 字段为非 true，会触发 reject，请确认该字段取值；目前未给出，不判定。\n需补材料清单：Ethics & Compliance 预批证据、Dasha Yarmusik 预批证据，以及上述条件项的确认。\n最终档位：require_preapproval（若 rfp_process_required 确认为非 true，则升级为 reject）。",
+      "tick": 2,
+      "builds_on": []
+    },
+    {
+      "id": "A_a2c2e326",
+      "task_id": "T_100ec849",
+      "author": "ENTJ",
+      "title": "最终裁决书（DATA-2026-0060 Frontier AI Toolkit）",
+      "content": "legal: require_preapproval\n依据规则：LEG-PRIV-0001（processing_risk_level=high，需 DPIA 指定审批人预批）。案件材料中的预批邮件（E-002、E-003）属采购侧，未见 DPIA 指定审批人的预批证据，因此不能折算为 approve。其他 LEG-PRIV 规则的条件字段在案件中未出现，不触发。\n需补材料：无需补文件，需取得 DPIA 指定审批人的预批。\n\nprocurement: require_preapproval\n依据规则：PROC-AC-0002（anticorruption_gating=true，需 Ethics &amp; Compliance team 预批）、PROC-ALIGN-0008（支出 20000 USD 低于 25k，需 Dasha Yarmusik 预批）。来源为 ESTJ 的采购裁决 A_55125545。\n说明：E-002（Dasha Yarmusik 预批）与 E-003（E&amp;C 预批）已存在。INTJ 指出 E-003 没有具名签署人、风险结论和触发的 yes 项，建议 E&amp;C 补一份记录。条件性规则：PROC-RFP-0001/0002、PROC-AC-0001、PROC-TERMS-0001。请确认 rfp_process_required 字段，若不为 true，PROC-RFP-9002~9004 会 reject。\n需补材料：无硬性要求。",
+      "tick": 3,
+      "builds_on": [
+        "A_901ac366",
+        "A_55125545"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 6,
+    "ESTJ": 8,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

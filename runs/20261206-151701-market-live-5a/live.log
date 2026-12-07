@@ -1,0 +1,22 @@
+[dry-run] 用离线桩，不调用 API。加 --live 才会真跑。
+任务：Pick a vector database for a 50M-doc RAG system.
+模式：market
+在场：INTP, ENTJ, INFJ, ENFP, ISTP
+日志：/Users/ruyiyang/Documents/project/side_project/personspace/runs/20261206-151701-market-live-5a/events.jsonl
+
+--- 第 1 轮（5 人可行动）---
+  ENTJ: 6 个动作
+  INFJ: 6 个动作
+  ENFP: 6 个动作
+  ISTP: 6 个动作
+  INTP: 6 个动作
+--- 第 2 轮（1 人可行动）---
+  INFJ: 4 个动作
+--- 第 3 轮（4 人可行动）---
+  INTP: 4 个动作
+  ISTP: 4 个动作
+  ENTJ: 4 个动作
+  ENFP: 4 个动作
+
+完成。产出 9 份，事件 54 条。
+分析：python3 -m sim.analyze /Users/ruyiyang/Documents/project/side_project/personspace/runs/20261206-151701-market-live-5a

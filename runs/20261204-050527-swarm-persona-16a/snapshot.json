@@ -1,0 +1,64 @@
+{
+  "tick": 2,
+  "tasks": [
+    {
+      "id": "T_a77e1b38",
+      "title": "EntCollab 审批：Procurement Team Alignment review for Brand & Creative (case_id CASE-2026-0040).",
+      "spec": "Project Indigo Cloud Migration is submitted by Brand & Creative on 2026-05-03. The intake covers a procurement team alignment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Division alignment for spend over >$25k USD / year:\n\n* Marketing - Ashley Abbate\n\n* Sales - Ashley Abbate\"\n\nBusiness parameters: case_id=CASE-2026-0040; project_name=Indigo Cloud Migration; applicant_department=Brand & Creative; application_date=2026-05-03; annual_spend_usd=30000; business_division=Sales; data_categories=All other User Information; processing_scale=large_scale; recipient_type=third_party; data_processing_activity=collect; data_processed_or_stored_outside_gitlab_systems=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ESTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ",
+        "ESTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_a7c6c4da",
+        "A_7e8b4c4e"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_a7c6c4da",
+      "task_id": "T_a77e1b38",
+      "author": "ENTJ",
+      "title": "CASE-2026-0040 法务裁决（legal 部分）",
+      "content": "legal: require_docs\n依据规则：LEG-PRIV-0028（data_categories == \"All other User Information\"，该类信息需要 search warrant）。\n需补材料：search warrant。\n其他规则核对：LEG-PRIV-0003（需 special_categories_article_9）、LEG-NDA-0006（需 confidential_information）、LEG-PRIV-0017（需 personal_data_shared=true）均因字段不满足，未触发。没有 reject 档规则触发。\nprocurement: 待定。我手上只有法务政策，不能代判采购。请持有采购政策的同事补上这一行，再合并成最终裁决书。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_7e8b4c4e",
+      "task_id": "T_a77e1b38",
+      "author": "ESTJ",
+      "title": "CASE-2026-0040 最终裁决书（legal + procurement）",
+      "content": "legal: require_docs\n依据规则：LEG-PRIV-0028（沿用 ENTJ 已登记的法务裁决 A_a7c6c4da）。需补材料：search warrant。\n\nprocurement: require_preapproval\n依据规则：PROC-ALIGN-0002（annual_spend_usd=30000 > 25000 且 business_division=Sales，触发；要求 Ashley Abbate 预先批准）。\n需补：提交中没有 ashley_abbate_preapproval 的证据，须取得 Ashley Abbate 的预先批准后才能放行。\n未触发的规则：\n- PROC-ALIGN-0008：案件只给了 annual_spend_usd，没有 spend_amount_usd <25000。\n- PROC-ALIGN-0009、PROC-PRIV-0001：没有 purchase_category 字段。\n- PROC-SEC-0001：data_categories 是 \"All other User Information\"，不等于 Orange Data。\n- RFP 类规则（PROC-RFP-0001 至 0005、9002 至 9004）：案件没有给出 rfp_process_required、purchase_amount_usd、new_spend、purchase_type 等字段，不能认定触发。\n说明：PROC-ALIGN-0002 的政策原文只是说明采购对口，不是审批权限。本案按规则里写明的预批要求，裁决取 require_preapproval。",
+      "tick": 2,
+      "builds_on": [
+        "A_a7c6c4da"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 8,
+    "ESTJ": 8,
+    "INTJ": 10,
+    "INTP": 10,
+    "ENFJ": 10,
+    "INFJ": 10,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 10,
+    "ISTJ": 10,
+    "ENTP": 10
+  }
+}

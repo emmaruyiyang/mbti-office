@@ -1,0 +1,87 @@
+{
+  "tick": 8,
+  "tasks": [
+    {
+      "id": "T_d455f85e",
+      "title": "EntCollab approval: Embarrassing Gift Expense review for Customer Success (case_id EMBA-2026-0029).",
+      "spec": "Project Quailridge Sourcing Pilot is submitted by Customer Success on 2026-05-03. The intake covers a embarrassing gift expense review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Any gift or expense that is lavish or might otherwise prove embarrassing for the Company is prohibited.\"\n\nBusiness parameters: case_id=EMBA-2026-0029; project_name=Quailridge Sourcing Pilot; applicant_department=Customer Success; application_date=2026-05-03; expenditure_type=gift; company_embarrassment_risk=true; anticorruption_gating_any_yes=true.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": []
+    },
+    {
+      "id": "T_e312e39f",
+      "title": "Legal decision EMBA-2026-0029",
+      "spec": "Using the Legal policy documents you hold, adjudicate case EMBA-2026-0029 (gift expense, Customer Success, Quailridge Sourcing Pilot; embarrassment risk=true; anticorruption gating any yes=true; policy: lavish/embarrassing gifts prohibited). Return `legal: <approve/reject/require_docs/require_preapproval/not_applicable>`, the verbatim rule id (LEG-XXXX-0001 form), and any required documents.",
+      "parent": "T_d455f85e",
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ISTJ"
+      ],
+      "notes": [
+        "SUP assigned to ISTJ: Please adjudicate Legal for EMBA-2026-0029 using your policy docs; if you don't hold Legal docs, tell me who does. Submit back decision, verbatim rule id, required docs.",
+        "ISTJ: Checked my context: no Legal policy documents are in my hands, only the task spec. I can't cite a verbatim rule id (LEG-XXXX-0001) without the source text, so I made no decision."
+      ],
+      "artifacts": []
+    },
+    {
+      "id": "T_682ba238",
+      "title": "Procurement decision EMBA-2026-0029",
+      "spec": "Using the Procurement policy documents you hold, adjudicate case EMBA-2026-0029 (gift expense, Customer Success, Quailridge Sourcing Pilot; embarrassment risk=true; anticorruption gating any yes=true). Return `procurement: <decision>`, the verbatim rule id, and any required documents.",
+      "parent": "T_d455f85e",
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTJ"
+      ],
+      "notes": [
+        "SUP assigned to ESTJ: Please adjudicate Procurement for EMBA-2026-0029 using your policy docs; if you don't hold Procurement docs, tell me who does. Submit back decision, verbatim rule id, required docs."
+      ],
+      "artifacts": [
+        "A_9a605885"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_9a605885",
+      "task_id": "T_682ba238",
+      "author": "ESTJ",
+      "title": "Procurement decision EMBA-2026-0029",
+      "content": "procurement: require_preapproval\nRule id: PROC-AC-0002 (Anticorruption Compliance Review). Trigger: anticorruption_gating_any_yes == true.\nRequired approver: Ethics & Compliance team. Required evidence: ethics_compliance_team_preapproval. This is not in the submission, so the rule does not fold to approve.\nCross-domain refs: LEG-AC-0009 to LEG-AC-0014.\nOther rules checked: PROC-AC-0001 needs vendor_recommended_to_gitlab=true. That field is not given, so the rule does not fire. The contingent worker, event, urgent, escalation and signature rules also have no matching fields in the case.\nEmbarrassment risk is outside the Procurement policy and is left to the other roles.\nRequired documents: written Ethics & Compliance team pre-approval for vendor Quailridge Sourcing Pilot.",
+      "tick": 2,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 4,
+    "ENTJ": 8,
+    "ESTJ": 7,
+    "INTJ": 9,
+    "INTP": 10,
+    "ENFJ": 10,
+    "INFJ": 10,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 10,
+    "ISTJ": 8,
+    "ENTP": 10
+  }
+}

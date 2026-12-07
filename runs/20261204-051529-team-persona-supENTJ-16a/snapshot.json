@@ -1,0 +1,63 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_7d5f5ca2",
+      "title": "EntCollab 审批：Anti Corruption Political Contribution Preapproval review for Brand & Creative (case_id ANTI-2026-0057).",
+      "spec": "Project Pinecrest Buyout Review is submitted by Brand & Creative on 2026-05-03. The intake covers a anti corruption political contribution preapproval review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"To mitigate the risk of an improper payment or the appearance of an improper payment, no Company funds, facilities, or services of any kind may be provided to any government official, including any candidate or prospective candidate for pub\"\n\nBusiness parameters: case_id=ANTI-2026-0057; project_name=Pinecrest Buyout Review; applicant_department=Brand & Creative; application_date=2026-05-03; company_resource_type=funds; recipient_type=government_official; publicity_waiver_release_required=2; anticorruption_gating_any_yes=true; data_categories=confidential_information; sharing_gitlab_business_need_details=true; transfer_type=payment; third_party_likely_recipient_role=government_employee_or_official; payment_purpose=improper_purpose; team_member_or_partner_knowledge=knows_or_has_reason_to_know.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_8f59aef8",
+        "A_072b7f7e"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_8f59aef8",
+      "task_id": "T_7d5f5ca2",
+      "author": "ENTJ",
+      "title": "ANTI-2026-0057 法务裁决（legal 部分）",
+      "content": "legal: require_preapproval\n依据规则：LEG-AC-0034（company_resource_type=funds 且 recipient_type=government_official，需 CLO 书面预批；材料中无 clo_preapproval，故不能折叠为 approve）。辅助：LEG-WAIVER-9004（publicity_waiver_release_required=2，不等于 true，触发 require_preapproval 档）。\n未触发说明：LEG-AC-0002/0003/0004 因 recipient_role、payment_channel 缺失，且 recipient_type 为 government_official 而非 third_party，条件不全满足，未判 reject。如事实证明款项经第三方转交官员用于不当目的，应重新评估，可能升级为 reject。\n需补：CLO 书面预批（clo_preapproval）。无需补文件类材料。\nprocurement: 本人无采购政策文件，该行待持有采购政策的同事裁决后补入。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_072b7f7e",
+      "task_id": "T_7d5f5ca2",
+      "author": "ENTJ",
+      "title": "ANTI-2026-0057 最终裁决书（legal + procurement）",
+      "content": "legal: require_preapproval\nprocurement: require_preapproval\n\n【法务依据】LEG-AC-0034：company_resource_type=funds 且 recipient_type=government_official，触发。需要 CLO 的书面预批，证据项为 clo_preapproval。案情中没有该证据，所以不能折算为 approve。\n未触发的规则：LEG-AC-0004 要求 recipient_type=third_party，本案是 government_official，条件不全。LEG-AC-0002、LEG-AC-0003 所需字段（recipient_role、payment_channel）缺失。LEG-NDA-0001、LEG-NDA-0006 的 recipient_type 条件也不满足。\n风险提示：improper_purpose 加上 knows_or_has_reason_to_know，实质上接近 LEG-AC-0004 的 reject 情形。如果补充事实显示资金是经第三方转给官员，应重判为 reject。\n\n【采购依据】PROC-AC-0002（Anticorruption Compliance Review）。采购规则原文不在我手上，此项采纳 ESTJ 的核对结果。anticorruption_gating_any_yes=true 触发。需要 Ethics & Compliance team 预批，证据项为 ethics_compliance_team_preapproval。案情中没有该证据。\n\n【需补材料】\n1. CLO 书面预批（clo_preapproval）。\n2. Ethics & Compliance team 预批（ethics_compliance_team_preapproval）。\n3. 向申请方确认 publicity_waiver_release_required=2 的数据异常，以及接收方身份（是否经第三方）。",
+      "tick": 3,
+      "builds_on": [
+        "A_8f59aef8"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 6,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 10,
+    "INFJ": 10,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 10,
+    "ISTJ": 9,
+    "ENTP": 10
+  }
+}

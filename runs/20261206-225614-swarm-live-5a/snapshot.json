@@ -1,0 +1,40 @@
+{
+  "tick": 1,
+  "tasks": [
+    {
+      "id": "T_427fb8a3",
+      "title": "Design a 3-month onboarding plan for a new engineer joining a 10-person backend team. Cove",
+      "spec": "Design a 3-month onboarding plan for a new engineer joining a 10-person backend team. Cover week-by-week milestones, who they should meet, and how we would know it is working.\n\nWork on this together. Split it up if that helps, hand pieces to whoever fits, and talk to each other when you need something you do not have.\nWhen the answer is ready, register it under this task with post_artifact, then mark the task complete.",
+      "parent": null,
+      "status": "done",
+      "holder": "INTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "INTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_3be18944"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_3be18944",
+      "task_id": "T_427fb8a3",
+      "author": "INTJ",
+      "title": "3-Month Onboarding Plan: New Engineer, 10-Person Backend Team",
+      "content": "PRINCIPLES\n- Ship something to production in week 1; own a small service area by month 2; carry on-call shadow by month 3.\n- One named buddy (peer, not manager) and one manager 1:1 weekly. Written plan, visible to the new hire from day 0.\n- Assumptions: team has a repo, CI/CD, staging, and on-call rotation. Adjust names to your org.\n\nPRE-START (before day 1)\n- Laptop, accounts, repo access, and dev-environment doc ready. Buddy assigned. Day-1 calendar sent. A \"starter\" ticket (tiny, well-scoped) picked.\n\nPHASE 1 — ORIENT AND SHIP (Weeks 1–4)\nWeek 1: Setup and first deploy\n- Day 1: welcome, team intro, manager 1:1 (expectations, 30/60/90 goals). Dev env running by end of day 2.\n- Read architecture overview, runbooks, and the team's coding and review norms.\n- Milestone: merge and deploy a trivial change (docs fix or small bug) to production by Friday.\nWeek 2: Learn the system\n- Walk through the main request path end to end with the buddy; trace a request in logs/tracing.\n- Fix 2 small bugs. Start a personal \"questions and gaps\" doc, which also feeds improvements to the onboarding docs.\n- Milestone: can explain the core architecture on a whiteboard.\nWeek 3: First real task\n- Take a small feature or well-scoped ticket (1–3 days). Give and receive code reviews; review at least 3 PRs from others.\n- Milestone: feature shipped with tests.\nWeek 4: Reflect\n- 30-day check-in with the manager: feedback both ways. Review the onboarding docs and send in doc fixes.\n- Milestone: has shipped at least 3 changes; knows who owns what.\n\nPHASE 2 — CONTRIBUTE (Weeks 5–8)\nWeek 5–6: Medium project\n- Own a medium task (about 1 week): design note in writing, reviewed by 2 teammates.\n- Learn the deploy pipeline, monitoring dashboards, and alerting. Pair with a senior on a production issue or incident review.\nWeek 7: Operational literacy\n- Read the last 3 postmortems. Join an on-call handover. Practice a rollback in staging.\nWeek 8: 60-day check-in\n- Milestone: design note done and implementation in progress or shipped; can handle routine questions from others about their area.\n\nPHASE 3 — OWN (Weeks 9–13)\nWeek 9–10: Ownership\n- Take ownership of one component or service area (named in the team doc). Triage its backlog.\n- Shadow on-call for a full week.\nWeek 11–12: Lead a project\n- Lead a small cross-person initiative (about 2 weeks); give a short demo or tech talk at team meeting.\n- Begin reverse-shadow on-call (primary, with a senior as backup).\nWeek 13: 90-day review\n- Manager review against goals; written 6-month goals; new hire presents onboarding improvements; the next hire's buddy role may be offered.\n\nWHO TO MEET (with timing)\n- Week 1: manager, buddy, all 9 teammates (15–30 min 1:1 each, spread over weeks 1–3), tech lead.\n- Week 2: product manager and designer for the team's area; engineering manager peers.\n- Weeks 3–4: neighbouring backend/platform/SRE team leads; QA or data counterpart; a support or customer-facing contact to hear real user problems.\n- Weeks 5–8: owner of each upstream/downstream service; security contact; skip-level manager.\n- Weeks 9–13: stakeholders of the component they own; a mentor outside the team (optional).\n\nHOW WE KNOW IT IS WORKING\nLeading indicators:\n- Dev environment working in ≤2 days; first production deploy in ≤5 working days.\n- PRs merged: ~3 by day 30, ~10 by day 60, steady by day 90. PR review turnaround and revisions per PR falling over time.\n- 1:1 meetings completed on schedule (≥90% of planned intros by week 4).\nOutcomes by day 90:\n- Owns a component; completed on-call shadow and reverse-shadow; led one project.\n- Manager and buddy rate independence ≥4/5 on a short rubric (can work without help on standard tasks, asks good questions, communicates status).\nSentiment:\n- Short pulse survey at weeks 2, 6, 12 (clarity of role, belonging, access to help, 1–5), plus an open \"what slowed you down?\" question.\n- Team feedback from buddy and reviewers at 30/60/90 days.\nProcess health:\n- Number of doc fixes the new hire submits (a sign docs are being used and improved); time to answer blocking questions (<half day).\n- Retention and 6-month follow-up check.\nRed flags and responses: no production deploy by week 2, repeated blockers, or silence in 1:1s → manager and buddy meet within 2 days and adjust scope or add pairing.\n\nROLES\n- Manager: sets goals, weekly 1:1, runs check-ins. Buddy: daily availability, answers \"silly questions\", code walkthroughs. Tech lead: architecture session, picks ticket scope. Team: take intro meetings and reviews promptly.",
+      "tick": 1,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "INTJ": 8,
+    "INTP": 10,
+    "ENTJ": 10,
+    "ENFP": 10,
+    "ISTP": 10
+  }
+}

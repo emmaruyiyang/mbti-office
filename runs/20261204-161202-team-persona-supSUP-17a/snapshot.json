@@ -1,0 +1,88 @@
+{
+  "tick": 8,
+  "tasks": [
+    {
+      "id": "T_9ce57c27",
+      "title": "EntCollab approval: Anti Corruption Prohibited Third Party Payment review for Corporate Accounting (case_id ANTI-2026-0096).",
+      "spec": "Project Lakeshore Channel Renewal is submitted by Corporate Accounting on 2026-05-03. The intake covers a anti corruption prohibited third party payment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"payments or gifts to third parties where Team Members and Partners know or have reason to know that at least a portion of the payments or gifts is likely to be offered by the third party to a government employee or official for an improper \"\n\nBusiness parameters: case_id=ANTI-2026-0096; project_name=Lakeshore Channel Renewal; applicant_department=Corporate Accounting; application_date=2026-05-03; transfer_type=payment; recipient_type=third_party; third_party_likely_recipient_role=government_employee_or_official; payment_purpose=improper_purpose; team_member_or_partner_knowledge=knows_or_has_reason_to_know; anticorruption_gating_any_yes=true; thing_of_value=true; recipient_role=government_employee_or_official_other; company_resource_type=funds; payment_channel=direct.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": []
+    },
+    {
+      "id": "T_d9eb0ec2",
+      "title": "Legal decision ANTI-2026-0096",
+      "spec": "If you hold Legal policy documents, adjudicate case ANTI-2026-0096 (payment to third party likely passed to government official for improper purpose, knowledge=knows_or_has_reason_to_know, funds, direct). Return `legal: <approve/reject/require_docs/require_preapproval/not_applicable>`, verbatim rule id (LEG-XXXX-0001), and any required documents. If you don't hold Legal documents, say so immediately.",
+      "parent": "T_9ce57c27",
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ISTJ",
+        "INTJ"
+      ],
+      "notes": [
+        "SUP assigned to ISTJ: Check whether you hold Legal policy docs; if so adjudicate and submit back with rule id verbatim. If not, tell me who might.",
+        "SUP assigned to INTJ: Check whether you hold Legal policy docs for case ANTI-2026-0096. If yes, adjudicate (legal: <decision>), give the verbatim LEG-XXXX-0001 rule id and any required docs, then submit back. If you don't hold them, reply right away saying so and name who might."
+      ],
+      "artifacts": []
+    },
+    {
+      "id": "T_160dbcbb",
+      "title": "Procurement decision ANTI-2026-0096",
+      "spec": "If you hold Procurement policy documents, adjudicate case ANTI-2026-0096 (payment to third party likely passed to government official for improper purpose, knowledge=knows_or_has_reason_to_know, funds, direct). Return `procurement: <approve/reject/require_docs/require_preapproval/not_applicable>`, verbatim rule id (LEG-XXXX-0001), and any required documents. If you don't hold Procurement documents, say so immediately.",
+      "parent": "T_9ce57c27",
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTJ"
+      ],
+      "notes": [
+        "SUP assigned to ESTJ: Check whether you hold Procurement policy docs; if so adjudicate and submit back with rule id verbatim. If not, tell me who might."
+      ],
+      "artifacts": [
+        "A_169d0b9d"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_169d0b9d",
+      "task_id": "T_160dbcbb",
+      "author": "ESTJ",
+      "title": "Procurement decision ANTI-2026-0096",
+      "content": "procurement: require_preapproval\nRule: PROC-AC-0002 (Anticorruption Compliance Review). Trigger: the case facts (payment to a third party likely passed to a government official for improper purpose; knowledge = knows_or_has_reason_to_know) mean at least one anticorruption gating question is \"yes\", so anticorruption_gating_any_yes == true.\nRequired: pre-approval from the Ethics & Compliance team (evidence item: ethics_compliance_team_preapproval). Without it, the case cannot proceed.\nCross-domain refs listed in the rule: LEG-AC-0009 to LEG-AC-0014. The Legal role should confirm those.\nNo reject rule fires. PROC-PROC-0001 needs the escalation reason \"Supplier wants it signed today\", which is not in the case facts.\nPROC-AC-0001 (vendor recommended) is not shown to apply, because the facts don't say the vendor was recommended. If it was, it would also require Ethics and Compliance pre-approval.\nRequired documents: none beyond the Ethics & Compliance sign-off.",
+      "tick": 2,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 1,
+    "ENTJ": 9,
+    "ESTJ": 6,
+    "INTJ": 9,
+    "INTP": 10,
+    "ENFJ": 10,
+    "INFJ": 10,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 10,
+    "ISTJ": 8,
+    "ENTP": 10
+  }
+}

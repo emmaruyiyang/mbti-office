@@ -1,0 +1,159 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+  .va { --dash-gutter: 0; font-family: var(--font-anthropic-sans); }
+  .va h1 { font-family: var(--font-anthropic-serif); font-weight: 400;
+           font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-sm); }
+  .va .lede { color: var(--color-fg); font-size: var(--cds-font-size-body);
+              max-width: 62ch; margin: 0 0 var(--cds-gap-xs); }
+  .va .sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption);
+             max-width: 62ch; margin: 0 0 var(--cds-gap-xl); }
+  .va section { margin: 0 0 var(--cds-gap-xl); }
+  .va h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium);
+           margin: 0 0 var(--cds-gap-xs); }
+  .va .note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption);
+              max-width: 62ch; margin: 0 0 var(--cds-gap-md); }
+  .va .card { background: var(--color-panel); border: 1px solid var(--color-border-line);
+              border-radius: var(--cds-radius); padding: var(--cds-pad-lg); position: relative; }
+  .va .plot { min-height: 150px; position: relative; }
+  .va .plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .va .plot text { font-family: var(--font-anthropic-sans); }
+  .va .tick text, .va .axlbl { fill: var(--cds-text-secondary); font-size: 11px; }
+  .va .vlbl { font-size: 11px; font-variant-numeric: tabular-nums; }
+  .va .tip { position: absolute; pointer-events: none; opacity: 0; z-index: 5;
+             background: var(--cds-surface-popover); border: 1px solid var(--cds-border);
+             box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius);
+             padding: 6px 9px; font-size: var(--cds-font-size-caption);
+             color: var(--color-fg); white-space: nowrap; }
+  .va .tip b { font-variant-numeric: tabular-nums; }
+  .va .grid2 { display: grid; gap: var(--cds-gap-md);
+               grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .va table { border-collapse: collapse; width: 100%;
+              font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .va th, .va td { text-align: right; padding: 6px 8px;
+                   border-bottom: 1px solid var(--color-border-line); }
+  .va th:first-child, .va td:first-child { text-align: left; }
+  .va thead th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+  .va .tblwrap { overflow-x: auto; }
+  .va details { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-pad-md); }
+  .va summary { cursor: pointer; font-size: var(--cds-font-size-body);
+                font-weight: var(--cds-font-weight-medium); }
+  .va details p { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption);
+                  max-width: 68ch; }
+  .va .keyn { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-title);
+              font-variant-numeric: tabular-nums; display: block; line-height: 1.1; }
+  .va .keyl { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+</style>
+
+<div class="va">
+  <h1>三种分配结构，同样 36 道审批题</h1>
+  <p class="lede">市场和团队的裁决正确率没有可检出的差别，两者都明显高于蜂群；而三种结构在<strong>谁参与</strong>上的差距，比在<strong>做得对不对</strong>上的差距大得多。</p>
+  <p class="sub">EntCollab 审批子集，36 道需要两个以上审批角色的题，每道题在 market / team / swarm 下各跑一次，每次 16 个 MBTI 人格在场，模型 claude-sonnet-5.5。配对设计：题目、人格、材料分配都相同，只换结构。</p>
+
+  <section id="accuracy">
+    <h2>一、角色裁决正确率</h2>
+    <p class="note">共 79 条角色裁决（每道题 2–3 个审批角色）。区间是按题重抽的 95% 自助区间——同一道题里的几个角色共享案情和材料，不独立，所以重抽的单位是题而不是裁决。</p>
+    <div class="card">
+      <div class="plot dash-skeleton" data-draw="acc" data-source="accuracy">—</div>
+    </div>
+  </section>
+
+  <section id="pairs">
+    <h2>二、两两之间差多少</h2>
+    <p class="note">配对比较的差值与 95% 自助区间。区间压住 0 就说明这次数据不足以认定有差别。p 值来自按题整簇交换标签的置换检验。</p>
+    <div class="card">
+      <div class="plot dash-skeleton" data-draw="forest" data-source="pairs">—</div>
+    </div>
+    <p class="note" style="margin-top:var(--cds-gap-sm)">
+      市场对团队的区间<span data-draw="mtverdict">—</span>，所以我上一版报告里「市场 78% / 团队 73%」那个排序是读不出来的。
+    </p>
+  </section>
+
+  <section id="participation">
+    <h2>三、谁真的出手了</h2>
+    <p class="note">每个人格在多少比例的 run 里至少做过一个动作（发消息、认领、登记产出、交接）。16 个人格一直都在场，变的只有结构。</p>
+    <div class="card">
+      <div class="plot dash-skeleton" data-draw="part" data-source="participation">—</div>
+    </div>
+    <div class="grid2" style="margin-top:var(--cds-gap-md)">
+      <div class="card">
+        <span class="keyn" data-draw="gini_market" data-source="concentration" data-field="gini" data-where="mode=market">—</span>
+        <span class="keyl">市场的参与基尼系数 · 0 是均摊，1 是独揽</span>
+      </div>
+      <div class="card">
+        <span class="keyn" data-draw="gini_team" data-source="concentration" data-field="gini" data-where="mode=team">—</span>
+        <span class="keyl">团队</span>
+      </div>
+      <div class="card">
+        <span class="keyn" data-draw="gini_swarm" data-source="concentration" data-field="gini" data-where="mode=swarm">—</span>
+        <span class="keyl">蜂群</span>
+      </div>
+    </div>
+    <p class="note" style="margin-top:var(--cds-gap-sm)">
+      蜂群下平均有 <b data-draw="silent" data-source="concentration" data-field="silent_agents" data-where="mode=swarm">—</b> 个人格全程没有任何动作，平均消息数是 <b data-draw="swarmmsg" data-source="concentration" data-field="mean_messages" data-where="mode=swarm">—</b>。单线程接力下没有「沟通」这回事：前两个人把活做完了。
+    </p>
+  </section>
+
+  <section id="errors">
+    <h2>四、做错的时候，错在哪个方向</h2>
+    <p class="note">按严格程度排序：approve &lt; require_docs &lt; require_preapproval &lt; reject。比真值更严叫过严，更松叫过松。</p>
+    <div class="card">
+      <div class="plot dash-skeleton" data-draw="err" data-source="errors">—</div>
+    </div>
+    <p class="note" style="margin-top:var(--cds-gap-sm)">
+      三种结构加起来 <b data-draw="totunder">—</b> 条过松——这些 agent 从不放水，只会把该批的卡住。这是个比正确率更稳的行为特征。
+    </p>
+  </section>
+
+  <section id="cost">
+    <h2>五、代价</h2>
+    <p class="note">横轴是每条正确裁决的美元成本，纵轴是正确率。右下角便宜但差，左上角贵但准。</p>
+    <div class="card">
+      <div class="plot dash-skeleton" data-draw="cost" data-source="cost accuracy">—</div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <h2>六、逐题看</h2>
+    <p class="note">36 道题 × 3 种结构，每格是该结构在该题上做对的角色比例。整行偏浅的是对谁都难的题；行内颜色不齐的，就是结构真的造成了差别的那些题。</p>
+    <div class="card">
+      <div class="plot dash-skeleton" data-draw="heat" data-source="cases">—</div>
+    </div>
+  </section>
+
+  <section id="table">
+    <h2>七、数值表</h2>
+    <div class="card tblwrap">
+      <table data-source="accuracy" data-row-key="mode_cn">
+        <thead><tr>
+          <th data-field="mode_cn">结构</th>
+          <th data-field="accuracy">正确率</th>
+          <th data-field="ci_low">区间下界</th>
+          <th data-field="ci_high">区间上界</th>
+          <th data-field="n">裁决条数</th>
+        </tr></thead>
+        <tbody data-draw="tbl_acc"></tbody>
+      </table>
+    </div>
+    <div class="card tblwrap" style="margin-top:var(--cds-gap-md)">
+      <table data-source="concentration" data-row-key="mode_cn">
+        <thead><tr>
+          <th data-field="mode_cn">结构</th>
+          <th data-field="gini">基尼</th>
+          <th data-field="silent_agents">平均沉默人数</th>
+          <th data-field="mean_messages">平均消息数</th>
+        </tr></thead>
+        <tbody data-draw="tbl_con"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details>
+    <summary>读这些数之前要知道的三件事</summary>
+    <p><strong>每格只跑了一次。</strong>36 × 3 = 108 次 rollout，每个（题，结构）组合只有一次。所以结构带来的差别和模型本身的随机波动是混在一起的，没有办法分开。市场对团队「测不出差别」也可能只是因为次数不够，而不是真的没差别。要分开，得对同样的格子重复跑几次。</p>
+    <p><strong>正确率的真值来自 benchmark 自带的决策引擎，不是人判的。</strong>它只认裁决档位和规则编号是否对得上，不评价推理质量。一个理由写得很糟但档位蒙对的，和一个论证严密但档位错的，在这里前者得分。</p>
+    <p><strong>材料分配不看人格。</strong>谁拿到哪份政策文件只取决于名单顺序，否则就是实验者在替他们分工。人格只影响他们拿到材料之后怎么做。</p>
+  </details>
+</div>
+
+<script src="charts.js"></script>

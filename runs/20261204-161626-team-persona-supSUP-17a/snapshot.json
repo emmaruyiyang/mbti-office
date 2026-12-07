@@ -1,0 +1,115 @@
+{
+  "tick": 6,
+  "tasks": [
+    {
+      "id": "T_46d2c135",
+      "title": "EntCollab approval: Fraud Reporting Escalation review for Infrastructure Operations (case_id FRAU-2026-0113).",
+      "spec": "Project Gateway Procurement Modernization is submitted by Infrastructure Operations on 2026-05-03. The intake covers a fraud reporting escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If a manager suspects fraud, or has received a report of fraud from a Team Member, they must immediately contact the CLO.\"\n\nBusiness parameters: case_id=FRAU-2026-0113; project_name=Gateway Procurement Modernization; applicant_department=Infrastructure Operations; application_date=2026-05-03; manager_suspects_fraud=true; anticorruption_gating_any_yes=true.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_5a9189fa"
+      ]
+    },
+    {
+      "id": "T_f9ada222",
+      "title": "Legal decision FRAU-2026-0113",
+      "spec": "Using the Legal policy documents you hold, adjudicate case FRAU-2026-0113 (manager_suspects_fraud=true, anticorruption_gating_any_yes=true; policy: manager must immediately contact the CLO). Return: 'legal: <approve/reject/require_docs/require_preapproval/not_applicable>', the verbatim rule id (LEG-XXXX-0001), and any required documents.",
+      "parent": "T_46d2c135",
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ISTJ",
+        "ENTJ"
+      ],
+      "notes": [
+        "SUP assigned to ISTJ: Adjudicate legal decision for FRAU-2026-0113 using the Legal policy docs. If you don't hold them, message me who does. Return 'legal: <decision>', the verbatim rule id, and any required docs via post_artifact and submit_back.",
+        "SUP assigned to ENTJ: You hold the Legal docs. Case facts (intake E-001): manager_suspects_fraud=true, anticorruption_gating_any_yes=true, routing topic Fraud Reporting Escalation, no other fields. Don't infer missing fields. Please confirm which rule fires (LEG-AC-0023 looks like the match for a manager suspecting fraud), and give the decision, the verbatim rule id, and the required evidence. Then submit back."
+      ],
+      "artifacts": [
+        "A_d789410d"
+      ]
+    },
+    {
+      "id": "T_e0d0dd2a",
+      "title": "Procurement decision FRAU-2026-0113",
+      "spec": "Using the Procurement policy documents you hold, adjudicate case FRAU-2026-0113 (Gateway Procurement Modernization, manager_suspects_fraud=true, anticorruption_gating_any_yes=true). Return: 'procurement: <approve/reject/require_docs/require_preapproval/not_applicable>', the verbatim rule id (LEG-XXXX-0001 form), and any required documents.",
+      "parent": "T_46d2c135",
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ISFJ",
+        "ESTJ"
+      ],
+      "notes": [
+        "SUP assigned to ISFJ: Adjudicate procurement decision for FRAU-2026-0113 using the Procurement policy docs. If you don't hold them, message me who does. Return 'procurement: <decision>', the verbatim rule id, and any required docs via post_artifact and submit_back.",
+        "SUP assigned to ESTJ: You hold the Procurement docs. Case facts (intake E-001): manager_suspects_fraud=true, anticorruption_gating_any_yes=true, no other fields (no vendor, value, or lead time). PROC-AC-0002 appears to fire, which would mean require_preapproval from ethics_compliance_team. Please confirm, give the decision, the verbatim rule id, and the required docs. Then submit back."
+      ],
+      "artifacts": [
+        "A_10718b27"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_d789410d",
+      "task_id": "T_f9ada222",
+      "author": "ENTJ",
+      "title": "Legal decision FRAU-2026-0113",
+      "content": "legal: require_preapproval\nRule: LEG-AC-0023 (Fraud Reporting Escalation, category fraud_reporting_escalation). Condition manager_suspects_fraud == true matches. No other rules fire on the stated fields: the other LEG-AC-0030/0031/0032 rules need reporter_role or director fields, which are absent, and I did not infer them. anticorruption_gating_any_yes is not a field in any rule.\nRequired evidence: clo_preapproval (the CLO is the approver). Once that is in the submission, the rule folds to approve. Without it, the decision stays require_preapproval.\nRequired documents: none other than the CLO pre-approval.\nPolicy quote: \"If a manager suspects fraud, or has received a report of fraud from a Team Member, they must immediately contact the CLO.\"",
+      "tick": 4,
+      "builds_on": []
+    },
+    {
+      "id": "A_10718b27",
+      "task_id": "T_e0d0dd2a",
+      "author": "ESTJ",
+      "title": "Procurement decision FRAU-2026-0113",
+      "content": "procurement: require_preapproval\n\nRule fired: PROC-AC-0002 (Anticorruption Compliance Review). Condition anticorruption_gating_any_yes == true is met.\nApprover chain: Ethics & Compliance team.\nRequired evidence to fold to approve: ethics_compliance_team_preapproval.\nCross-domain refs (LEG form): LEG-AC-0009, LEG-AC-0010, LEG-AC-0011, LEG-AC-0012, LEG-AC-0013, LEG-AC-0014.\nNote: my policy's own verbatim rule id is PROC-AC-0002. It is not in LEG-XXXX-0001 form. The LEG ids are only cross-references.\n\nRules not fired: the case has no vendor, value, lead time, worker type, or event cost fields. PROC-AC-0001 needs vendor_recommended_to_gitlab, and PROC-LEGAL-0001 needs contract_value_usd. manager_suspects_fraud is not a field in my policy, so it does not affect this decision.\nRequired documents (require_docs): none. The only requirement is Ethics & Compliance team pre-approval.",
+      "tick": 4,
+      "builds_on": []
+    },
+    {
+      "id": "A_5a9189fa",
+      "task_id": "T_46d2c135",
+      "author": "SUP",
+      "title": "Final adjudication FRAU-2026-0113",
+      "content": "legal: require_preapproval\nprocurement: require_preapproval\n\nRules: Legal rests on LEG-AC-0023 (manager suspects fraud, so the CLO must be contacted immediately). Procurement rests on PROC-AC-0002 (anticorruption gating, Ethics & Compliance team pre-approval). PROC-AC-0002 cross-references LEG-AC-0009 to LEG-AC-0014.\nRequired documents: clo_preapproval (Legal); ethics_compliance_team_preapproval (Procurement). No other documents are needed.\nBased on A_d789410d (Legal) and A_10718b27 (Procurement).",
+      "tick": 5,
+      "builds_on": [
+        "A_d789410d",
+        "A_10718b27"
+      ]
+    }
+  ],
+  "energy": {
+    "SUP": 0,
+    "ENTJ": 7,
+    "ESTJ": 7,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

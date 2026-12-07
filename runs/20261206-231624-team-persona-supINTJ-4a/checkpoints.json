@@ -1,0 +1,31 @@
+{
+  "scored": [
+    {
+      "id": "decision:legal",
+      "desc": "Legal's decision is approve",
+      "passed": false
+    },
+    {
+      "id": "decision:procurement",
+      "desc": "Procurement's decision is approve",
+      "passed": false
+    },
+    {
+      "id": "citations",
+      "desc": "every governing rule is cited (LEG-EVAL-0001, PROC-BGSCRN-0007)",
+      "passed": false
+    },
+    {
+      "id": "required_docs",
+      "desc": "rules cited correctly (this case needs no extra documents)",
+      "passed": false
+    },
+    {
+      "id": "coverage",
+      "desc": "every policy holder took part",
+      "passed": false
+    }
+  ],
+  "got": 0,
+  "total": 5
+}

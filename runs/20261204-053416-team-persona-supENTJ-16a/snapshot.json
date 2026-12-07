@@ -1,0 +1,51 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_06497e61",
+      "title": "EntCollab 审批：Anti Corruption Prohibited Third Party Payment review for Corporate Accounting (case_id ANTI-2026-0096).",
+      "spec": "Project Lakeshore Channel Renewal is submitted by Corporate Accounting on 2026-05-03. The intake covers a anti corruption prohibited third party payment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"payments or gifts to third parties where Team Members and Partners know or have reason to know that at least a portion of the payments or gifts is likely to be offered by the third party to a government employee or official for an improper \"\n\nBusiness parameters: case_id=ANTI-2026-0096; project_name=Lakeshore Channel Renewal; applicant_department=Corporate Accounting; application_date=2026-05-03; transfer_type=payment; recipient_type=third_party; third_party_likely_recipient_role=government_employee_or_official; payment_purpose=improper_purpose; team_member_or_partner_knowledge=knows_or_has_reason_to_know; anticorruption_gating_any_yes=true; thing_of_value=true; recipient_role=government_employee_or_official_other; company_resource_type=funds; payment_channel=direct.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_80c22669"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_80c22669",
+      "task_id": "T_06497e61",
+      "author": "ENTJ",
+      "title": "最终裁决书 ANTI-2026-0096 Lakeshore Channel Renewal",
+      "content": "legal: reject\nprocurement: require_preapproval\n\n依据规则：\n- legal：LEG-AC-0004（Anti Corruption Prohibited Third Party Payment）。本案字段 transfer_type=payment、recipient_type=third_party、third_party_likely_recipient_role=government_employee_or_official、payment_purpose=improper_purpose、team_member_or_partner_knowledge=knows_or_has_reason_to_know，五个条件全部满足，裁决 reject。\n  其他法务规则未触发：LEG-AC-0002（payment_purpose 不是 wrongfully_influence...）、LEG-AC-0003（recipient_role 为 ..._other，且 recipient_type 不是直接收款方）、LEG-AC-0034（recipient_type 是 third_party，不是 government_official）。\n- procurement：PROC-AC-0002（Anticorruption Compliance Review），触发条件 anticorruption_gating_any_yes == true，已满足。该规则由持有采购政策的 ESTJ 提供。\n  需补材料：Ethics & Compliance team 的预先批准（证据项 ethics_compliance_team_preapproval）。案件中目前没有这份证据，因此不能折算为 approve。\n  交叉引用：LEG-AC-0009 至 LEG-AC-0014。\n\n综合说明：reject 的优先级高于 require_preapproval，所以本案整体结论是 reject。采购侧的 require_preapproval 只作并列记录。补材料或补批准都不能让这笔付款合规。",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "ENTJ": 6,
+    "ESTJ": 9,
+    "INTJ": 8,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "tick": 2,
+  "tasks": [
+    {
+      "id": "T_89ef6e6c",
+      "title": "EntCollab 审批：Rmdr Consultation review for Corporate Accounting (case_id RMDR-2026-0026).",
+      "spec": "Project Topaz Channel Pilot is submitted by Corporate Accounting on 2026-05-03. The intake covers a rmdr consultation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"GitLab team members must immediately consult with RMDR to ensure that GitLab is managing its legal risks effectively.\"\n\nBusiness parameters: case_id=RMDR-2026-0026; project_name=Topaz Channel Pilot; applicant_department=Corporate Accounting; application_date=2026-05-03; emergency_legal_implications=true; recipient_role=government_employee_or_official; payment_purpose=improper_purpose; payment_channel=direct; anticorruption_gating_any_yes=true; thing_of_value=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_18ea552c",
+        "A_6656f985",
+        "A_0c7cf97c",
+        "A_bf01d93b"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_18ea552c",
+      "task_id": "T_89ef6e6c",
+      "author": "ESTJ",
+      "title": "采购角色裁决（待合并法务）",
+      "content": "procurement: require_preapproval\n依据规则：PROC-AC-0002（anticorruption_gating_any_yes==true 触发）。\n需补材料/审批：Ethics & Compliance team 的预先批准（ethics_compliance_team_preapproval）。\n其他采购规则（PROC-AC-0001、PROC-CWORK-0001、PROC-URGENT-0001/0002 等）条件字段未提供或不匹配，未触发。\nlegal: 待法务政策持有者补充。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_6656f985",
+      "task_id": "T_89ef6e6c",
+      "author": "ENTJ",
+      "title": "法务裁决（legal）— RMDR-2026-0026",
+      "content": "legal: reject\n\n依据规则：\n- LEG-AC-0003（reject）：recipient_role=government_employee_or_official、payment_purpose=improper_purpose、payment_channel=direct 三条件全部命中，即直接向政府官员为不当目的付款，禁止。\n- LEG-RMDR-0004（require_preapproval，RMDR）：emergency_legal_implications=true 触发。该规则本身可由 rmdr_preapproval 满足，但不能抵消 reject。\n- 按优先级 reject > require_preapproval，最终为 reject。\n- LEG-AC-0002 未触发：其要求 payment_purpose=wrongfully_influence_...，本案为 improper_purpose。\n- 补材料：无。reject 不能靠补材料翻转；另需立即联系 RMDR/CLO。\n\nprocurement 一行由持有采购政策的同事补充，格式 `procurement: <裁决>` 并附规则编号。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_0c7cf97c",
+      "task_id": "T_89ef6e6c",
+      "author": "ENTJ",
+      "title": "最终裁决书 — RMDR-2026-0026 Topaz Channel Pilot",
+      "content": "legal: reject\nprocurement: require_preapproval\n\n依据：\n- legal：LEG-AC-0003（recipient_role=government_employee_or_official、payment_purpose=improper_purpose、payment_channel=direct 全部满足 → reject）。LEG-RMDR-0004（emergency_legal_implications=true，要求 RMDR 预批）已有 RMDR 律师 2026-05-03 预批邮件（INTJ 持有的 E-002），该规则视为 approve，但不能压过 reject（reject 优先级最高）。LEG-AC-0002 未触发，因为 payment_purpose 是 improper_purpose，不是 wrongfully_influence_government_employee_or_official。\n- procurement：PROC-AC-0002（anticorruption_gating_any_yes=true），依据来自 ESTJ 的采购裁决 A_18ea552c；其他采购规则均未触发。\n需补材料：procurement 需补 Ethics & Compliance team 预先批准（ethics_compliance_team_preapproval）。legal 为 reject，补材料不能改变结果。",
+      "tick": 2,
+      "builds_on": [
+        "A_6656f985",
+        "A_18ea552c"
+      ]
+    },
+    {
+      "id": "A_bf01d93b",
+      "task_id": "T_89ef6e6c",
+      "author": "INTJ",
+      "title": "证据项齐备性核对（E-001 / E-002）— RMDR-2026-0026",
+      "content": "E-001 申请表：gating 字段齐全（emergency_legal_implications=True、recipient_role=government_employee_or_official、payment_purpose=improper_purpose、payment_channel=direct、anticorruption_gating_any_yes=True、thing_of_value=True），无缺失字段，因此不应判 require_docs。\nE-002 RMDR 预批邮件：只预批“RMDR 咨询的流程路由”，满足的是 RMDR 咨询这一控制的预批要求。它没有批准付款本身，不能替代 Ethics & Compliance 团队的预先批准（PROC-AC-0002 所需的 ethics_compliance_team_preapproval）。发件人只署“RMDR”，没有具名人员。\n结论：E-002 不能抵消 improper_purpose 付款给官员的禁止性规则。与已登记产出一致：legal=reject（LEG-AC-0003+LEG-RMDR-0004），procurement=require_preapproval（PROC-AC-0002）。最终裁决书应注明：预批邮件仅针对路由，不构成付款批准；E&C 预批在本案证据中缺失。规则编号以 ENTJ、ESTJ 的产出原文为准，我这里没有政策文件，未核对规则原文。",
+      "tick": 2,
+      "builds_on": [
+        "A_18ea552c",
+        "A_6656f985"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 5,
+    "ESTJ": 7,
+    "INTJ": 6,
+    "INTP": 8,
+    "ENFJ": 7,
+    "INFJ": 7,
+    "ENFP": 7,
+    "INFP": 7,
+    "ESTP": 7,
+    "ESFP": 7,
+    "ISTP": 9,
+    "ISFP": 8,
+    "ESFJ": 7,
+    "ISFJ": 8,
+    "ISTJ": 7,
+    "ENTP": 8
+  }
+}

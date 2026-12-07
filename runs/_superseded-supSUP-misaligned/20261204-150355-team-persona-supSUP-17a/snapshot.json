@@ -1,0 +1,52 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_20a28cbe",
+      "title": "EntCollab approval: Chart Of Accounts Approval review for Sourcing & Procurement (case_id CHAR-2026-0046).",
+      "spec": "Project Quailridge Sourcing Pilot is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a chart of accounts approval review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"All requests for new or modified (including closure/deactivation) COA segments, hierarchies, and configuration attributes are subject to approval by the Finance team.\"\n\nBusiness parameters: case_id=CHAR-2026-0046; project_name=Quailridge Sourcing Pilot; applicant_department=Sourcing & Procurement; application_date=2026-05-03; coa_change_type=new; coa_element_type=segment; relationship_action=initiate; counterparty_is_third_party=true; anticorruption_gating_any_yes=true.\n\nThis case needs a decision from each of these approval roles: Finance (finance), Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_3026b9aa"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_3026b9aa",
+      "task_id": "T_20a28cbe",
+      "author": "SUP",
+      "title": "Final adjudication CHAR-2026-0046",
+      "content": "finance: approve (FIN-COA-0001). The rule fires because coa_change_type=new and coa_element_type=segment. It needs finance_team_preapproval. E-002 is a Finance team pre-approval email dated 2026-05-03, and the policy's approver is the \"Finance team\", so the evidence satisfies the rule.\nlegal: approve (LEG-AC-0009). The rule fires because relationship_action=initiate and counterparty_is_third_party=true. It needs clo_preapproval. E-003 is a CLO pre-approval dated 2026-05-03, so the rule folds to approve. Caveats: E-003 covers routing only, and no due-diligence report is attached. Without E-003 the decision would be require_preapproval.\nprocurement: require_preapproval (PROC-AC-0002). The rule fires because anticorruption_gating_any_yes=true. It needs ethics_compliance_team_preapproval, and no Ethics & Compliance pre-approval is in the evidence.\nAdditional documents: none are requested by a rule. Procurement needs Ethics & Compliance team pre-approval.",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 6,
+    "ENTJ": 9,
+    "ESTJ": 9,
+    "INTJ": 8,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

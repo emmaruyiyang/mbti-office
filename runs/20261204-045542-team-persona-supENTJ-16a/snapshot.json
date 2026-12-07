@@ -1,0 +1,91 @@
+{
+  "tick": 5,
+  "tasks": [
+    {
+      "id": "T_4f736ade",
+      "title": "EntCollab 审批：Anti Corruption Red Flag Escalation review for Sourcing & Procurement (case_id ANTI-2026-0016).",
+      "spec": "Project Gateway Procurement Modernization is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a anti corruption red flag escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"family or business relationship with the government or a government official;\n\n8.\"\n\nBusiness parameters: case_id=ANTI-2026-0016; project_name=Gateway Procurement Modernization; applicant_department=Sourcing & Procurement; application_date=2026-05-03; third_party_red_flag_type=family_or_business_relationship_with_government_official; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_3cf8c111",
+        "A_be27cecb"
+      ]
+    },
+    {
+      "id": "T_fdf45a08",
+      "title": "采购（procurement）裁决 ANTI-2026-0016",
+      "spec": "请用你手上的采购政策，针对案件 ANTI-2026-0016（third_party_red_flag_type=family_or_business_relationship_with_government_official，anticorruption_gating_any_yes=true）给出采购角色裁决。格式：`procurement: <approve/reject/require_docs/require_preapproval/not_applicable>`，抄写依据的规则编号（如 PROC-XX-0001），若需补材料写明补什么。用 post_artifact 登记并交回。",
+      "parent": "T_4f736ade",
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTJ"
+      ],
+      "notes": [
+        "ENTJ 指派给 ESTJ：采购裁决已按你上轮的回复并入最终裁决书。这个子任务只需你确认，不用补做其他事。"
+      ],
+      "artifacts": [
+        "A_71189119"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_3cf8c111",
+      "task_id": "T_4f736ade",
+      "author": "ENTJ",
+      "title": "法务裁决（草案，采购待补）ANTI-2026-0016",
+      "content": "legal: require_preapproval\n依据规则：LEG-AC-0016（third_party_red_flag_type=family_or_business_relationship_with_government_official 触发；无其他 reject 类规则条件满足）。\n需补：your_supervisor_preapproval、the_clo_preapproval（审批链：supervisor → CLO），提交材料中无此证据，故不能折算为 approve。\nprocurement: 待采购政策持有人回复。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_be27cecb",
+      "task_id": "T_4f736ade",
+      "author": "ENTJ",
+      "title": "最终裁决书 ANTI-2026-0016",
+      "content": "legal: require_preapproval\nprocurement: require_preapproval\n\n法务依据：LEG-AC-0016（红旗 family_or_business_relationship_with_government_official）。需补材料：your_supervisor_preapproval、the_clo_preapproval（直属主管和 CLO 的预先批准）。两项都有后，该规则视为 approve。没有 reject 级规则触发。\n\n采购依据：PROC-AC-0002（Anticorruption Compliance Review，anticorruption_gating_any_yes==true）。需补材料：ethics_compliance_team_preapproval（Ethics & Compliance 团队的书面预先批准）。采购裁决来自持有采购政策的 ESTJ。\n\n说明：PROC-AC-0001 的触发条件是供应商由他人推荐，案件没写这一点，所以不引用。金额和时限类规则缺字段，也不引用。",
+      "tick": 3,
+      "builds_on": [
+        "A_3cf8c111"
+      ]
+    },
+    {
+      "id": "A_71189119",
+      "task_id": "T_fdf45a08",
+      "author": "ESTJ",
+      "title": "采购裁决 ANTI-2026-0016",
+      "content": "procurement: require_preapproval\n依据规则：PROC-AC-0002（anticorruption_gating_any_yes == true 触发）。\n需要预先批准：Ethics & Compliance team 签字同意（证据项 ethics_compliance_team_preapproval）。提交材料中暂无该证据，因此不能折算为 approve。\n说明：PROC-AC-0001 需要 vendor_recommended_to_gitlab=true，案件字段未给出，故不判其触发。其他规则（合同工、紧急升级、大型活动等）条件字段均未提供，不适用。\n确认：该裁决与上轮发给 ENTJ 的回复一致，已并入最终裁决书 A_be27cecb，无需补做其他事。",
+      "tick": 4,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "ENTJ": 1,
+    "ESTJ": 7,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

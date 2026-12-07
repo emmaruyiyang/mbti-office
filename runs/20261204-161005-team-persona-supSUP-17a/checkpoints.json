@@ -1,0 +1,36 @@
+{
+  "scored": [
+    {
+      "id": "decision:finance",
+      "desc": "Finance's decision is require_preapproval",
+      "passed": true
+    },
+    {
+      "id": "decision:legal",
+      "desc": "Legal's decision is approve",
+      "passed": false
+    },
+    {
+      "id": "decision:procurement",
+      "desc": "Procurement's decision is approve",
+      "passed": false
+    },
+    {
+      "id": "citations",
+      "desc": "every governing rule is cited (FIN-EXP-0006, LEG-MAT-0003, PROC-VEND-0013)",
+      "passed": true
+    },
+    {
+      "id": "required_docs",
+      "desc": "rules cited correctly (this case needs no extra documents)",
+      "passed": true
+    },
+    {
+      "id": "coverage",
+      "desc": "every policy holder took part",
+      "passed": true
+    }
+  ],
+  "got": 4,
+  "total": 6
+}

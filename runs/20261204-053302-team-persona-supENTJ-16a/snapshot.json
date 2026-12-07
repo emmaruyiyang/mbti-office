@@ -1,0 +1,51 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_c632399f",
+      "title": "EntCollab 审批：Charitable Contribution Payment review for Procurement Operations (case_id CHAR-2026-0093).",
+      "spec": "Project Atlas Edge Migration is submitted by Procurement Operations on 2026-05-03. The intake covers a charitable contribution payment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"if the donation is >$5,000, we will need to set the recipient up in Coupa and follow the PO process in order to issue payment.\"\n\nBusiness parameters: case_id=CHAR-2026-0093; project_name=Atlas Edge Migration; applicant_department=Procurement Operations; application_date=2026-05-03; donation_amount_usd=6000; emergency_legal_implications=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_69926a27"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_69926a27",
+      "task_id": "T_c632399f",
+      "author": "ENTJ",
+      "title": "CHAR-2026-0093 最终裁决书",
+      "content": "finance: require_preapproval\nlegal: require_preapproval\n\n依据规则：\n- finance：FIN-CHAR-0001（donation_amount_usd=6000 > 5000 触发）。FIN-CHAR-0002（<5000）不触发。案件未见 designated_approver_preapproval 证据，因此不能折算为 approve。需补材料：designated_approver_preapproval，即指定审批人事先签署同意的书面证据。同时需在 Zip 建采购申请，并在 Coupa 登记收款方，走 PO 流程。\n- legal：LEG-RMDR-0004（emergency_legal_implications=true 触发）。需补材料：rmdr_preapproval，即 RMDR 事先签署同意的书面证据。法务交叉引用：PROC-AC-0002、PROC-CONTR-0001。\n\n说明：案件数据只给出 emergency_legal_implications，没有给出 attorney_communication_received 和 publicity_waiver_release_required 这两个字段。因此 LEG-RMDR-9003（合成否定规则）和 LEG-WAIVER-9004 的条件无法在案件事实上成立，我没有把它们算作触发。法务裁决采用 require_preapproval。如果后续证实案件没有律师来函，法务裁决需要重审，可能升级为 reject。",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "ENTJ": 6,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

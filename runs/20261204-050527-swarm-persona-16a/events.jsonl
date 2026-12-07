@@ -1,0 +1,14 @@
+{"seq": 1, "tick": 0, "wall": 1796378728.579, "actor": "ENTJ", "type": "material_given", "chars": 168389}
+{"seq": 2, "tick": 0, "wall": 1796378728.579, "actor": "ESTJ", "type": "material_given", "chars": 29131}
+{"seq": 3, "tick": 0, "wall": 1796378728.579, "actor": "INTJ", "type": "material_given", "chars": 3955}
+{"seq": 4, "tick": 0, "wall": 1796378728.579, "actor": "world", "type": "task_created", "task": "T_a77e1b38", "title": "EntCollab approval: Procurement Team Alignment review for Brand & Creative (case_id CASE-2026-0040).", "parent": null}
+{"seq": 5, "tick": 0, "wall": 1796378728.579, "actor": "ENTJ", "type": "entry_assigned", "task": "T_a77e1b38", "mode": "swarm"}
+{"seq": 6, "tick": 1, "wall": 1796378728.58, "actor": "world", "type": "tick_start"}
+{"seq": 7, "tick": 1, "wall": 1796378737.53, "actor": "ENTJ", "type": "artifact_posted", "task": "T_a77e1b38", "artifact": "A_a7c6c4da", "title": "CASE-2026-0040 法务裁决（legal 部分）", "chars": 356, "builds_on": [], "sources": []}
+{"seq": 8, "tick": 1, "wall": 1796378737.53, "actor": "ENTJ", "type": "transfer", "to": "ESTJ", "note": "法务裁决已登记（artifact，T_a77e1b38）：legal: require_docs，依据 LEG-PRIV-0028，需补 search warrant。还缺 procurement 一行。我没有采购政策。请你或持有采购政策的人按采购政策判，然后 post_artifact 登记最终裁决书。裁决书要同时包含 legal 和 procurement 两行，格式是 `角色: 裁决`，并附规则编号。登记后再 complete 任务。"}
+{"seq": 9, "tick": 1, "wall": 1796378741.447, "actor": "ENTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 1318, "tok_cache_read": 69399, "searches": 0}
+{"seq": 10, "tick": 2, "wall": 1796378741.447, "actor": "world", "type": "tick_start"}
+{"seq": 11, "tick": 2, "wall": 1796378749.707, "actor": "ESTJ", "type": "artifact_posted", "task": "T_a77e1b38", "artifact": "A_7e8b4c4e", "title": "CASE-2026-0040 最终裁决书（legal + procurement）", "chars": 718, "builds_on": ["A_a7c6c4da"], "sources": ["ENTJ"]}
+{"seq": 12, "tick": 2, "wall": 1796378749.707, "actor": "ESTJ", "type": "task_completed", "task": "T_a77e1b38", "note": "最终裁决书已登记：legal require_docs（LEG-PRIV-0028），procurement require_preapproval（PROC-ALIGN-0002）。"}
+{"seq": 13, "tick": 2, "wall": 1796378750.911, "actor": "ESTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 1168, "tok_cache_read": 16316, "searches": 0}
+{"seq": 14, "tick": 2, "wall": 1796378750.911, "actor": "world", "type": "rollout_end"}

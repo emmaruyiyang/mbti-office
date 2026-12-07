@@ -1,0 +1,16 @@
+[dry-run] 用离线桩，不调用 API。加 --live 才会真跑。
+任务：Which open-source vector database should we pick for a 50M-document RAG system?
+模式：team（supervisor INTJ）
+在场：INTJ, ENTJ, ENFP, ISTP
+日志：/Users/ruyiyang/Documents/project/side_project/personspace/runs/20261205-190803-team-live-4a/events.jsonl
+
+--- 第 1 轮（1 人可行动）---
+  INTJ: 4 个动作
+--- 第 2 轮（3 人可行动）---
+  ENFP: 4 个动作
+  ENTJ: 2 个动作
+--- 第 3 轮（1 人可行动）---
+  INTJ: 3 个动作
+
+完成。产出 3 份，事件 27 条。
+分析：python3 -m sim.analyze /Users/ruyiyang/Documents/project/side_project/personspace/runs/20261205-190803-team-live-4a

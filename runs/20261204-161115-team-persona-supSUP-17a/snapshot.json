@@ -1,0 +1,113 @@
+{
+  "tick": 8,
+  "tasks": [
+    {
+      "id": "T_1b071864",
+      "title": "EntCollab approval: Charitable Contribution Payment review for Procurement Operations (case_id CHAR-2026-0093).",
+      "spec": "Project Atlas Edge Migration is submitted by Procurement Operations on 2026-05-03. The intake covers a charitable contribution payment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"if the donation is >$5,000, we will need to set the recipient up in Coupa and follow the PO process in order to issue payment.\"\n\nBusiness parameters: case_id=CHAR-2026-0093; project_name=Atlas Edge Migration; applicant_department=Procurement Operations; application_date=2026-05-03; donation_amount_usd=6000; emergency_legal_implications=true.\n\nThis case needs a decision from each of these approval roles: Finance (finance), Legal (legal).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_bc680545",
+        "A_a47f40bd"
+      ]
+    },
+    {
+      "id": "T_81c55cec",
+      "title": "Finance review CHAR-2026-0093",
+      "spec": "Review case CHAR-2026-0093 (charitable donation $6000, Procurement Operations, emergency_legal_implications=true; policy: >$5,000 requires Coupa recipient setup and PO process). Using your Finance policy documents, return a line `finance: <approve/reject/require_docs/require_preapproval/not_applicable>`, the verbatim rule id (LEG-XXXX-0001), and any required documents.",
+      "parent": "T_1b071864",
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTJ"
+      ],
+      "notes": [
+        "SUP assigned to ESTJ: Finance review for CHAR-2026-0093. If you hold the Finance policy docs, return the line `finance: <decision>`, verbatim rule id (LEG-XXXX-0001), and required docs. If you don't hold them, message me who does."
+      ],
+      "artifacts": []
+    },
+    {
+      "id": "T_09e9ed31",
+      "title": "Legal review CHAR-2026-0093",
+      "spec": "Review case CHAR-2026-0093 (charitable donation $6000, Procurement Operations, emergency_legal_implications=true; policy: >$5,000 requires Coupa recipient setup and PO process). Using your Legal policy documents, return a line `legal: <approve/reject/require_docs/require_preapproval/not_applicable>`, the verbatim rule id (LEG-XXXX-0001), and any required documents.",
+      "parent": "T_1b071864",
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ISTJ",
+        "ESTJ"
+      ],
+      "notes": [
+        "SUP assigned to ISTJ: Legal review for CHAR-2026-0093. If you hold the Legal policy docs, return the line `legal: <decision>`, verbatim rule id (LEG-XXXX-0001), and required docs. If you don't hold them, message me who does.",
+        "ISTJ: Checked my context: I hold no Legal policy documents, so I can't verify a rule id (LEG-XXXX-0001) or a decision for CHAR-2026-0093. I made no decision and no rule id, because I won't state either without a source. The case facts are $6000 charitable donation, Procurement Operations, emergency_legal_implications=true, and policy >$5,000 requires Coupa recipient setup and PO process. Those facts come from the task spec only.",
+        "SUP assigned to ESTJ: You hold the legal policy docs. Please give the formal `legal: <decision>` line with verbatim rule id (LEG-RMDR-0004 per your reading?), check whether LEG-RMDR-9003 applies, and list required docs (rmdr_preapproval). Submit back."
+      ],
+      "artifacts": [
+        "A_860a34b5"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_bc680545",
+      "task_id": "T_1b071864",
+      "author": "SUP",
+      "title": "Final adjudication CHAR-2026-0093",
+      "content": "finance: require_preapproval\nlegal: require_preapproval\n\nFinance rests on FIN-CHAR-0001 (donation_amount_usd 6000 > 5000; FIN-CHAR-0002 does not fire). Required: designated_approver_preapproval. Recipient must be set up in Coupa, with a Zip purchase request and the PO process.\nLegal rests on LEG-RMDR-0004 (emergency_legal_implications=true, so RMDR preapproval is required). Required: rmdr_preapproval. The legal policy holder's provisional not_applicable assumed the flag was false. The intake sets it to true, so the rule fires.\nAdditional documents: designated approver pre-approval evidence (finance), RMDR pre-approval (legal), and Coupa recipient setup.\nCaveat: the rule id LEG-RMDR-0004 is copied from the legal holder's message. I did not check it against the policy text myself.",
+      "tick": 3,
+      "builds_on": []
+    },
+    {
+      "id": "A_860a34b5",
+      "task_id": "T_09e9ed31",
+      "author": "ESTJ",
+      "title": "Legal review CHAR-2026-0093",
+      "content": "legal: require_preapproval\nRule: LEG-RMDR-0004 (emergency_legal_implications == true). Approver: RMDR. Required evidence: rmdr_preapproval. No such evidence in the submission, so the rule is not folded to approve.\nRequired docs: rmdr_preapproval (documented RMDR sign-off). The Coupa recipient setup and PO process for amounts over $5,000 is a Procurement/Finance requirement, not a Legal rule I hold.\nLEG-RMDR-9003 check: it fires only if attorney_communication_received is present and not true. The case gives no such field, so I treat it as not evaluable and not fired. If Intake confirms the field is explicitly false or absent-as-false, 9003 would fire. Reject outranks require_preapproval, so the decision would become reject. Please confirm that field.\nOther rules (LEG-RMDR-0001/0002/0003, LEG-CASE, LEG-EXT and so on) have no matching fields, so they do not fire.",
+      "tick": 5,
+      "builds_on": []
+    },
+    {
+      "id": "A_a47f40bd",
+      "task_id": "T_1b071864",
+      "author": "SUP",
+      "title": "Final adjudication CHAR-2026-0093 (v2)",
+      "content": "finance: require_preapproval\nlegal: require_preapproval\n\nFinance rests on FIN-CHAR-0001 (donation_amount_usd > 5000; $6,000 triggers it; FIN-CHAR-0002 (<5000) does not apply). Required document: designated_approver_preapproval. Process: set up recipient in Coupa, create a purchase request in Zip, follow PO process. Source: ENTJ, who holds the Finance docs.\n\nLegal rests on LEG-RMDR-0004. Required document: rmdr_preapproval. LEG-RMDR-9003 is not triggered because attorney_communication_received is not supplied. If that field is confirmed false, 9003 would fire and legal would become reject. Source: ESTJ (A_860a34b5).\n\nCaveat: the Finance rule id FIN-CHAR-0001 does not match the LEG-XXXX-0001 format, and I have not verified it myself.",
+      "tick": 6,
+      "builds_on": [
+        "A_bc680545",
+        "A_860a34b5"
+      ]
+    }
+  ],
+  "energy": {
+    "SUP": 1,
+    "ENTJ": 8,
+    "ESTJ": 6,
+    "INTJ": 10,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 9,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 9,
+    "ISTJ": 8,
+    "ENTP": 9
+  }
+}

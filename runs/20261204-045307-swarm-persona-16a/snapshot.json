@@ -1,0 +1,69 @@
+{
+  "tick": 4,
+  "tasks": [
+    {
+      "id": "T_c75a79e7",
+      "title": "EntCollab 审批：Procurement Intake review for Engineering Productivity (case_id CASE-2026-0008).",
+      "spec": "Project Beacon Analytics Rollout is submitted by Engineering Productivity on 2026-05-03. The intake covers a procurement intake review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Submit a Zip Request for\n\n1.\"\n\nBusiness parameters: case_id=CASE-2026-0008; project_name=Beacon Analytics Rollout; applicant_department=Engineering Productivity; application_date=2026-05-03; purchase_category=partner_revenue_payments; proposal_type=RLOA.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ESTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ",
+        "ENFJ",
+        "ISTJ",
+        "ESTJ"
+      ],
+      "notes": [
+        "ENFJ: ENFJ 接手：我手上没有采购（procurement）政策文件，无法自行裁决，不编造。已确认财务一行见 A_109fac24（finance: require_preapproval，FIN-RLOA-0001）。需要持有采购政策的同事给 procurement 裁决后合并成最终裁决书并 complete。",
+        "ISTJ: ISTJ 核对：我没有采购（procurement）政策文件，没有可引用的规则编号，不编造裁决。已排除：ENTJ、ENFJ、ISTJ。财务一行仍以 A_109fac24 为准（finance: require_preapproval，FIN-RLOA-0001，需补 CFO 与 e-group 预批准）。转交 ESTJ 继续询问采购政策。"
+      ],
+      "artifacts": [
+        "A_109fac24",
+        "A_ef229075"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_109fac24",
+      "task_id": "T_c75a79e7",
+      "author": "ENTJ",
+      "title": "CASE-2026-0008 财务裁决（finance 部分）",
+      "content": "finance: require_preapproval\n依据规则：FIN-RLOA-0001（proposal_type==RLOA 触发；要求审批链 CFO → e-group 的预批准，即 cfo_preapproval + e_group_preapproval）。本案提交的证据中没有这两项预批准，所以不能折算为 approve。\n需补：CFO 预批准证明、e-group 预批准证明（RLOA 提案在 e-group Review Meeting 的正式批准记录）。\n其他财务规则未触发：purchase_category=partner_revenue_payments，没有卡、软件、Navan 等相关字段；FIN-EXP-*、FIN-CARD-*、FIN-HC-*、FIN-PAY-* 均为 not_applicable。\nprocurement: 待采购政策持有者填写。我手上没有采购政策，不代为裁决。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_ef229075",
+      "task_id": "T_c75a79e7",
+      "author": "ESTJ",
+      "title": "CASE-2026-0008 最终裁决书（finance + procurement）",
+      "content": "finance: require_preapproval\n依据规则：FIN-RLOA-0001（沿用 A_109fac24，需补 CFO 与 e-group 预批准）\n\nprocurement: require_preapproval\n依据规则：PROC-ZIP-0006（Procurement Intake：purchase_category == partner_revenue_payments 触发，须走 Zip 申请；Partner Revenue Payments）。\n需补材料：designated_approver_preapproval（指定审批人的预批准证据）。本案现有证据中没有该项，因此不能折算为 approve。\n关联交叉引用（原样）：FIN-CHAR-0001、FIN-PO-0001、LEG-AC-0010、LEG-AC-0011、LEG-AC-0012、LEG-AC-0013、LEG-AC-0014、LEG-AC-0015、LEG-AC-0016、LEG-AC-0017、LEG-ETHICS-0001、LEG-NDA-0001。\n说明：采购政策中其他规则的触发字段（如 purchase_type、contract_value_usd、request_type 等）本案未提供，故未触发。只有 PROC-ZIP-0006 命中。",
+      "tick": 4,
+      "builds_on": [
+        "A_109fac24"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 8,
+    "ESTJ": 8,
+    "INTJ": 10,
+    "INTP": 10,
+    "ENFJ": 8,
+    "INFJ": 10,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 10,
+    "ISTJ": 8,
+    "ENTP": 10
+  }
+}

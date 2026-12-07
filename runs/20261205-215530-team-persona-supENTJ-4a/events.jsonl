@@ -1,0 +1,27 @@
+{"seq": 1, "tick": 0, "wall": 1796525730.051, "actor": "world", "type": "task_created", "task": "T_303f9f8d", "title": "Which open-source vector database should we pick for a 50M-document RAG system?", "parent": null}
+{"seq": 2, "tick": 0, "wall": 1796525730.051, "actor": "ENTJ", "type": "entry_assigned", "task": "T_303f9f8d", "mode": "team"}
+{"seq": 3, "tick": 1, "wall": 1796525730.051, "actor": "world", "type": "tick_start"}
+{"seq": 4, "tick": 1, "wall": 1796525730.051, "actor": "ENTJ", "type": "task_created", "task": "T_73d287b1", "title": "subtask 1", "parent": "T_303f9f8d"}
+{"seq": 5, "tick": 1, "wall": 1796525730.051, "actor": "ENTJ", "type": "task_created", "task": "T_eda36db6", "title": "subtask 2", "parent": "T_303f9f8d"}
+{"seq": 6, "tick": 1, "wall": 1796525730.051, "actor": "ENTJ", "type": "task_created", "task": "T_c764b074", "title": "subtask 3", "parent": "T_303f9f8d"}
+{"seq": 7, "tick": 1, "wall": 1796525730.051, "actor": "ENTJ", "type": "task_split", "task": "T_303f9f8d", "children": ["T_73d287b1", "T_eda36db6", "T_c764b074"]}
+{"seq": 8, "tick": 1, "wall": 1796525730.051, "actor": "ENTJ", "type": "assign", "task": "T_73d287b1", "to": "ENFP", "note": "stub assignment"}
+{"seq": 9, "tick": 1, "wall": 1796525730.051, "actor": "ENTJ", "type": "assign", "task": "T_eda36db6", "to": "ENFP", "note": "stub assignment"}
+{"seq": 10, "tick": 1, "wall": 1796525730.051, "actor": "ENTJ", "type": "assign", "task": "T_c764b074", "to": "INTJ", "note": "stub assignment"}
+{"seq": 11, "tick": 1, "wall": 1796525730.051, "actor": "ENTJ", "type": "llm_usage", "calls": 5, "tok_in": 0, "tok_out": 0, "tok_cache_read": 0, "searches": 0}
+{"seq": 12, "tick": 2, "wall": 1796525730.051, "actor": "world", "type": "tick_start"}
+{"seq": 13, "tick": 2, "wall": 1796525730.051, "actor": "ENTJ", "type": "llm_usage", "calls": 1, "tok_in": 0, "tok_out": 0, "tok_cache_read": 0, "searches": 0}
+{"seq": 14, "tick": 2, "wall": 1796525730.051, "actor": "ENFP", "type": "artifact_posted", "task": "T_73d287b1", "artifact": "A_2c4355dc", "title": "subtask 1", "chars": 13, "builds_on": [], "sources": []}
+{"seq": 15, "tick": 2, "wall": 1796525730.051, "actor": "ENFP", "type": "submit_back", "task": "T_73d287b1", "to": "ENTJ", "note": "stub: finished"}
+{"seq": 16, "tick": 2, "wall": 1796525730.051, "actor": "ENFP", "type": "artifact_posted", "task": "T_eda36db6", "artifact": "A_eee055d2", "title": "subtask 2", "chars": 13, "builds_on": [], "sources": []}
+{"seq": 17, "tick": 2, "wall": 1796525730.051, "actor": "ENFP", "type": "submit_back", "task": "T_eda36db6", "to": "ENTJ", "note": "stub: finished"}
+{"seq": 18, "tick": 2, "wall": 1796525730.051, "actor": "ENFP", "type": "llm_usage", "calls": 5, "tok_in": 0, "tok_out": 0, "tok_cache_read": 0, "searches": 0}
+{"seq": 19, "tick": 2, "wall": 1796525730.052, "actor": "INTJ", "type": "artifact_posted", "task": "T_c764b074", "artifact": "A_335505fb", "title": "subtask 3", "chars": 13, "builds_on": ["A_2c4355dc", "A_eee055d2"], "sources": ["ENFP"]}
+{"seq": 20, "tick": 2, "wall": 1796525730.052, "actor": "INTJ", "type": "submit_back", "task": "T_c764b074", "to": "ENTJ", "note": "stub: finished"}
+{"seq": 21, "tick": 2, "wall": 1796525730.052, "actor": "INTJ", "type": "llm_usage", "calls": 3, "tok_in": 0, "tok_out": 0, "tok_cache_read": 0, "searches": 0}
+{"seq": 22, "tick": 3, "wall": 1796525730.052, "actor": "world", "type": "tick_start"}
+{"seq": 23, "tick": 3, "wall": 1796525730.052, "actor": "ENTJ", "type": "assign", "task": "T_73d287b1", "to": "ENFP", "note": "stub assignment"}
+{"seq": 24, "tick": 3, "wall": 1796525730.052, "actor": "ENTJ", "type": "assign", "task": "T_eda36db6", "to": "ISTP", "note": "stub assignment"}
+{"seq": 25, "tick": 3, "wall": 1796525730.052, "actor": "ENTJ", "type": "assign", "task": "T_c764b074", "to": "ENFP", "note": "stub assignment"}
+{"seq": 26, "tick": 3, "wall": 1796525730.052, "actor": "ENTJ", "type": "llm_usage", "calls": 4, "tok_in": 0, "tok_out": 0, "tok_cache_read": 0, "searches": 0}
+{"seq": 27, "tick": 3, "wall": 1796525730.052, "actor": "world", "type": "rollout_end"}

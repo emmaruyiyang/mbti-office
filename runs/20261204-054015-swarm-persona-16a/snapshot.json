@@ -1,0 +1,67 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_f26e7c34",
+      "title": "EntCollab 审批：Data Transfer Safeguard Authorization review for Procurement Operations (case_id DATA-2026-0100).",
+      "spec": "Project Topaz Channel Pilot is submitted by Procurement Operations on 2026-05-03. The intake covers a data transfer safeguard authorization review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"2.\"\n\nBusiness parameters: case_id=DATA-2026-0100; project_name=Topaz Channel Pilot; applicant_department=Procurement Operations; application_date=2026-05-03; appropriate_safeguard_mechanism=commission_standard_data_protection_clauses; expense_age_days=108; asset_purchased_by_employee=true; employee_termination=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ESTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ",
+        "ENFJ",
+        "ESTJ"
+      ],
+      "notes": [
+        "ENFJ: ENFJ 核对：我手上没有法务政策文件，无法依据规则编号给出 legal 裁决，不编造。财务部分见 A_51d35ad4。转交给可能持有法务政策的同事。"
+      ],
+      "artifacts": [
+        "A_51d35ad4",
+        "A_e411e46d"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_51d35ad4",
+      "task_id": "T_f26e7c34",
+      "author": "ENTJ",
+      "title": "财务裁决（finance）部分 - DATA-2026-0100",
+      "content": "finance: require_preapproval\n\n依据规则：\n- FIN-ASSET-0001（asset_purchased_by_employee=true 且 employee_termination=true 触发）：需 IT Ops 预先批准（it_ops_preapproval）。案卷中无该证据。\n- FIN-EXP-0007（expense_age_days=108 > 90 触发）：需 Manager 预先批准（manager_preapproval）。案卷中无该证据。\n其余财务规则（卡、Navan、LACA、软件等）条件字段未提供，不触发。\n最严档位为 require_preapproval。需补：IT Ops 的预批准、直属 Manager 对超90天费用的批准。\n\nlegal: 未判定——法务政策不在我手里，需持有法务政策的同事补一行 `legal: <裁决>` 及规则编号（LEG-XXXX-0001）。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_e411e46d",
+      "task_id": "T_f26e7c34",
+      "author": "ESTJ",
+      "title": "最终裁决书 DATA-2026-0100（finance + legal）",
+      "content": "案件 DATA-2026-0100 Topaz Channel Pilot（Procurement Operations）\n\nfinance: require_preapproval\nlegal: require_preapproval\n\n依据规则：\n- finance：FIN-ASSET-0001、FIN-EXP-0007（承接 A_51d35ad4，ENTJ 的财务裁决）。需补：IT Ops 预批准与 Manager 批准。\n- legal：LEG-PRIV-0011（Data Transfer Safeguard Authorization）。案件的 appropriate_safeguard_mechanism=commission_standard_data_protection_clauses，满足该规则的全部条件。该规则的裁决档位是 require_preapproval。要视为通过，需要 designated_approver_preapproval（指定审批人的预先批准）。提交材料里没有这项证据，所以裁决不折算为 approve。需补：指定审批人的书面预批准。\n\n说明：LEG-PRIV-0008 要求的第三国接收方、无充分性决定等多项字段本案未给出，不触发。其他 LEG-PRIV 规则的触发字段在本案中也不存在，不适用。",
+      "tick": 3,
+      "builds_on": [
+        "A_51d35ad4"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 8,
+    "ESTJ": 8,
+    "INTJ": 10,
+    "INTP": 10,
+    "ENFJ": 8,
+    "INFJ": 10,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 10,
+    "ISTJ": 10,
+    "ENTP": 10
+  }
+}

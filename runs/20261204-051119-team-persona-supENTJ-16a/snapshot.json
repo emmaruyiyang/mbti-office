@@ -1,0 +1,119 @@
+{
+  "tick": 6,
+  "tasks": [
+    {
+      "id": "T_bff847b5",
+      "title": "EntCollab 审批：Chart Of Accounts Approval review for Sourcing & Procurement (case_id CHAR-2026-0046).",
+      "spec": "Project Quailridge Sourcing Pilot is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a chart of accounts approval review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"All requests for new or modified (including closure/deactivation) COA segments, hierarchies, and configuration attributes are subject to approval by the Finance team.\"\n\nBusiness parameters: case_id=CHAR-2026-0046; project_name=Quailridge Sourcing Pilot; applicant_department=Sourcing & Procurement; application_date=2026-05-03; coa_change_type=new; coa_element_type=segment; relationship_action=initiate; counterparty_is_third_party=true; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "held",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_b66fbc24",
+        "A_2ff40136"
+      ]
+    },
+    {
+      "id": "T_b995c3d3",
+      "title": "法务裁决 CHAR-2026-0046",
+      "spec": "持有 legal 政策者：依据案情（new segment、relationship_action=initiate、counterparty_is_third_party=true、anticorruption_gating_any_yes=true）给出 legal 裁决：`legal: <裁决>`，附规则编号原样抄写，若需补材料写明补什么。",
+      "parent": "T_bff847b5",
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTJ"
+      ],
+      "notes": [
+        "ENTJ 指派给 ESTJ：你已给出 legal: require_preapproval（LEG-AC-0009，需 CLO 书面预批+第三方尽调）。请把该裁决作为产出提交回来。"
+      ],
+      "artifacts": [
+        "A_9f256913"
+      ]
+    },
+    {
+      "id": "T_8e0d93ec",
+      "title": "采购裁决 CHAR-2026-0046",
+      "spec": "持有 procurement 政策者：依据同样案情给出 `procurement: <裁决>`，附规则编号原样抄写，若需补材料写明补什么。",
+      "parent": "T_bff847b5",
+      "status": "held",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "INTJ"
+      ],
+      "notes": [
+        "ENTJ 指派给 INTJ：你已给出 procurement: require_preapproval（PROC-AC-0002，需 Ethics & Compliance 预批）。请把该裁决作为产出提交回来。"
+      ],
+      "artifacts": [
+        "A_96e23eaf"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_b66fbc24",
+      "task_id": "T_bff847b5",
+      "author": "ENTJ",
+      "title": "CHAR-2026-0046 财务裁决（初稿，待法务/采购补入）",
+      "content": "finance: require_preapproval\n依据规则：FIN-COA-0001（coa_change_type=new 且 coa_element_type=segment 触发）。\n需补：Finance team 的预批证据（finance_team_preapproval）；提交材料中未见，故不能折算为 approve。\nlegal: 待法务持有者回复\nprocurement: 待采购持有者回复",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_2ff40136",
+      "task_id": "T_bff847b5",
+      "author": "ENTJ",
+      "title": "CHAR-2026-0046 最终裁决书",
+      "content": "finance: approve\n依据 FIN-COA-0001（new segment，需 Finance team 预批）。INTP 核对 E-002 含 Finance team 预批（finance_team_preapproval），规则折为 approve。注：E-002 未列 anticorruption_gating 参数，仅预批 routing。\n\nlegal: require_preapproval\n依据 LEG-AC-0009（Third Party Due Diligence；initiate 且 counterparty_is_third_party=true）。需补：CLO 书面预批（clo_preapproval；E-003 署名与文件名不符、引文被截断，且仅预批 routing，需核实身份并重新取得），并按 CLO 指定流程对 Quailridge 做第三方尽调（资质、政府关联、客户数量与声誉、报酬合理性）。无 reject 项。\n\nprocurement: require_preapproval\n依据 PROC-AC-0002（anticorruption_gating_any_yes==true）。需补：Ethics & Compliance team 预批（ethics_compliance_team_preapproval），提交后可折为 approve。其他规则因字段缺失按未触发处理；PROC-TERMS-0001 仅在 purchase_made_by_gitlab=true 时需已执行的条款与条件。\n\n来源：legal 由 ESTJ、procurement 由 INTJ 依各自持有的政策给出，finance 为本人政策。",
+      "tick": 3,
+      "builds_on": [
+        "A_b66fbc24"
+      ]
+    },
+    {
+      "id": "A_96e23eaf",
+      "task_id": "T_8e0d93ec",
+      "author": "INTJ",
+      "title": "CHAR-2026-0046 采购裁决",
+      "content": "procurement: require_preapproval\n触发规则：PROC-AC-0002（Anticorruption Compliance Review）——anticorruption_gating_any_yes == true。\n所需补充：Ethics & Compliance team 的预批证据（ethics_compliance_team_preapproval）。取得后该规则折为 approve。\n说明：本裁决仅依据我持有的采购政策；其他规则未见其触发字段，未纳入。",
+      "tick": 4,
+      "builds_on": []
+    },
+    {
+      "id": "A_9f256913",
+      "task_id": "T_b995c3d3",
+      "author": "ESTJ",
+      "title": "CHAR-2026-0046 法务裁决",
+      "content": "legal: require_preapproval\n\n触发规则：LEG-AC-0009（Anti Corruption Third Party Due Diligence）\n触发依据：relationship_action == initiate 且 counterparty_is_third_party == true，两项条件均满足，规则触发。\n裁决档位：require_preapproval。审批链：CLO。\n放行条件（Fulfilled by）：提交材料中须有 clo_preapproval（CLO 书面预批）。案情中未见该证据，因此不能折算为 approve。\n需补材料：\n1. CLO 书面预批，需在启动与该第三方的关系之前取得。\n2. 第三方尽调记录，依政策原文覆盖：第三方资质；与政府或政府官员的个人或职业关系；客户数量与声誉，以及在美国使领馆、当地银行等处的声誉；报酬的合理性。具体尽调程序须向 CLO 咨询。\n说明：本案适用的法务规则只有 LEG-AC-0009 一条，没有 reject 级规则触发，也没有更严的档位。anticorruption_gating_any_yes=true 不是本政策的规则字段，只作背景参考，不改变裁决。",
+      "tick": 4,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "ENTJ": 0,
+    "ESTJ": 7,
+    "INTJ": 7,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 8,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

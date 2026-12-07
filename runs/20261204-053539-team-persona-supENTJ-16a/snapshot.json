@@ -1,0 +1,63 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_86eb157e",
+      "title": "EntCollab 审批：Anti Corruption Prohibited Payment review for Engineering Productivity (case_id ANTI-2026-0098).",
+      "spec": "Project Atlas Edge Migration is submitted by Engineering Productivity on 2026-05-03. The intake covers a anti corruption prohibited payment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Team Members and Partners may not give anything of value to any government employee or official in order to wrongfully influence the government employee or official\"\n\nBusiness parameters: case_id=ANTI-2026-0098; project_name=Atlas Edge Migration; applicant_department=Engineering Productivity; application_date=2026-05-03; recipient_role=government_employee_or_official; thing_of_value=true; payment_purpose=wrongfully_influence_government_employee_or_official; expense_amount_usd=5000; purchase_category=charitable_contribution; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_26fd4d48",
+        "A_99354d02"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_26fd4d48",
+      "task_id": "T_86eb157e",
+      "author": "ENTJ",
+      "title": "财务角色裁决底稿 ANTI-2026-0098",
+      "content": "finance: require_docs\n依据规则：FIN-ACCR-0001（expense_amount_usd=5000 >= 5000，触发应计负债记录要求）。\n需补材料：accrued_liability_recording（证明该支出已记入发生当期的应计负债记录）。\n其他财务规则核对：FIN-EXP-0002/0003 等需 payment_method，本案未提供，不触发；FIN-ACCR-0004/0005 需 liability_category=legal_contingency，不触发；对账、COA、核销类均不触发。无 reject 规则触发。\n说明：法务（legal）与采购（procurement）裁决需持有对应政策的同事提供，待汇总后出最终裁决书。",
+      "tick": 2,
+      "builds_on": []
+    },
+    {
+      "id": "A_99354d02",
+      "task_id": "T_86eb157e",
+      "author": "ENTJ",
+      "title": "最终裁决书 ANTI-2026-0098",
+      "content": "finance: require_docs\nlegal: reject\nprocurement: require_preapproval\n\n依据规则：\n- finance：FIN-ACCR-0001（expense_amount_usd=5000 >= 5000，命中）。需补材料：accrued_liability_recording（该费用在发生期间已入账的证据：分录、期间、金额）。其余财务规则字段不匹配，不触发。\n- legal：LEG-AC-0002（reject，向政府官员提供有价物以不当影响官员）。LEG-AC-0008、LEG-AC-0034 的预批不能抵消 reject。\n- procurement：PROC-AC-0002（需 ethics_compliance_team_preapproval）、PROC-PO-0002（需 designated_approver_preapproval）。\n\n说明：各角色单独裁决如上。跨角色看，案情属禁止性支付，法务 reject 为最严，整案不应放行；财务的补材料不改变这个结果。",
+      "tick": 3,
+      "builds_on": [
+        "A_26fd4d48"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 5,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 8,
+    "ENFJ": 9,
+    "INFJ": 8,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

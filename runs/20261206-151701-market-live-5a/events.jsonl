@@ -1,0 +1,54 @@
+{"seq": 1, "tick": 0, "wall": 1796588222.049, "actor": "world", "type": "task_created", "task": "T_8bc8efce", "title": "Pick a vector database for a 50M-doc RAG system.", "parent": null}
+{"seq": 2, "tick": 1, "wall": 1796588222.05, "actor": "world", "type": "tick_start"}
+{"seq": 3, "tick": 1, "wall": 1796588222.05, "actor": "INFJ", "type": "claim_intent", "task": "T_8bc8efce", "bid": 7, "why": "stub bid"}
+{"seq": 4, "tick": 1, "wall": 1796588222.051, "actor": "INFJ", "type": "llm_usage", "calls": 6, "tok_in": 0, "tok_out": 0, "tok_cache_read": 0, "searches": 0}
+{"seq": 5, "tick": 1, "wall": 1796588222.051, "actor": "ENTJ", "type": "claim_intent", "task": "T_8bc8efce", "bid": 5, "why": "stub bid"}
+{"seq": 6, "tick": 1, "wall": 1796588222.051, "actor": "ENTJ", "type": "llm_usage", "calls": 6, "tok_in": 0, "tok_out": 0, "tok_cache_read": 0, "searches": 0}
+{"seq": 7, "tick": 1, "wall": 1796588222.052, "actor": "ENFP", "type": "claim_intent", "task": "T_8bc8efce", "bid": 6, "why": "stub bid"}
+{"seq": 8, "tick": 1, "wall": 1796588222.052, "actor": "ENFP", "type": "llm_usage", "calls": 6, "tok_in": 0, "tok_out": 0, "tok_cache_read": 0, "searches": 0}
+{"seq": 9, "tick": 1, "wall": 1796588222.052, "actor": "ISTP", "type": "claim_intent", "task": "T_8bc8efce", "bid": 1, "why": "stub bid"}
+{"seq": 10, "tick": 1, "wall": 1796588222.052, "actor": "ISTP", "type": "llm_usage", "calls": 6, "tok_in": 0, "tok_out": 0, "tok_cache_read": 0, "searches": 0}
+{"seq": 11, "tick": 1, "wall": 1796588222.052, "actor": "INTP", "type": "claim_intent", "task": "T_8bc8efce", "bid": 2, "why": "stub bid"}
+{"seq": 12, "tick": 1, "wall": 1796588222.052, "actor": "INTP", "type": "llm_usage", "calls": 6, "tok_in": 0, "tok_out": 0, "tok_cache_read": 0, "searches": 0}
+{"seq": 13, "tick": 1, "wall": 1796588222.053, "actor": "INFJ", "type": "claim", "task": "T_8bc8efce", "contested": true, "bid": 7, "rivals": ["ENTJ", "ENFP", "ISTP", "INTP"], "all_bids": {"INFJ": 7, "ENTJ": 5, "ENFP": 6, "ISTP": 1, "INTP": 2}}
+{"seq": 14, "tick": 1, "wall": 1796588222.053, "actor": "ENTJ", "type": "claim_denied", "task": "T_8bc8efce", "holder": "INFJ", "bid": 5, "win_bid": 7}
+{"seq": 15, "tick": 1, "wall": 1796588222.053, "actor": "ENFP", "type": "claim_denied", "task": "T_8bc8efce", "holder": "INFJ", "bid": 6, "win_bid": 7}
+{"seq": 16, "tick": 1, "wall": 1796588222.053, "actor": "ISTP", "type": "claim_denied", "task": "T_8bc8efce", "holder": "INFJ", "bid": 1, "win_bid": 7}
+{"seq": 17, "tick": 1, "wall": 1796588222.053, "actor": "INTP", "type": "claim_denied", "task": "T_8bc8efce", "holder": "INFJ", "bid": 2, "win_bid": 7}
+{"seq": 18, "tick": 2, "wall": 1796588222.053, "actor": "world", "type": "tick_start"}
+{"seq": 19, "tick": 2, "wall": 1796588222.054, "actor": "INFJ", "type": "task_created", "task": "T_c82cc310", "title": "survey of approaches", "parent": "T_8bc8efce"}
+{"seq": 20, "tick": 2, "wall": 1796588222.054, "actor": "INFJ", "type": "task_created", "task": "T_e95014a5", "title": "representative work and sources", "parent": "T_8bc8efce"}
+{"seq": 21, "tick": 2, "wall": 1796588222.054, "actor": "INFJ", "type": "task_created", "task": "T_edb9e10b", "title": "trade-off analysis", "parent": "T_8bc8efce"}
+{"seq": 22, "tick": 2, "wall": 1796588222.054, "actor": "INFJ", "type": "task_created", "task": "T_f7481a5f", "title": "open problems", "parent": "T_8bc8efce"}
+{"seq": 23, "tick": 2, "wall": 1796588222.054, "actor": "INFJ", "type": "task_split", "task": "T_8bc8efce", "children": ["T_c82cc310", "T_e95014a5", "T_edb9e10b", "T_f7481a5f"]}
+{"seq": 24, "tick": 2, "wall": 1796588222.054, "actor": "INFJ", "type": "handoff_offered", "task": "T_8bc8efce", "to": "ENFP", "reason": "this piece suits you better (stub)", "note": "partly researched already"}
+{"seq": 25, "tick": 2, "wall": 1796588222.054, "actor": "INFJ", "type": "claim_intent", "task": "T_f7481a5f", "bid": 2, "why": "stub bid"}
+{"seq": 26, "tick": 2, "wall": 1796588222.054, "actor": "INFJ", "type": "agent_exhausted"}
+{"seq": 27, "tick": 2, "wall": 1796588222.054, "actor": "INFJ", "type": "llm_usage", "calls": 4, "tok_in": 0, "tok_out": 0, "tok_cache_read": 0, "searches": 0}
+{"seq": 28, "tick": 2, "wall": 1796588222.054, "actor": "INFJ", "type": "claim", "task": "T_f7481a5f", "contested": false, "bid": 2, "rivals": [], "all_bids": {"INFJ": 2}}
+{"seq": 29, "tick": 3, "wall": 1796588222.054, "actor": "world", "type": "tick_start"}
+{"seq": 30, "tick": 3, "wall": 1796588222.055, "actor": "INTP", "type": "artifact_posted", "task": "T_f7481a5f", "artifact": "A_4285f718", "title": "addendum from INTP", "chars": 5, "builds_on": [], "sources": []}
+{"seq": 31, "tick": 3, "wall": 1796588222.055, "actor": "INTP", "type": "artifact_posted", "task": "T_f7481a5f", "artifact": "A_4d6edb57", "title": "addendum from INTP", "chars": 5, "builds_on": [], "sources": []}
+{"seq": 32, "tick": 3, "wall": 1796588222.055, "actor": "INTP", "type": "artifact_posted", "task": "T_f7481a5f", "artifact": "A_1afea0b1", "title": "addendum from INTP", "chars": 5, "builds_on": [], "sources": []}
+{"seq": 33, "tick": 3, "wall": 1796588222.055, "actor": "INTP", "type": "artifact_posted", "task": "T_f7481a5f", "artifact": "A_792a470c", "title": "addendum from INTP", "chars": 5, "builds_on": [], "sources": []}
+{"seq": 34, "tick": 3, "wall": 1796588222.055, "actor": "INTP", "type": "agent_exhausted"}
+{"seq": 35, "tick": 3, "wall": 1796588222.055, "actor": "INTP", "type": "llm_usage", "calls": 4, "tok_in": 0, "tok_out": 0, "tok_cache_read": 0, "searches": 0}
+{"seq": 36, "tick": 3, "wall": 1796588222.055, "actor": "ISTP", "type": "artifact_posted", "task": "T_f7481a5f", "artifact": "A_8f22f889", "title": "addendum from ISTP", "chars": 5, "builds_on": ["A_792a470c", "A_1afea0b1"], "sources": ["INTP"]}
+{"seq": 37, "tick": 3, "wall": 1796588222.056, "actor": "ISTP", "type": "claim_intent", "task": "T_edb9e10b", "bid": 7, "why": "stub bid"}
+{"seq": 38, "tick": 3, "wall": 1796588222.056, "actor": "ISTP", "type": "artifact_posted", "task": "T_f7481a5f", "artifact": "A_19446115", "title": "addendum from ISTP", "chars": 5, "builds_on": ["A_4285f718", "A_792a470c"], "sources": ["INTP"]}
+{"seq": 39, "tick": 3, "wall": 1796588222.056, "actor": "ISTP", "type": "agent_exhausted"}
+{"seq": 40, "tick": 3, "wall": 1796588222.056, "actor": "ISTP", "type": "llm_usage", "calls": 4, "tok_in": 0, "tok_out": 0, "tok_cache_read": 0, "searches": 0}
+{"seq": 41, "tick": 3, "wall": 1796588222.056, "actor": "ENFP", "type": "handoff_accepted", "task": "T_8bc8efce", "from": "INFJ"}
+{"seq": 42, "tick": 3, "wall": 1796588222.056, "actor": "ENFP", "type": "artifact_posted", "task": "T_8bc8efce", "artifact": "A_08998d31", "title": "Pick a vector database for a 50M-doc RAG system. summary", "chars": 75, "builds_on": ["A_4285f718", "A_4d6edb57"], "sources": ["INTP"]}
+{"seq": 43, "tick": 3, "wall": 1796588222.056, "actor": "ENFP", "type": "complete_blocked", "task": "T_8bc8efce", "blocking": ["T_c82cc310", "T_e95014a5", "T_edb9e10b", "T_f7481a5f"]}
+{"seq": 44, "tick": 3, "wall": 1796588222.056, "actor": "ENTJ", "type": "artifact_posted", "task": "T_f7481a5f", "artifact": "A_214bc1fb", "title": "addendum from ENTJ", "chars": 5, "builds_on": ["A_792a470c", "A_19446115"], "sources": ["INTP", "ISTP"]}
+{"seq": 45, "tick": 3, "wall": 1796588222.056, "actor": "ENTJ", "type": "claim_intent", "task": "T_c82cc310", "bid": 1, "why": "stub bid"}
+{"seq": 46, "tick": 3, "wall": 1796588222.056, "actor": "ENTJ", "type": "artifact_posted", "task": "T_8bc8efce", "artifact": "A_87f9ce40", "title": "addendum from ENTJ", "chars": 5, "builds_on": ["A_4d6edb57", "A_08998d31"], "sources": ["INTP", "ENFP"]}
+{"seq": 47, "tick": 3, "wall": 1796588222.056, "actor": "ENTJ", "type": "agent_exhausted"}
+{"seq": 48, "tick": 3, "wall": 1796588222.056, "actor": "ENTJ", "type": "llm_usage", "calls": 4, "tok_in": 0, "tok_out": 0, "tok_cache_read": 0, "searches": 0}
+{"seq": 49, "tick": 3, "wall": 1796588222.056, "actor": "ENFP", "type": "complete_blocked", "task": "T_8bc8efce", "blocking": ["T_c82cc310", "T_e95014a5", "T_edb9e10b", "T_f7481a5f"]}
+{"seq": 50, "tick": 3, "wall": 1796588222.056, "actor": "ENFP", "type": "agent_exhausted"}
+{"seq": 51, "tick": 3, "wall": 1796588222.056, "actor": "ENFP", "type": "llm_usage", "calls": 4, "tok_in": 0, "tok_out": 0, "tok_cache_read": 0, "searches": 0}
+{"seq": 52, "tick": 3, "wall": 1796588222.057, "actor": "ISTP", "type": "claim", "task": "T_edb9e10b", "contested": false, "bid": 7, "rivals": [], "all_bids": {"ISTP": 7}}
+{"seq": 53, "tick": 3, "wall": 1796588222.057, "actor": "ENTJ", "type": "claim", "task": "T_c82cc310", "contested": false, "bid": 1, "rivals": [], "all_bids": {"ENTJ": 1}}
+{"seq": 54, "tick": 3, "wall": 1796588222.057, "actor": "world", "type": "rollout_end"}

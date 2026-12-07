@@ -1,0 +1,89 @@
+{
+  "tick": 8,
+  "tasks": [
+    {
+      "id": "T_0e970cfd",
+      "title": "EntCollab approval: Embarrassing Gift Expense review for Marketing Operations (case_id EMBA-2026-0031).",
+      "spec": "Project Topaz Channel Pilot is submitted by Marketing Operations on 2026-05-03. The intake covers a embarrassing gift expense review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Any gift or expense that is lavish or might otherwise prove embarrassing for the Company is prohibited.\"\n\nBusiness parameters: case_id=EMBA-2026-0031; project_name=Topaz Channel Pilot; applicant_department=Marketing Operations; application_date=2026-05-03; expenditure_type=gift; company_embarrassment_risk=true; request_type=MLAT_request; request_properly_served=true; request_appropriately_scoped=true; request_within_authority_power=true; applicable_law_compliance=true; anticorruption_gating_any_yes=true; requester_team=LACA; requestor_type=law_enforcement; preservation_extension_request_count=1; contract_value_usd=0.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": []
+    },
+    {
+      "id": "T_d2ec70cf",
+      "title": "Legal decision EMBA-2026-0031",
+      "spec": "Using the Legal policy documents you hold, adjudicate case EMBA-2026-0031 (gift, embarrassment risk true, MLAT request from law enforcement LACA, properly served/scoped/within authority, law compliant, anticorruption gating yes, preservation extension count 1, contract value 0). Return `legal: <approve/reject/require_docs/require_preapproval/not_applicable>`, the verbatim rule id (LEG-XXXX-0001), and any required documents.",
+      "parent": "T_0e970cfd",
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ISTJ",
+        "INTJ"
+      ],
+      "notes": [
+        "SUP assigned to ISTJ: Please adjudicate Legal using your policy docs; post artifact with decision, verbatim rule id, docs needed; submit back. If you don't hold Legal policies, message me who does.",
+        "ISTJ: Checked my context: no Legal policy documents are held by me, only the task spec. I can't verify any rule id (LEG-XXXX-0001), so I'm not issuing a decision or guessing one.",
+        "SUP assigned to INTJ: If you hold Legal policy docs, adjudicate case EMBA-2026-0031 and post an artifact with the decision, the verbatim rule id and any required docs. Then submit back. If you don't hold them, tell me who might."
+      ],
+      "artifacts": []
+    },
+    {
+      "id": "T_f4b6dce1",
+      "title": "Procurement decision EMBA-2026-0031",
+      "spec": "Using the Procurement policy documents you hold, adjudicate case EMBA-2026-0031 (gift, embarrassment risk true, MLAT request from law enforcement LACA, contract value 0, anticorruption gating yes). Return `procurement: <approve/reject/require_docs/require_preapproval/not_applicable>`, the verbatim rule id (LEG-XXXX-0001), and any required documents.",
+      "parent": "T_0e970cfd",
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTJ"
+      ],
+      "notes": [
+        "SUP assigned to ESTJ: Please adjudicate Procurement using your policy docs; post artifact with decision, verbatim rule id, docs needed; submit back. If you don't hold Procurement policies, message me who does."
+      ],
+      "artifacts": [
+        "A_b9a62646"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_b9a62646",
+      "task_id": "T_f4b6dce1",
+      "author": "ESTJ",
+      "title": "Procurement decision EMBA-2026-0031",
+      "content": "procurement: require_preapproval\n\nRule fired: PROC-AC-0002 (Anticorruption Compliance Review). Condition: anticorruption_gating_any_yes == true. The case has anticorruption gating = yes, so the rule fires.\nApprover chain: Ethics & Compliance team. Fulfilled by: ethics_compliance_team_preapproval. The decision becomes approve only if evidence of that preapproval is in the submission.\nCross-domain refs listed on the rule: LEG-AC-0009, LEG-AC-0010, LEG-AC-0011, LEG-AC-0012, LEG-AC-0013, LEG-AC-0014. These are Legal's rule ids, not mine. The \"LEG-XXXX-0001\" id in the task spec should come from the Legal role.\n\nRequired documents: none. This is a preapproval requirement, not a document request. The missing item is the Ethics & Compliance team's sign-off.\n\nRules checked that do not fire:\n- PROC-AGREE-0001 needs document_source=vendor and signature requested. Neither is stated.\n- PROC-ZIP-0005 needs request_type=contract_review. This is not stated.\n- The other PROC rules need fields this case does not have (a PO, a purchase amount, urgency and so on).\n- The embarrassment risk and MLAT facts match no procurement rule. They are for the Legal and EntCollab roles.",
+      "tick": 2,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 3,
+    "ENTJ": 9,
+    "ESTJ": 6,
+    "INTJ": 9,
+    "INTP": 10,
+    "ENFJ": 10,
+    "INFJ": 10,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 10,
+    "ISTJ": 7,
+    "ENTP": 10
+  }
+}

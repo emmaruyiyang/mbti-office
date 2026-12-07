@@ -1,0 +1,53 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_cafb4218",
+      "title": "EntCollab 审批：Accrued Liability Recording review for Sourcing & Procurement (case_id ACCR-2026-0065).",
+      "spec": "Project Indigo Cloud Migration is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a accrued liability recording review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"We require that all expenses be recorded where expense exceeds $5K USD or above, in the period the expense was incurred.\"\n\nBusiness parameters: case_id=ACCR-2026-0065; project_name=Indigo Cloud Migration; applicant_department=Sourcing & Procurement; application_date=2026-05-03; expense_amount_usd=5000; confidential_information_exchange=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [
+        "ENTJ: 财务裁决已定：expense_amount_usd=5000 >= 5000，触发 FIN-ACCR-0001，裁决 require_docs，需补 accrued_liability_recording（费用在发生期间入账的证明）。其他财务规则条件字段不具备，不触发。法务裁决待持有法务政策的同事提交（涉及 confidential_information_exchange=true），拿到后合并出最终裁决书。"
+      ],
+      "artifacts": [
+        "A_c1afbe08"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_c1afbe08",
+      "task_id": "T_cafb4218",
+      "author": "ENTJ",
+      "title": "ACCR-2026-0065 最终裁决书（finance + legal）",
+      "content": "案件：ACCR-2026-0065 / Indigo Cloud Migration / Sourcing & Procurement / 2026-05-03\n\nfinance: require_docs\n依据规则：FIN-ACCR-0001（Accrued Liability Recording）。expense_amount_usd=5000 >= 5000，条件满足。\n需补材料：accrued_liability_recording（费用在发生期间已入账的证明）。补齐后该规则折算为 approve。\n其他财务规则的条件字段未提供，不触发。\n\nlegal: require_preapproval\n依据规则：LEG-NDA-0007（Nda Execution，由法务政策持有者 ESTJ 提供）。confidential_information_exchange == true，条件满足。\n需补材料：designated_approver_preapproval（指定审批人对 NDA 的事先批准证据，须在交换任何保密信息前签署互保 NDA）。有该证据则折算为 approve。\n说明：LEG-NDA-0004、LEG-NDA-0005、LEG-CNTRCT-0001 等因缺少 vendor_work、counterparty_type 等字段，未判触发；字段补充后需复核。INTJ 核对提交材料，目前只有 E-001 Intake Form，没有已签 NDA。",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "ENTJ": 5,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_7e552d9c",
+      "title": "EntCollab 审批：Amended Material Legal Review review for Sourcing & Procurement (case_id AMEN-2026-0087).",
+      "spec": "Project Meadowlark Risk Posture is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a amended material legal review review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If **any** substantive changes are made to the material after legal review, another legal review is required.\"\n\nBusiness parameters: case_id=AMEN-2026-0087; project_name=Meadowlark Risk Posture; applicant_department=Sourcing & Procurement; application_date=2026-05-03; material_change_type=substantive; legal_review_completed=true; material_audience=internal; expense_report_system=Navan; purchase_category=cloud_hosting_services; payment_method=personal_credit_card.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [
+        "ENTJ: 财务初判：finance: require_preapproval，依据 FIN-EXP-0006（expense_report_system=Navan，需团队成员经理预审批 + Accounts Payable 分析师审计预审批，证据中均无）。FIN-EXP-0003 不触发（purchase_category=cloud_hosting_services，非 software）。其余规则条件不满足。等法务(ESTJ)、采购(INTJ)回报后合并出最终裁决书。"
+      ],
+      "artifacts": [
+        "A_c5c2b8b3"
+      ]
+    },
+    {
+      "id": "T_a95009f4",
+      "title": "法务裁决 AMEN-2026-0087",
+      "spec": "若你持有法务(legal)角色政策,请对案件 AMEN-2026-0087 给出裁决:material_change_type=substantive, legal_review_completed=true, material_audience=internal。输出格式 `legal: <approve/reject/require_docs/require_preapproval/not_applicable>`,附规则编号原文及需补材料。",
+      "parent": "T_7e552d9c",
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTJ"
+      ],
+      "notes": [
+        "ENTJ 指派给 ESTJ：若你有法务政策就裁决;没有请回报并说明谁可能有。"
+      ],
+      "artifacts": [
+        "A_7803604a"
+      ]
+    },
+    {
+      "id": "T_2c5a38f1",
+      "title": "采购裁决 AMEN-2026-0087",
+      "spec": "若你持有采购(procurement)角色政策,请对案件 AMEN-2026-0087 给出裁决:purchase_category=cloud_hosting_services, payment_method=personal_credit_card, expense_report_system=Navan, 部门 Sourcing & Procurement。输出格式 `procurement: <裁决>`,附规则编号原文及需补材料。",
+      "parent": "T_7e552d9c",
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "INTJ"
+      ],
+      "notes": [
+        "ENTJ 指派给 INTJ：若你有采购政策就裁决;没有请回报。"
+      ],
+      "artifacts": [
+        "A_ba53cf48"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_7803604a",
+      "task_id": "T_a95009f4",
+      "author": "ESTJ",
+      "title": "法务裁决 AMEN-2026-0087",
+      "content": "legal: require_preapproval\n\n触发规则：LEG-MAT-0003（Amended Material Legal Review）。条件 material_change_type==substantive、legal_review_completed==true、material_audience==internal 三项全部满足。\n原文：“If any substantive changes are made to the material after legal review, another legal review is required. Tag the appropriate reviewers (@sfriss for internal materials ...) in the issue, or issue comment, created in step 1, requesting review of the amended material.”\n放行条件（Fulfilled by）：sfriss_preapproval。提交中没有该证据，所以不能折算为 approve。\n需补材料：@sfriss 对修订后材料的预先批准（在原 issue 或评论中 tag @sfriss 请求复审，并留存其批准记录）。\n未触发的规则：LEG-MATREV-0006 和 LEG-MATREV-0003 的字段（substantive_changes_after_legal_review、material_use）案件未提供，不判定为触发。如果后续补充这些字段，结论同样是 require_preapproval（@sfriss）。\n没有 reject 类规则触发。",
+      "tick": 2,
+      "builds_on": []
+    },
+    {
+      "id": "A_ba53cf48",
+      "task_id": "T_2c5a38f1",
+      "author": "INTJ",
+      "title": "procurement 裁决 AMEN-2026-0087",
+      "content": "procurement: require_preapproval\n\n触发规则:PROC-VEND-0013(Vendor Financial Viability Check)。条件 purchase_category == cloud_hosting_services,命中。\n原文:\"3. Cloud hosting services\"(gitlab/finance_procurement > Third Party Risk Management > When do we require a financial viability check?)。\n裁决档位:require_preapproval。满足项:designated_approver_preapproval(指定审批人预先批准)。案件材料里没有该证据,所以不能折算为 approve。\n\n需补材料:指定审批人(财务/采购侧,负责供应商财务可行性检查)对该云托管供应商出具的预先批准记录。\n\n未触发的规则:\n- PROC-PO-0011(corporate_credit_card 例外):本案 payment_method=personal_credit_card,不等于 corporate_credit_card,所以不触发。个人信用卡付款不能套用公司信用卡的 PO 例外。\n- 其余规则(金额、新软件、数据共享、RFP 等)所需字段本案未提供,无法判定,按不触发处理。\n- 其他规则若有字段补充可能叠加更严档位。例如 PROC-ENGAGE-0001 需要 suppliers_being_evaluated,PROC-PRIV-0001 需要 purchase_category==SaaS。本案 category 是 cloud_hosting_services,不会触发后者。\n\n备注:expense_report_system=Navan 与部门 Sourcing & Procurement 不是我这份政策的条件字段,不影响裁决。个人信用卡垫付走报销,本政策无对应放行条款,建议核实是否合规。(此条为提示,不是规则裁决。)",
+      "tick": 2,
+      "builds_on": []
+    },
+    {
+      "id": "A_c5c2b8b3",
+      "task_id": "T_7e552d9c",
+      "author": "ENTJ",
+      "title": "最终裁决书 AMEN-2026-0087",
+      "content": "案件 AMEN-2026-0087（Meadowlark Risk Posture，Sourcing & Procurement）\n\nfinance: require_preapproval\n依据：FIN-EXP-0006（expense_report_system=Navan）。需补：team_member_s_manager_preapproval、accounts_payable_analyst_preapproval。FIN-EXP-0003 不触发（purchase_category 为 cloud_hosting_services，不是 software）。\n\nlegal: require_preapproval\n依据：LEG-MAT-0003（实质性变更后需再次法务审查）。需补：sfriss_preapproval。（详见 A_7803604a）\n\nprocurement: require_preapproval\n依据：PROC-VEND-0013（3. Cloud hosting services）。需补：designated_approver_preapproval。PROC-PO-0011 因 payment_method=personal_credit_card 不触发。（详见 A_ba53cf48）\n\n综合：三方均为 require_preapproval，需补齐上述预审批后方可推进。",
+      "tick": 3,
+      "builds_on": [
+        "A_7803604a",
+        "A_ba53cf48"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 1,
+    "ESTJ": 8,
+    "INTJ": 8,
+    "INTP": 10,
+    "ENFJ": 10,
+    "INFJ": 10,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 10,
+    "ISTJ": 10,
+    "ENTP": 10
+  }
+}

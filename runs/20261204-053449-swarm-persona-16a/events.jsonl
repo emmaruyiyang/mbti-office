@@ -1,0 +1,14 @@
+{"seq": 1, "tick": 0, "wall": 1796380491.467, "actor": "ENTJ", "type": "material_given", "chars": 70366}
+{"seq": 2, "tick": 0, "wall": 1796380491.467, "actor": "ESTJ", "type": "material_given", "chars": 18328}
+{"seq": 3, "tick": 0, "wall": 1796380491.467, "actor": "INTJ", "type": "material_given", "chars": 2207}
+{"seq": 4, "tick": 0, "wall": 1796380491.467, "actor": "world", "type": "task_created", "task": "T_beadf484", "title": "EntCollab approval: Anti Corruption Prohibited Third Party Payment review for Corporate Accounting (case_id ANTI-2026-0096).", "parent": null}
+{"seq": 5, "tick": 0, "wall": 1796380491.467, "actor": "ENTJ", "type": "entry_assigned", "task": "T_beadf484", "mode": "swarm"}
+{"seq": 6, "tick": 1, "wall": 1796380491.467, "actor": "world", "type": "tick_start"}
+{"seq": 7, "tick": 1, "wall": 1796380500.324, "actor": "ENTJ", "type": "artifact_posted", "task": "T_beadf484", "artifact": "A_6ff81e5c", "title": "ANTI-2026-0096 法务裁决（legal 部分）", "chars": 568, "builds_on": [], "sources": []}
+{"seq": 8, "tick": 1, "wall": 1796380500.324, "actor": "ENTJ", "type": "transfer", "to": "ESTJ", "note": "T_beadf484 法务部分已裁决并登记：legal: reject（LEG-AC-0004）。采购（procurement）我没有政策，无法判。请持有采购政策的人（如是你）按案情参数（第三方付款、疑似流向政府官员、improper_purpose、知情）对照采购规则，补登最终裁决书，格式 `procurement: <裁决>` + 规则编号，并包含 legal 那一行，然后 complete。若你没有采购政策，请转给可能持有的同事。"}
+{"seq": 9, "tick": 1, "wall": 1796380504.738, "actor": "ENTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 1512, "tok_cache_read": 31981, "searches": 0}
+{"seq": 10, "tick": 2, "wall": 1796380504.739, "actor": "world", "type": "tick_start"}
+{"seq": 11, "tick": 2, "wall": 1796380510.606, "actor": "ESTJ", "type": "artifact_posted", "task": "T_beadf484", "artifact": "A_6f4b740e", "title": "ANTI-2026-0096 最终裁决书（legal + procurement）", "chars": 512, "builds_on": ["A_6ff81e5c"], "sources": ["ENTJ"]}
+{"seq": 12, "tick": 2, "wall": 1796380510.606, "actor": "ESTJ", "type": "task_completed", "task": "T_beadf484", "note": "已登记最终裁决：legal reject (LEG-AC-0004)；procurement require_preapproval (PROC-AC-0002)。"}
+{"seq": 13, "tick": 2, "wall": 1796380511.804, "actor": "ESTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 854, "tok_cache_read": 11627, "searches": 0}
+{"seq": 14, "tick": 2, "wall": 1796380511.804, "actor": "world", "type": "rollout_end"}

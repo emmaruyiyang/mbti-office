@@ -1,0 +1,65 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_40af4d22",
+      "title": "EntCollab 审批：Gift Expense Clo Consultation review for People Ops Compliance (case_id GIFT-2026-0041).",
+      "spec": "Project Riverbend Marketing Reset is submitted by People Ops Compliance on 2026-05-03. The intake covers a gift expense clo consultation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"If Team Members and Partners have any question regarding the appropriateness of any gift or expense, they should consult the CLO prior to giving the gift or incurring the expense.\"\n\nBusiness parameters: case_id=GIFT-2026-0041; project_name=Riverbend Marketing Reset; applicant_department=People Ops Compliance; application_date=2026-05-03; expenditure_type=gift; appropriateness_question_exists=true; anticorruption_gating_any_yes=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [
+        "ENTJ: 法务初判：触发 LEG-AC-0025(require_docs: gift_entertainment_conditions) 与 LEG-AC-0029(require_preapproval: CLO)；0026/0027/0028 条件事实不满足。最严=require_preapproval。已广播征集采购裁决。"
+      ],
+      "artifacts": [
+        "A_16809c41",
+        "A_db322381"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_16809c41",
+      "task_id": "T_40af4d22",
+      "author": "ENTJ",
+      "title": "GIFT-2026-0041 法务裁决（采购待补）",
+      "content": "legal: require_preapproval\n依据规则：LEG-AC-0025（require_docs，需补 gift_entertainment_conditions 证据）、LEG-AC-0029（require_preapproval，需 CLO 事先批准 clo_preapproval）。LEG-AC-0026/0027/0028 条件事实不满足，不触发。最严档位=require_preapproval。\n需补材料：①gift_entertainment_conditions（礼品合理、不奢华、有正当商业目的、符合当地习惯、非贿赂、不违反公司政策与法律、如实记入费用报告）；②CLO 书面事先批准。\nprocurement: 待采购政策持有人提供裁决及规则编号，尚未收到。",
+      "tick": 2,
+      "builds_on": []
+    },
+    {
+      "id": "A_db322381",
+      "task_id": "T_40af4d22",
+      "author": "ENTJ",
+      "title": "GIFT-2026-0041 最终裁决书（法务+采购）",
+      "content": "legal: require_preapproval\nprocurement: require_preapproval\n\n依据规则：\n- 法务：LEG-AC-0025（require_docs，需补 gift_entertainment_conditions）、LEG-AC-0029（require_preapproval，审批人 CLO，需补 clo_preapproval）。LEG-AC-0026/0027/0028 条件事实不满足，不触发。最严档=require_preapproval。\n- 采购（ESTJ 提供）：PROC-AC-0002（Anticorruption Compliance Review），条件 anticorruption_gating_any_yes==true 满足；审批链 Ethics & Compliance team；需补 ethics_compliance_team_preapproval。其他采购规则因缺字段不触发。\n\n需补材料汇总：\n1. clo_preapproval（CLO 事先书面批准）\n2. gift_entertainment_conditions（礼品/招待七项条件的证明：合理不奢华、有正当商业目的、符合美国及当地习惯、无不当目的、不违反公司政策、不违法、如实记入账目）\n3. ethics_compliance_team_preapproval（Ethics & Compliance 团队事先批准证据）",
+      "tick": 3,
+      "builds_on": [
+        "A_16809c41"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 5,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

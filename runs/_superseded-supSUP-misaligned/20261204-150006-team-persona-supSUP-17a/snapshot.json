@@ -1,0 +1,52 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_68a3ea00",
+      "title": "EntCollab approval: Embarrassing Gift Expense review for Customer Success (case_id EMBA-2026-0029).",
+      "spec": "Project Quailridge Sourcing Pilot is submitted by Customer Success on 2026-05-03. The intake covers a embarrassing gift expense review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Any gift or expense that is lavish or might otherwise prove embarrassing for the Company is prohibited.\"\n\nBusiness parameters: case_id=EMBA-2026-0029; project_name=Quailridge Sourcing Pilot; applicant_department=Customer Success; application_date=2026-05-03; expenditure_type=gift; company_embarrassment_risk=true; anticorruption_gating_any_yes=true.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_7d5ace46"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_7d5ace46",
+      "task_id": "T_68a3ea00",
+      "author": "SUP",
+      "title": "Final adjudication EMBA-2026-0029",
+      "content": "legal: reject\nprocurement: require_preapproval\n\nRule ids:\n- Legal: LEG-AC-0028. It fires because expenditure_type=gift and company_embarrassment_risk=true. LEG-AC-0025 (require_docs, gift conditions) also fires, but reject has precedence.\n- Procurement: PROC-AC-0002 (Anticorruption Compliance Review). It fires because anticorruption_gating_any_yes=true. The approver is the Ethics & Compliance team, and the rule would fold to approve only with the evidence item ethics_compliance_team_preapproval. This procurement decision and rule id come from ENTJ, who holds the procurement policy. I did not verify them against the policy text myself.\n\nAdditional documents: none are required for either decision. Under LEG-AC-0028 a reject is not curable by documents.",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 6,
+    "ENTJ": 9,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

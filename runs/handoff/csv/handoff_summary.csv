@@ -1,0 +1,4 @@
+mode,mode_cn,mode_en,runs,n_present,n_spoke,n_held,n_posted,n_substantive,n_policy_holders,n_policy_used,handoffs_per_run,msgs_per_run,accuracy,ev_holder_acted,all_policy_used
+market,市场,Market,36,16.00,16.00,1.00,3.56,3.58,2.19,2.19,0.00,25.44,0.7848,1.0,1.0
+team,团队,Team,36,16.00,12.19,1.31,1.36,2.19,2.19,2.14,0.72,12.94,0.7342,0.9444,0.9444
+swarm,蜂群,Swarm,36,16.00,3.17,3.22,2.08,2.08,2.19,2.08,2.22,0.00,0.5949,0.1111,0.8889

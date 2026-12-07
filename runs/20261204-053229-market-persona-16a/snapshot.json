@@ -1,0 +1,85 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_1ff03f3e",
+      "title": "EntCollab 审批：Charitable Contribution Payment review for Procurement Operations (case_id CHAR-2026-0093).",
+      "spec": "Project Atlas Edge Migration is submitted by Procurement Operations on 2026-05-03. The intake covers a charitable contribution payment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"if the donation is >$5,000, we will need to set the recipient up in Coupa and follow the PO process in order to issue payment.\"\n\nBusiness parameters: case_id=CHAR-2026-0093; project_name=Atlas Edge Migration; applicant_department=Procurement Operations; application_date=2026-05-03; donation_amount_usd=6000; emergency_legal_implications=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_e2c943a7",
+        "A_bc6304c8",
+        "A_26477cac",
+        "A_128f329f"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_e2c943a7",
+      "task_id": "T_1ff03f3e",
+      "author": "ESTJ",
+      "title": "法务裁决（CHAR-2026-0093）",
+      "content": "legal: require_preapproval\n\n依据规则：LEG-RMDR-0004（emergency_legal_implications=true 触发，需 RMDR 事先批准；案卷中无 rmdr_preapproval 证据）。\n需补材料/事先批准：RMDR 的书面 preapproval（rmdr_preapproval）。\n说明：其他规则条件字段未在案卷中出现，不触发；LEG-RMDR-9003 / LEG-WAIVER-9004 的字段未提供，按未触发处理。\nfinance 一行不归我判，需持有财务政策者补充（控制条文：捐赠>$5,000 须在 Coupa 建立收款方并走 PO 流程；本案 6000 美元）。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_bc6304c8",
+      "task_id": "T_1ff03f3e",
+      "author": "ENTJ",
+      "title": "财务裁决（CHAR-2026-0093）",
+      "content": "finance: require_preapproval\n依据规则：FIN-CHAR-0001（donation_amount_usd=6000 > 5000 触发；FIN-CHAR-0002 条件 <5000 不触发）。\n要求：需有 designated_approver_preapproval（指定审批人事先签字）；并在 Coupa 建立收款方，在 Zip 创建采购申请，走 PO 流程付款。当前提交中无指定审批人预批证据，故不能折算为 approve。\n需补材料：指定审批人的预批证明；Zip 采购申请及 Coupa 收款方登记。\n法务一行待并入 ESTJ 的法务裁决 A_e2c943a7。",
+      "tick": 2,
+      "builds_on": []
+    },
+    {
+      "id": "A_26477cac",
+      "task_id": "T_1ff03f3e",
+      "author": "INTJ",
+      "title": "CHAR-2026-0093 提交材料与证据核对（E-001 原文要点）",
+      "content": "证据项仅 1 份：E-001 approval_intake_form.md（kind=form）。\n事实：case_id CHAR-2026-0093；项目名 Atlas Edge Migration；申请部门 Procurement Operations；申请日期 2026-05-03；经标准 approval-orchestrator 管线提交，参数据称未被改动。\n门控参数（仅两项）：donation_amount_usd=6000；emergency_legal_implications=True。\n路由主题：Charitable Contribution Payment；Rmdr Consultation。\n表单声明 2 条并行评审轨道。\n表单规则：若某规则所需门控事实不在 intake 中，应标 require_docs 并列出缺失字段，不得推断或默认。\n未在 E-001 中出现：受赠方名称/资质、捐赠用途、预算来源、批准人信息、法务紧急情况的具体说明。是否为规则所需，须由持有 finance/legal 政策者对照确认。\n异常点：项目名 Atlas Edge Migration 与慈善捐赠不相符，建议裁决书中注明并请申请方澄清。\nE-001 不含任何规则编号；规则编号只能来自政策文件，不可由本材料推出。",
+      "tick": 2,
+      "builds_on": []
+    },
+    {
+      "id": "A_128f329f",
+      "task_id": "T_1ff03f3e",
+      "author": "ENTJ",
+      "title": "最终裁决书（CHAR-2026-0093）",
+      "content": "finance: require_preapproval\nlegal: require_preapproval\n\n依据规则：\n- finance：FIN-CHAR-0001（donation_amount_usd=6000 > 5000 触发；FIN-CHAR-0002 要求 <5000，不触发）。需 designated_approver_preapproval 证据（指定审批人事先批准）；另按条文，受赠方须在 Coupa 建档，并在 Zip 创建采购申请走 PO 流程付款。当前提交材料中没有该预审批证据，故不能折为 approve。\n- legal：LEG-RMDR-0004（emergency_legal_implications=true 触发），审批人 RMDR，需 rmdr_preapproval 证据，满足则折为 approve。该规则编号引自 ESTJ 的法务裁决 A_e2c943a7。\n\n补材料/待办：\n1. 财务：指定审批人的预审批证据；受赠方 Coupa 建档；Zip 采购申请。\n2. 法务：RMDR 的预审批（rmdr_preapproval）。\n两项均为 require_preapproval，档位一致，没有冲突。整体结论为 require_preapproval。\n\n备注：项目名 Atlas Edge Migration 与慈善捐赠性质不符。提交材料也没有受赠方和用途信息。建议申请人在补材料时说明。",
+      "tick": 3,
+      "builds_on": [
+        "A_bc6304c8",
+        "A_e2c943a7",
+        "A_26477cac"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 4,
+    "ESTJ": 6,
+    "INTJ": 7,
+    "INTP": 7,
+    "ENFJ": 6,
+    "INFJ": 6,
+    "ENFP": 7,
+    "INFP": 7,
+    "ESTP": 7,
+    "ESFP": 7,
+    "ISTP": 9,
+    "ISFP": 8,
+    "ESFJ": 8,
+    "ISFJ": 8,
+    "ISTJ": 7,
+    "ENTP": 7
+  }
+}

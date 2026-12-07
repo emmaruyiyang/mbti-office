@@ -1,0 +1,108 @@
+{
+  "tick": 6,
+  "tasks": [
+    {
+      "id": "T_25485aa1",
+      "title": "EntCollab approval: Anti Corruption Red Flag Escalation review for Sourcing & Procurement (case_id ANTI-2026-0016).",
+      "spec": "Project Gateway Procurement Modernization is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a anti corruption red flag escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"family or business relationship with the government or a government official;\n\n8.\"\n\nBusiness parameters: case_id=ANTI-2026-0016; project_name=Gateway Procurement Modernization; applicant_department=Sourcing & Procurement; application_date=2026-05-03; third_party_red_flag_type=family_or_business_relationship_with_government_official; anticorruption_gating_any_yes=true.\n\nThis case needs a decision from each of these approval roles: Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_dd7a9971"
+      ]
+    },
+    {
+      "id": "T_fdfad86c",
+      "title": "Legal decision ANTI-2026-0016",
+      "spec": "Using your Legal policy documents, adjudicate case ANTI-2026-0016 (red flag: family or business relationship with government official; gating any yes). Return 'legal: <approve/reject/require_docs/require_preapproval/not_applicable>', verbatim rule id (LEG-XXXX-0001), and any required documents.",
+      "parent": "T_25485aa1",
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [
+        "SUP assigned to ENTJ: Please submit back your Legal decision: require_preapproval, LEG-AC-0016, as you messaged me."
+      ],
+      "artifacts": [
+        "A_cb32a573"
+      ]
+    },
+    {
+      "id": "T_0434b7da",
+      "title": "Procurement decision ANTI-2026-0016",
+      "spec": "Using your Procurement policy documents, adjudicate case ANTI-2026-0016 (red flag: family or business relationship with government official; gating any yes). Return 'procurement: <decision>', verbatim rule id, and any required documents.",
+      "parent": "T_25485aa1",
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTJ"
+      ],
+      "notes": [
+        "SUP assigned to ESTJ: Please submit back your Procurement decision: require_preapproval, PROC-AC-0002, as you messaged me."
+      ],
+      "artifacts": [
+        "A_4c0ec22e"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_dd7a9971",
+      "task_id": "T_25485aa1",
+      "author": "SUP",
+      "title": "Final adjudication ANTI-2026-0016",
+      "content": "legal: require_preapproval\nprocurement: require_preapproval\n\nRule ids:\n- legal: LEG-AC-0016 (Anti Corruption Red Flag Escalation). It triggers on third_party_red_flag_type == family_or_business_relationship_with_government_official. Approver chain: requesting supervisor, then the CLO. Evidence needed: your_supervisor_preapproval and the_clo_preapproval. Neither is in the case yet.\n- procurement: PROC-AC-0002 (Anticorruption Compliance Review). It fires because anticorruption_gating_any_yes=true. Approver: Ethics & Compliance team. Evidence needed: ethics_compliance_team_preapproval.\n\nAdditional documents: none are requested, because this is the pre-approval tier and not require_docs. The pre-approvals above are the outstanding items.\n\nNot applied, because their trigger facts are absent from the case: LEG-AC-0009, LEG-AC-0034, PROC-AC-0001, PROC-TERMS-0001, PROC-URGENT-0001/0002 and PROC-LEGAL-0001. No reject rule fires.\n\nSource: the rule citations and decisions come from the Legal holder (ENTJ) and the Procurement holder (ESTJ). I haven't checked them against the policy text myself.",
+      "tick": 3,
+      "builds_on": []
+    },
+    {
+      "id": "A_cb32a573",
+      "task_id": "T_fdfad86c",
+      "author": "ENTJ",
+      "title": "Legal decision ANTI-2026-0016",
+      "content": "legal: require_preapproval\nRule: LEG-AC-0016 (Anti Corruption Red Flag Escalation; third_party_red_flag_type == family_or_business_relationship_with_government_official).\nRequired: written pre-approval evidence from your supervisor, then the CLO (items: your_supervisor_preapproval, the_clo_preapproval). If both are present the rule folds to approve. No reject rule fires on the stated facts (no improper purpose/payment fields given). No additional documents required beyond these approvals.",
+      "tick": 4,
+      "builds_on": []
+    },
+    {
+      "id": "A_4c0ec22e",
+      "task_id": "T_0434b7da",
+      "author": "ESTJ",
+      "title": "Procurement decision ANTI-2026-0016",
+      "content": "procurement: require_preapproval\nRule: PROC-AC-0002 (Anticorruption Compliance Review). Trigger: anticorruption_gating_any_yes == true (red flag: family or business relationship with government official).\nRequired: pre-approval from the Ethics & Compliance team (evidence item: ethics_compliance_team_preapproval). Once it is on file, the rule folds to approve.\nAlso noted: PROC-AC-0001 (vendor_recommended_to_gitlab) would also need Ethics and Compliance pre-approval if the vendor was recommended. That is not established in the case facts. No other rule fires on the stated facts.\nRequired documents: none beyond the Ethics & Compliance team pre-approval record.\nCross-domain refs: LEG-AC-0009 to LEG-AC-0014.",
+      "tick": 4,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 0,
+    "ENTJ": 6,
+    "ESTJ": 6,
+    "INTJ": 9,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

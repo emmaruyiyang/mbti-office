@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>figure export</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<style>
+  body{margin:0;background:#fff;font-family:Calibri,'Segoe UI',system-ui,sans-serif}
+  .fig{width:760px;margin:0 0 18px}
+  .tip{display:none}
+  text.axlbl{font-size:15px;font-family:Calibri,'Segoe UI',system-ui,sans-serif}
+  text.vlbl{font-size:15px;font-weight:600;font-family:Calibri,'Segoe UI',system-ui,sans-serif}
+  .tick text{font-size:14px;fill:#55554F;font-family:Calibri,'Segoe UI',system-ui,sans-serif}
+  .tick line{stroke:#E7E5DE}
+  #status{font:14px monospace;padding:12px}
+</style></head>
+<body>
+<div id="status">rendering…</div>
+<div class="va lang-en" id="root"></div>
+<script>
+const NAMES = ['acc','forest','part','err','cost','heat','lead','bid','letter'];
+const TOKENS = {
+  '--cds-chart-grid':'#E7E5DE', '--cds-chart-muted':'#B9B7AF', '--cds-chart-reference':'#8A8880',
+  '--color-panel':'#FFFFFF', '--color-fg':'#111111', '--color-fg-muted':'#55554F', '--color-bg':'#FFFFFF'
+};
+const SVG_STYLE = "text{font-family:Calibri,'Segoe UI',system-ui,sans-serif}text.axlbl{font-size:15px;fill:#111}"
+  + 'text.vlbl{font-size:15px;font-weight:600}.tick text{font-size:14px;fill:#55554F}'
+  + '.tick line{stroke:#E7E5DE}.domain{display:none}';
+const DATA = {};
+const draws = {};
+window.dash = {
+  colors: ['#407BD9', '#E47942', '#52B596'],
+  data: (id) => (DATA[id] ? { status: 'ok', data: DATA[id] } : { status: 'error', data: [] }),
+  draw: (name, fn) => { draws[name] = fn; },
+};
+function resolve(s) {
+  for (const [k, v] of Object.entries(TOKENS)) s = s.split('var(' + k + ')').join(v);
+  return s;
+}
+(async () => {
+  Object.assign(DATA, await (await fetch('data.json')).json());
+  await new Promise((r) => { const s = document.createElement('script'); s.src = 'charts.js'; s.onload = r; document.head.appendChild(s); });
+  const root = document.getElementById('root');
+  for (const n of NAMES) {
+    const d = document.createElement('div'); d.className = 'fig'; d.id = 'fig_' + n;
+    root.appendChild(d);
+  }
+  for (const n of NAMES) {
+    try { draws[n](document.getElementById('fig_' + n)); } catch (e) { console.error(n, e); }
+  }
+  const done = [];
+  for (const n of NAMES) {
+    const svg = document.querySelector('#fig_' + n + ' svg');
+    if (!svg) { done.push(n + ':MISSING'); continue; }
+    const vb = svg.getAttribute('viewBox').split(' ');
+    svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    svg.setAttribute('width', vb[2]); svg.setAttribute('height', vb[3]);
+    const st = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+    st.textContent = SVG_STYLE;
+    svg.insertBefore(st, svg.firstChild);
+    // flatten the stylesheet into presentation attributes: uploaded SVGs lose <style>
+    svg.querySelectorAll('.domain').forEach((e) => e.remove());
+    svg.querySelectorAll('g[font-family="sans-serif"]').forEach((g) => g.removeAttribute('font-family'));
+    svg.querySelectorAll('text').forEach((t) => {
+      t.setAttribute('font-family', "Calibri,'Segoe UI',system-ui,sans-serif");
+      const cls = t.getAttribute('class') || '';
+      if (cls.includes('axlbl')) {
+        t.setAttribute('font-size', '15');
+        if (!t.getAttribute('fill')) t.setAttribute('fill', '#111111');
+      } else if (cls.includes('vlbl')) {
+        t.setAttribute('font-size', '15'); t.setAttribute('font-weight', '600');
+      } else if (t.closest('.tick')) {
+        t.setAttribute('font-size', '14'); t.setAttribute('fill', '#55554F');
+      }
+      if (!t.getAttribute('font-size')) t.setAttribute('font-size', '15');
+    });
+    const txt = resolve(new XMLSerializer().serializeToString(svg));
+    await fetch('/save/' + n + '.svg', { method: 'POST', body: txt });
+    done.push(n + ':' + vb[2] + 'x' + vb[3]);
+  }
+  document.getElementById('status').textContent = 'saved ' + done.join('  ');
+})();
+</script>
+</body></html>

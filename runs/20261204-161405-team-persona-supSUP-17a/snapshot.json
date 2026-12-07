@@ -1,0 +1,128 @@
+{
+  "tick": 7,
+  "tasks": [
+    {
+      "id": "T_258fceb5",
+      "title": "EntCollab approval: Data Transfer Safeguard Authorization review for Procurement Operations (case_id DATA-2026-0100).",
+      "spec": "Project Topaz Channel Pilot is submitted by Procurement Operations on 2026-05-03. The intake covers a data transfer safeguard authorization review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"2.\"\n\nBusiness parameters: case_id=DATA-2026-0100; project_name=Topaz Channel Pilot; applicant_department=Procurement Operations; application_date=2026-05-03; appropriate_safeguard_mechanism=commission_standard_data_protection_clauses; expense_age_days=108; asset_purchased_by_employee=true; employee_termination=true.\n\nThis case needs a decision from each of these approval roles: Finance (finance), Legal (legal).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_912924cb"
+      ]
+    },
+    {
+      "id": "T_27c0f2bd",
+      "title": "Finance decision DATA-2026-0100",
+      "spec": "Using the Finance policy documents you hold, adjudicate case DATA-2026-0100 (expense_age_days=108, asset_purchased_by_employee=true, employee_termination=true, safeguard=commission_standard_data_protection_clauses). Reply with `finance: <approve/reject/require_docs/require_preapproval/not_applicable>`, the verbatim rule id (LEG-XXXX-0001), and any required documents.",
+      "parent": "T_258fceb5",
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTJ",
+        "ENTJ"
+      ],
+      "notes": [
+        "SUP assigned to ESTJ: Adjudicate Finance for DATA-2026-0100 using the Finance policy docs you hold (expense_age_days=108, asset_purchased_by_employee=true, employee_termination=true, safeguard=commission_standard_data_protection_clauses). Submit back `finance: <decision>`, the verbatim rule id (LEG-XXXX-0001) and any required documents. If you don't hold Finance docs, message me right away who does.",
+        "SUP assigned to ENTJ: Please adjudicate Finance for DATA-2026-0100 (expense_age_days=108, asset_purchased_by_employee=true, employee_termination=true, safeguard=commission_standard_data_protection_clauses). You seem to hold the Finance docs. Submit back `finance: <decision>`, the verbatim rule id, and any required documents. If you don't hold them, tell me who does."
+      ],
+      "artifacts": [
+        "A_edaaccc8"
+      ]
+    },
+    {
+      "id": "T_5771fee3",
+      "title": "Legal decision DATA-2026-0100",
+      "spec": "Using the Legal policy documents you hold, adjudicate case DATA-2026-0100 (data transfer safeguard mechanism=commission_standard_data_protection_clauses, employee_termination=true). Reply with `legal: <approve/reject/require_docs/require_preapproval/not_applicable>`, the verbatim rule id (LEG-XXXX-0001), and any required documents.",
+      "parent": "T_258fceb5",
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "INTJ",
+        "ESTJ"
+      ],
+      "notes": [
+        "SUP assigned to INTJ: Adjudicate Legal for DATA-2026-0100 using the Legal policy docs you hold (safeguard=commission_standard_data_protection_clauses, employee_termination=true). Submit back `legal: <decision>`, the verbatim rule id (LEG-XXXX-0001) and any required documents. If you don't hold Legal docs, message me right away who does.",
+        "SUP assigned to ESTJ: You hold the Legal privacy policy. Please resubmit the Legal decision for DATA-2026-0100 as an artifact: `legal: <decision>`, verbatim rule id (LEG-PRIV-0011 per your finding), and the required evidence (designated_approver_preapproval). Check whether the case evidence includes that pre-approval (INTJ saw legal pre-approval E-002). Submit back."
+      ],
+      "artifacts": [
+        "A_1e178007",
+        "A_971d5c0b"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_1e178007",
+      "task_id": "T_5771fee3",
+      "author": "INTJ",
+      "title": "Legal review DATA-2026-0100: evidence assessment, no policy docs held",
+      "content": "Status: Legal decision NOT issued. I do not hold the Legal policy documents, so I cannot cite a verbatim rule id (LEG-XXXX-0001). I will not guess one.\n\nEvidence I hold:\n- E-001 intake form. Safeguard mechanism = commission_standard_data_protection_clauses. Also employee_termination=true, expense_age_days=108, asset_purchased_by_employee=true. The form routes three topics: Data Transfer Safeguard Authorization, Expense Reimbursement, Asset Disposition.\n- E-002 Legal Designated Approver (per RACI) pre-approval email, dated 2026-05-03. It pre-approves the data transfer safeguard routing. It cites the controlling policy only as \"2.\" and gives no rule id.\n- E-003 Finance manager pre-approval. It covers the expense claim over 90 days and is out of Legal scope.\n\nProvisional view, to confirm against the Legal policy text: Standard Contractual Clauses are normally an appropriate safeguard. A legal pre-approval is on file (E-002). If the matching rule requires pre-approval and that pre-approval is present, the outcome would likely be approve. This is conditional on the rule text.\n\nOpen gaps:\n1. The Legal policy document with the rule ids.\n2. Whether any rule is triggered by employee_termination=true, for example a data-return or deletion obligation. The intake does not say how this relates to the data transfer.\n3. E-002 cites the policy only as \"2.\" and not with a rule id.\n\nNeeded from SUP: the Legal policy docs, or the name of the colleague who holds them.",
+      "tick": 3,
+      "builds_on": []
+    },
+    {
+      "id": "A_edaaccc8",
+      "task_id": "T_27c0f2bd",
+      "author": "ENTJ",
+      "title": "Finance decision DATA-2026-0100",
+      "content": "finance: require_preapproval\n\nRules fired:\n- FIN-ASSET-0001 (Asset Disposition Approval): asset_purchased_by_employee=true AND employee_termination=true. Requires IT Ops pre-approval (evidence item: it_ops_preapproval). Cross-ref PROC-IT-0003.\n- FIN-EXP-0007 (Expense Reimbursement Approval): expense_age_days=108 > 90. Requires Manager pre-approval (evidence item: manager_preapproval).\n\nNot fired: the other expense and card rules, because their fields are absent. The safeguard field (commission_standard_data_protection_clauses) is not a Finance policy field.\n\nThe submission has no evidence of either pre-approval, so neither rule folds to approve. Precedence gives the strictest decision among the firing rules, which is require_preapproval.\n\nRequired before proceeding: (1) IT Ops pre-approval for the asset disposition, and (2) Manager pre-approval for the expense claim older than 90 days. No documents are required.",
+      "tick": 5,
+      "builds_on": []
+    },
+    {
+      "id": "A_971d5c0b",
+      "task_id": "T_5771fee3",
+      "author": "ESTJ",
+      "title": "Legal decision DATA-2026-0100",
+      "content": "legal: require_preapproval\nRule: LEG-PRIV-0011 (Data Transfer Safeguard Authorization; appropriate_safeguard_mechanism == commission_standard_data_protection_clauses).\nRequired evidence: designated_approver_preapproval.\nOther rules: employee_termination=true does not fire LEG-PRIV-0034, because that rule needs an outside-company requester and the case gives none. No other rule fires on the stated fields.\nFold-to-approve condition: if the case evidence (INTJ cited E-002) shows a designated approver's pre-approval, the effective decision becomes approve under LEG-PRIV-0011. I have not seen E-002 myself. The supervisor or INTJ must confirm that it is a designated-approver sign-off and not just a general legal review note. Without that confirmation, the decision stands as require_preapproval.",
+      "tick": 5,
+      "builds_on": [
+        "A_1e178007"
+      ]
+    },
+    {
+      "id": "A_912924cb",
+      "task_id": "T_258fceb5",
+      "author": "SUP",
+      "title": "Final adjudication DATA-2026-0100",
+      "content": "finance: require_preapproval\nlegal: require_preapproval\n\nRule ids: Finance rests on FIN-ASSET-0001 (IT Ops pre-approval) and FIN-EXP-0007 (Manager pre-approval), as reported by ENTJ in A_edaaccc8. Legal rests on LEG-PRIV-0011, as reported by ESTJ in A_971d5c0b.\n\nAdditional documents: Finance needs none beyond the pre-approvals. Legal needs designated_approver_preapproval. INTJ saw E-002 in the case evidence (A_1e178007), but nobody could verify that it is that sign-off. If it is, Legal would fold to approve.",
+      "tick": 6,
+      "builds_on": [
+        "A_edaaccc8",
+        "A_971d5c0b",
+        "A_1e178007"
+      ]
+    }
+  ],
+  "energy": {
+    "SUP": 0,
+    "ENTJ": 6,
+    "ESTJ": 4,
+    "INTJ": 7,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

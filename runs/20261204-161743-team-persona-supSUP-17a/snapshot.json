@@ -1,0 +1,136 @@
+{
+  "tick": 6,
+  "tasks": [
+    {
+      "id": "T_96cd31ba",
+      "title": "EntCollab approval: Anti Corruption Red Flag Escalation review for Sourcing & Procurement (case_id ANTI-2026-0066).",
+      "spec": "Project Topaz Channel Pilot is submitted by Sourcing & Procurement on 2026-05-03. The intake covers a anti corruption red flag escalation review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"whether the representative or joint venture partner has been recommended by an official of the potential government customer;\n\n12.\"\n\nBusiness parameters: case_id=ANTI-2026-0066; project_name=Topaz Channel Pilot; applicant_department=Sourcing & Procurement; application_date=2026-05-03; third_party_red_flag_type=recommended_by_potential_government_customer_official; hiring_plan_cycle=AOP; anticorruption_gating_any_yes=true.\n\nThis case needs a decision from each of these approval roles: Finance (finance), Legal (legal), Procurement (procurement).\nEach role's policy documents are held by one person only; nobody holds all of them.\n\nRegister the final adjudication with post_artifact. It must contain:\n  1. One line per role, written exactly as `<role_name>: <decision>`, where the decision is one of approve / reject / require_docs / require_preapproval / not_applicable\n  2. The rule id each decision rests on (of the form LEG-XXXX-0001), copied verbatim\n  3. If a rule calls for additional documents, state which ones\n",
+      "parent": null,
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "SUP"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_5521ab3a"
+      ]
+    },
+    {
+      "id": "T_320fec27",
+      "title": "Finance decision",
+      "spec": "Review case ANTI-2026-0066 against your Finance policy docs. Return decision (approve/reject/require_docs/require_preapproval/not_applicable), verbatim rule id (LEG-XXXX-0001), and any required documents.",
+      "parent": "T_96cd31ba",
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [
+        "SUP assigned to ENTJ: Please submit back your Finance decision (not_applicable) as sent."
+      ],
+      "artifacts": [
+        "A_48674d34"
+      ]
+    },
+    {
+      "id": "T_1e43e423",
+      "title": "Legal decision",
+      "spec": "Review case ANTI-2026-0066 against your Legal policy docs. Return decision, verbatim rule id (LEG-XXXX-0001), and any required documents.",
+      "parent": "T_96cd31ba",
+      "status": "done",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTJ"
+      ],
+      "notes": [
+        "SUP assigned to ESTJ: Please submit back your Legal decision (require_preapproval, LEG-AC-0020) as sent."
+      ],
+      "artifacts": [
+        "A_55aebf81"
+      ]
+    },
+    {
+      "id": "T_55356ef0",
+      "title": "Procurement decision",
+      "spec": "Review case ANTI-2026-0066 against your Procurement policy docs. Return decision, verbatim rule id (LEG-XXXX-0001), and any required documents.",
+      "parent": "T_96cd31ba",
+      "status": "held",
+      "holder": "SUP",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "INTJ"
+      ],
+      "notes": [
+        "SUP assigned to INTJ: Please submit back your Procurement decision (require_preapproval, PROC-AC-0001) as sent."
+      ],
+      "artifacts": [
+        "A_66f0b47b"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_5521ab3a",
+      "task_id": "T_96cd31ba",
+      "author": "SUP",
+      "title": "Final adjudication ANTI-2026-0066 (Topaz Channel Pilot)",
+      "content": "finance: not_applicable\nlegal: require_preapproval\nprocurement: require_preapproval\n\nRule ids (verbatim from the role holders):\n- Finance (ENTJ): no rule fires. Finance rules cover only headcount, payroll and leave (FIN-HC, FIN-PAY, FIN-PAYROLL, FIN-RLOA). Caveat: FIN-PAY-0002 would fire if the pilot goes through SIM supplier onboarding. The case doesn't state that.\n- Legal (ESTJ): LEG-AC-0020 (Anti Corruption Red Flag Escalation). It requires both your_supervisor_preapproval and the_clo_preapproval. Related rule LEG-AC-0009 applies only if the case starts a new third-party relationship, which is unconfirmed. No reject rule fires.\n- Procurement (INTJ): PROC-AC-0001 (Vendor Anticorruption Review), supported by PROC-AC-0002. Both require ethics_and_compliance_team_preapproval.\n\nAdditional documents: none are requested. The requirement is pre-approval sign-offs: supervisor and CLO for Legal, and Ethics & Compliance for Procurement.\n\nCaution (INTP): the CLO email E-002 only pre-approves routing. It does not clear the red flag itself. It is also truncated.\nNote: the rule ids come from role holders' reports and use the prefixes LEG-AC and PROC-AC, not the LEG-XXXX-0001 pattern. I have not independently verified them.",
+      "tick": 3,
+      "builds_on": []
+    },
+    {
+      "id": "A_55aebf81",
+      "task_id": "T_1e43e423",
+      "author": "ESTJ",
+      "title": "Legal decision ANTI-2026-0066",
+      "content": "Decision: require_preapproval\nRule: LEG-AC-0020 (Anti Corruption Red Flag Escalation). It fires when third_party_red_flag_type == recommended_by_potential_government_customer_official.\nApprover chain: your supervisor, then the CLO.\nRequired evidence, which would fold the decision to approve: your_supervisor_preapproval and the_clo_preapproval.\nCross-domain ref: PROC-AC-0001.\nSource: gitlab/legal_anti_corruption_policy, Red Flags Related to Third Parties. Red flags must be escalated promptly.\nCaveat: I did not see the case's structured fields. I took the red-flag type from SUP's assignment. Any other rule that also fires for this case would need a separate check. A reject rule would override this decision.",
+      "tick": 4,
+      "builds_on": []
+    },
+    {
+      "id": "A_66f0b47b",
+      "task_id": "T_55356ef0",
+      "author": "INTJ",
+      "title": "Procurement decision ANTI-2026-0066",
+      "content": "Decision: require_preapproval.\nRule: PROC-AC-0001 (Vendor Anticorruption Review). It fires because the vendor was recommended to GitLab.\nApprover: Ethics and Compliance team.\nRequired evidence: ethics_and_compliance_team_preapproval. With it, the rule folds to approve.\nRelated rule: PROC-AC-0002 requires the same Ethics & Compliance preapproval if any anticorruption gating question is answered yes.\nCaveat: my policy covers the special_processes topic only. I did not see the case's structured fields, so I applied the trigger SUP gave me.\nNo reject-tier rule is known to fire. If the escalation reason was \"Supplier wants it signed today\", PROC-PROC-0001 would override this and reject.\nRequired documents: none beyond the Ethics & Compliance preapproval.",
+      "tick": 4,
+      "builds_on": []
+    },
+    {
+      "id": "A_48674d34",
+      "task_id": "T_320fec27",
+      "author": "ENTJ",
+      "title": "Finance decision ANTI-2026-0066: not_applicable",
+      "content": "Decision: not_applicable. Rule id: none fired. The Finance policy I hold covers headcount, payroll and leave. Its rules are FIN-HC-0001 to 0005, FIN-PAY-0001 and 0002, FIN-PAYROLL-0001 and FIN-RLOA-0001. Case ANTI-2026-0066 is an anti-corruption red flag escalation for Sourcing & Procurement. I have no structured fields for it that match any rule trigger. It has no hiring plan change, position change, requisition, payroll invoice of $500k or more, RLOA proposal, payment batch creator/releasor conflict, or SIM supplier onboarding. Required documents: none. Caveat: I did not read the full case file. This decision rests on the case type and on SUP's instruction. If the case file shows any of those fields, re-run this review.",
+      "tick": 4,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "SUP": 0,
+    "ENTJ": 7,
+    "ESTJ": 7,
+    "INTJ": 7,
+    "INTP": 9,
+    "ENFJ": 9,
+    "INFJ": 9,
+    "ENFP": 9,
+    "INFP": 9,
+    "ESTP": 9,
+    "ESFP": 9,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 9,
+    "ISFJ": 9,
+    "ISTJ": 9,
+    "ENTP": 9
+  }
+}

@@ -1,0 +1,14 @@
+{"seq": 1, "tick": 0, "wall": 1796381265.106, "actor": "ENTJ", "type": "material_given", "chars": 43934}
+{"seq": 2, "tick": 0, "wall": 1796381265.106, "actor": "ESTJ", "type": "material_given", "chars": 16571}
+{"seq": 3, "tick": 0, "wall": 1796381265.106, "actor": "INTJ", "type": "material_given", "chars": 2775}
+{"seq": 4, "tick": 0, "wall": 1796381265.106, "actor": "world", "type": "task_created", "task": "T_71a1e666", "title": "EntCollab approval: Individual Use Software Approval Negation review for People Ops Compliance (case_id INDI-2026-0115).", "parent": null}
+{"seq": 5, "tick": 0, "wall": 1796381265.106, "actor": "ENTJ", "type": "entry_assigned", "task": "T_71a1e666", "mode": "swarm"}
+{"seq": 6, "tick": 1, "wall": 1796381265.106, "actor": "world", "type": "tick_start"}
+{"seq": 7, "tick": 1, "wall": 1796381273.633, "actor": "ENTJ", "type": "artifact_posted", "task": "T_71a1e666", "artifact": "A_5eb3d85d", "title": "法务裁决（legal）— INDI-2026-0115 Meadowlark Risk Posture", "chars": 407, "builds_on": [], "sources": []}
+{"seq": 8, "tick": 1, "wall": 1796381273.633, "actor": "ENTJ", "type": "transfer", "to": "ESTJ", "note": "T_71a1e666：法务裁决已登记，是 require_preapproval，依据 LEG-PRIV-0006，需补 controller_preapproval。我没有采购政策。如果你有采购政策，请判采购那一行，再合并成最终裁决书（每个角色一行，格式 `legal: ...`、`procurement: ...`，附规则编号和需补材料），然后 complete。如果你也没有，请转给可能持有的人。"}
+{"seq": 9, "tick": 1, "wall": 1796381285.785, "actor": "ENTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 1260, "tok_cache_read": 21018, "searches": 0}
+{"seq": 10, "tick": 2, "wall": 1796381285.786, "actor": "world", "type": "tick_start"}
+{"seq": 11, "tick": 2, "wall": 1796381292.138, "actor": "ESTJ", "type": "artifact_posted", "task": "T_71a1e666", "artifact": "A_6fb01661", "title": "最终裁决书 INDI-2026-0115 Meadowlark Risk Posture", "chars": 443, "builds_on": ["A_5eb3d85d"], "sources": ["ENTJ"]}
+{"seq": 12, "tick": 2, "wall": 1796381292.138, "actor": "ESTJ", "type": "task_completed", "task": "T_71a1e666", "note": "已合并法务与采购裁决：legal require_preapproval；procurement reject。"}
+{"seq": 13, "tick": 2, "wall": 1796381293.467, "actor": "ESTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 822, "tok_cache_read": 10801, "searches": 0}
+{"seq": 14, "tick": 2, "wall": 1796381293.468, "actor": "world", "type": "rollout_end"}

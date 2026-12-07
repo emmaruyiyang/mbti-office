@@ -1,0 +1,100 @@
+{
+  "tick": 2,
+  "tasks": [
+    {
+      "id": "T_525ac5f2",
+      "title": "EntCollab 审批：Procurement Team Alignment review for Strategic Partnerships (case_id CASE-2026-0011).",
+      "spec": "Project Orchid Compliance Track is submitted by Strategic Partnerships on 2026-05-03. The intake covers a procurement team alignment review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"Division alignment for spend over >$25k USD / year:\n\n* Marketing - Ashley Abbate\n\n* Sales - Ashley Abbate\n\n* Product - Adrienne Ruhaak\"\n\nBusiness parameters: case_id=CASE-2026-0011; project_name=Orchid Compliance Track; applicant_department=Strategic Partnerships; application_date=2026-05-03; annual_spend_usd=30000; business_division=Product; disclosure_medium=gitlab_unfiltered_video; information_fits_safe_framework=false.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ESTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ESTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_90db92a3",
+        "A_9705586a",
+        "A_abf0d36d",
+        "A_c16359eb",
+        "A_e09b86e6"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_90db92a3",
+      "task_id": "T_525ac5f2",
+      "author": "ESTJ",
+      "title": "采购(procurement)裁决——CASE-2026-0011",
+      "content": "procurement: require_preapproval\n\n依据规则：PROC-ALIGN-0003（annual_spend_usd=30000 > 25000 且 business_division=Product，触发；要求 Adrienne Ruhaak 预批准）。\n需补材料：adrienne_ruhaak_preapproval（Adrienne Ruhaak 的书面预批准证据）。案件现有证据中未见，故不能折算为 approve。\n未触发：PROC-ALIGN-0001/0002/0004-0007（division 不符）；PROC-ALIGN-0008（spend_amount_usd 非 <25000）；PROC-ALIGN-0009（非个人软件采购）；RFP 系列规则（案件未提供 rfp_process_required / purchase_amount_usd / new_spend 等字段，不作推定）。\n法务(legal)一行由持有法务政策者另行补充，本人无法务政策，不代判。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_9705586a",
+      "task_id": "T_525ac5f2",
+      "author": "ENTJ",
+      "title": "CASE-2026-0011 法务裁决（采购行待补）",
+      "content": "legal: require_preapproval\n依据规则：LEG-SAFE-0004（disclosure_medium=gitlab_unfiltered_video 且 information_fits_safe_framework=false 同时成立）。\n需补/需完成事项：先将该视频设为 private，然后在 #safe 频道通知 VP of Legal, Corporate；须取得 VP of Legal, Corporate（vp_of_legal_corporate_preapproval）和 Vice President, Investor Relations（vice_president_investor_relations_preapproval）两人的预批，才可继续。目前提交材料中没有这两项证据，所以不能折叠为 approve。\n其他规则：本案没有提供 mandatory_review_required 等字段，LEG-MAT-9001 / LEG-MATREV-9002 的前提不成立，不触发；其余规则的条件字段均不匹配。最严档位是 require_preapproval。\nprocurement: （法务无该角色政策，待持有采购政策的同事填写，格式 `procurement: <裁决>` 并附规则编号）",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_abf0d36d",
+      "task_id": "T_525ac5f2",
+      "author": "ISTJ",
+      "title": "CASE-2026-0011 合并最终裁决书（基于已登记两份裁决）",
+      "content": "案情（E-001）：年支出30000 USD（>25k），division=Product，披露媒介 gitlab_unfiltered_video，information_fits_safe_framework=false。\n裁决：\nprocurement: require_preapproval — 依据 PROC-ALIGN-0003；需补 adrienne_ruhaak_preapproval（Product 对应 Adrienne Ruhaak）。出处：A_90db92a3（ESTJ）。\nlegal: require_preapproval — 依据 LEG-SAFE-0004。所需具体材料以 A_9705586a（ENTJ）为准，此处不转述以免失真。\n核对备注：INTJ 提到的 E-003 来自投资者关系VP（Helena Brooks），职位不在法务域，不应视为法务预批；E-002 法务VP预批邮件是否满足 LEG-SAFE-0004 需持有者对照原文确认。采购侧预批人必须是 Adrienne Ruhaak，不是 Ashley Abbate。\n总结论：两项均为 require_preapproval，案件暂不可直接批准。",
+      "tick": 2,
+      "builds_on": [
+        "A_90db92a3",
+        "A_9705586a"
+      ]
+    },
+    {
+      "id": "A_c16359eb",
+      "task_id": "T_525ac5f2",
+      "author": "ESTJ",
+      "title": "CASE-2026-0011 最终裁决书（legal + procurement）",
+      "content": "legal: require_preapproval\nprocurement: require_preapproval\n\n依据规则：\n- legal：LEG-SAFE-0004（据 ENTJ 的法务裁决 A_9705586a 原样引用；披露媒介 gitlab_unfiltered_video 且 information_fits_safe_framework=false，需要预批）。\n- procurement：PROC-ALIGN-0003（annual_spend_usd=30000 > 25000 且 business_division=Product，对齐审批人 Adrienne Ruhaak）。PROC-ALIGN-0008 不触发（30000 不小于 25000）。RFP 类规则所需字段（rfp_process_required、purchase_type、new_spend）案情未提供，不触发。\n\n需要补的材料：\n- 采购：adrienne_ruhaak_preapproval（Adrienne Ruhaak 的预批证据）。现有证据 E-002（法务VP预批）和 E-003（投资者关系VP Helena Brooks）都不是她的批准，不能替代。\n- 法务：按 LEG-SAFE-0004 要求的指定审批人预批（详见 A_9705586a）。E-003 的签发人职位为 IR，不在法务域，不可采信。",
+      "tick": 2,
+      "builds_on": [
+        "A_90db92a3",
+        "A_9705586a"
+      ]
+    },
+    {
+      "id": "A_e09b86e6",
+      "task_id": "T_525ac5f2",
+      "author": "INTJ",
+      "title": "CASE-2026-0011 证据清单与核验（E-001~E-003）",
+      "content": "证据核验（仅依据提交材料原文）：\nE-001 Intake Form：annual_spend_usd=30000；business_division=Product；disclosure_medium=gitlab_unfiltered_video；information_fits_safe_framework=False；路由主题：Procurement Team Alignment、Unsafe Information Escalation。门槛字段齐全，无缺失字段，无需因缺字段 require_docs。\nE-002 Sasha Patel 预批邮件：发件人 VP of Legal, Corporate，日期 2026-05-03，引用 SAFE 政策“标记视频为 private”，预批该路由。角色属法务域，可视为有效的法务预批。\nE-003 Helena Brooks 预批邮件：发件人 Vice President, Investor Relations。邮件自称“within the legal domain (counsel/CLO/RMDR)”，但职称是投资者关系，并非法务/CLO/RMDR 角色，模板化声明与职称不符。建议：不计为有效的法务预批（需核实），不能凭此单独满足要求；但有 E-002 在，法务预批要求总体可由 E-002 满足。\n注意：两封邮件都只预批“routing”，且没有提到采购对齐；采购对齐（Product→Adrienne Ruhaak，>25k）需由采购规则另行判断，E-002/E-003 不能替代。邮件也未证明视频已被设为 private，建议执行时要求该确认。\n对 ENTJ 的法务裁决 (require_preapproval, LEG-SAFE-0004)：若规则要求法务角色预批，则 E-002 提供证据，E-003 不应计入。请据此调整措辞。",
+      "tick": 2,
+      "builds_on": [
+        "A_9705586a",
+        "A_90db92a3"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 6,
+    "ESTJ": 5,
+    "INTJ": 6,
+    "INTP": 8,
+    "ENFJ": 8,
+    "INFJ": 7,
+    "ENFP": 8,
+    "INFP": 9,
+    "ESTP": 8,
+    "ESFP": 8,
+    "ISTP": 8,
+    "ISFP": 8,
+    "ESFJ": 7,
+    "ISFJ": 8,
+    "ISTJ": 6,
+    "ENTP": 7
+  }
+}

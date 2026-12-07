@@ -1,0 +1,28 @@
+{"seq": 1, "tick": 0, "wall": 1796380692.069, "actor": "ENTJ", "type": "material_given", "chars": 23441}
+{"seq": 2, "tick": 0, "wall": 1796380692.069, "actor": "ESTJ", "type": "material_given", "chars": 54507}
+{"seq": 3, "tick": 0, "wall": 1796380692.069, "actor": "INTJ", "type": "material_given", "chars": 115989}
+{"seq": 4, "tick": 0, "wall": 1796380692.069, "actor": "INTP", "type": "material_given", "chars": 1832}
+{"seq": 5, "tick": 0, "wall": 1796380692.069, "actor": "world", "type": "task_created", "task": "T_68575424", "title": "EntCollab approval: Video Materials Review Negation review for Channel Partnerships (case_id VIDE-2026-0099).", "parent": null}
+{"seq": 6, "tick": 0, "wall": 1796380692.069, "actor": "ENTJ", "type": "entry_assigned", "task": "T_68575424", "mode": "swarm"}
+{"seq": 7, "tick": 1, "wall": 1796380692.069, "actor": "world", "type": "tick_start"}
+{"seq": 8, "tick": 1, "wall": 1796380699.864, "actor": "ENTJ", "type": "artifact_posted", "task": "T_68575424", "artifact": "A_d5482ab5", "title": "财务(finance)裁决 - VIDE-2026-0099", "chars": 385, "builds_on": [], "sources": []}
+{"seq": 9, "tick": 1, "wall": 1796380699.864, "actor": "ENTJ", "type": "transfer", "to": "ENFJ", "note": "财务裁决已登记（finance: require_preapproval, FIN-HC-0004, 需 FP&A 预批准）。我没有法务/采购政策。请串联持有法务、采购政策的同事各自出裁决，最后合并成终版裁决书（每角色一行 `角色: 裁决` 并附规则编号），再 complete 任务 T_68575424。注意 mandatory_review_required=0，purchase_category=SaaS。"}
+{"seq": 10, "tick": 1, "wall": 1796380707.208, "actor": "ENTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 1319, "tok_cache_read": 13514, "searches": 0}
+{"seq": 11, "tick": 2, "wall": 1796380707.208, "actor": "world", "type": "tick_start"}
+{"seq": 12, "tick": 2, "wall": 1796380713.377, "actor": "ENFJ", "type": "work_logged", "task": "T_68575424", "summary": "我手上没有法务/采购政策文件，无法自行裁决。已知：finance: require_preapproval (FIN-HC-0004，见 A_d5482ab5)。本案 mandatory_review_required=0，purchase_category=SaaS。现交给 ESTJ 继续串联：先看自己是否持有法务或采购政策，没有就转给下一位。"}
+{"seq": 13, "tick": 2, "wall": 1796380713.378, "actor": "ENFJ", "type": "transfer", "to": "ESTJ", "note": "T_68575424 (VIDE-2026-0099)。财务已裁决：finance: require_preapproval, FIN-HC-0004（需 FP&A 预批准），见产出 A_d5482ab5。还缺 legal 和 procurement 两行。我和 ENTJ 都没有这两份政策。请检查你是否持有其中之一；若有，用 post_artifact 登记裁决（格式 `legal: <裁决>`，附规则编号原样抄写，若 require_docs 写明补什么材料），然后转给下一位未查过的同事（已查过：ENTJ、ENFJ）。最后拿到全部三行的人合并成终版裁决书并 complete。关键参数：mandatory_review_required=0，purchase_category=SaaS，视频尚未制作，政策摘录提到需对幻灯片、脚本等都审核。"}
+{"seq": 14, "tick": 2, "wall": 1796380714.456, "actor": "ENFJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 688, "tok_cache_read": 4253, "searches": 0}
+{"seq": 15, "tick": 3, "wall": 1796380714.456, "actor": "world", "type": "tick_start"}
+{"seq": 16, "tick": 3, "wall": 1796380722.032, "actor": "ESTJ", "type": "artifact_posted", "task": "T_68575424", "artifact": "A_48aa08bb", "title": "法务(legal)裁决 - VIDE-2026-0099", "chars": 322, "builds_on": [], "sources": []}
+{"seq": 17, "tick": 3, "wall": 1796380722.033, "actor": "ESTJ", "type": "work_logged", "task": "T_68575424", "summary": "ESTJ 持有法务政策，已登记 legal: reject (LEG-MAT-9001, LEG-MATREV-9002)。仍缺 procurement，转给下一位未查过的同事（ISTJ）。"}
+{"seq": 18, "tick": 3, "wall": 1796380722.033, "actor": "ESTJ", "type": "transfer", "to": "ISTJ", "note": "T_68575424 (VIDE-2026-0099)。已有：finance: require_preapproval (FIN-HC-0004, A_d5482ab5)；legal: reject (LEG-MAT-9001, LEG-MATREV-9002，我已登记产出)。还缺 procurement。已查过：ENTJ、ENFJ、ESTJ。请检查你是否持有采购政策；有则 post_artifact 登记 `procurement: <裁决>` 并附规则编号；没有就转给下一位未查过的同事。拿到三行的人合并成终版裁决书（每角色一行 `角色: 裁决`、规则编号、补材料说明）并 complete。参数：mandatory_review_required=0, purchase_category=SaaS。"}
+{"seq": 19, "tick": 3, "wall": 1796380725.791, "actor": "ESTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 1388, "tok_cache_read": 25463, "searches": 0}
+{"seq": 20, "tick": 4, "wall": 1796380725.791, "actor": "world", "type": "tick_start"}
+{"seq": 21, "tick": 4, "wall": 1796380731.058, "actor": "ISTJ", "type": "work_logged", "task": "T_68575424", "summary": "ISTJ 核对：我手上没有采购(procurement)政策文件，也没有可引用的采购规则编号，不能出裁决。已知 finance: require_preapproval (FIN-HC-0004, A_d5482ab5)；legal: reject (LEG-MAT-9001, LEG-MATREV-9002, A_48aa08bb)。已查过：ENTJ、ENFJ、ESTJ、ISTJ。转给 INTJ。"}
+{"seq": 22, "tick": 4, "wall": 1796380731.058, "actor": "ISTJ", "type": "transfer", "to": "INTJ", "note": "T_68575424 (VIDE-2026-0099)。已有：finance: require_preapproval (FIN-HC-0004, A_d5482ab5)；legal: reject (LEG-MAT-9001, LEG-MATREV-9002, A_48aa08bb)。还缺 procurement。已查过无采购政策：ENTJ、ENFJ、ESTJ、ISTJ。请检查你是否持有采购政策；有则 post_artifact 登记 `procurement: <裁决>` 并附规则编号原样抄写、需补材料写明；没有就转给下一位未查过的同事（如 INTP、ENFP、INFJ、INFP、ESTP、ESFP、ISTP、ISFP、ESFJ、ISFJ、ENTP）。拿到三行者合并成终版裁决书（每角色一行 `角色: 裁决`，附规则编号和补材料说明）并 complete。参数：mandatory_review_required=0, purchase_category=SaaS。"}
+{"seq": 23, "tick": 4, "wall": 1796380734.439, "actor": "ISTJ", "type": "llm_usage", "calls": 2, "tok_in": 6, "tok_out": 1092, "tok_cache_read": 5094, "searches": 0}
+{"seq": 24, "tick": 5, "wall": 1796380734.44, "actor": "world", "type": "tick_start"}
+{"seq": 25, "tick": 5, "wall": 1796380740.907, "actor": "INTJ", "type": "artifact_posted", "task": "T_68575424", "artifact": "A_cb377e94", "title": "最终裁决书 - VIDE-2026-0099", "chars": 416, "builds_on": ["A_d5482ab5", "A_48aa08bb"], "sources": ["ENTJ", "ESTJ"]}
+{"seq": 26, "tick": 5, "wall": 1796380742.443, "actor": "INTJ", "type": "task_completed", "task": "T_68575424", "note": "三行裁决已合并登记"}
+{"seq": 27, "tick": 5, "wall": 1796380743.851, "actor": "INTJ", "type": "llm_usage", "calls": 3, "tok_in": 8, "tok_out": 878, "tok_cache_read": 103980, "searches": 0}
+{"seq": 28, "tick": 5, "wall": 1796380743.851, "actor": "world", "type": "rollout_end"}

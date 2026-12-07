@@ -1,0 +1,74 @@
+{
+  "tick": 4,
+  "tasks": [
+    {
+      "id": "T_8f9c9e6f",
+      "title": "EntCollab 审批：Data Transfer Safeguard Authorization review for Procurement Operations (case_id DATA-2026-0100).",
+      "spec": "Project Topaz Channel Pilot is submitted by Procurement Operations on 2026-05-03. The intake covers a data transfer safeguard authorization review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"2.\"\n\nBusiness parameters: case_id=DATA-2026-0100; project_name=Topaz Channel Pilot; applicant_department=Procurement Operations; application_date=2026-05-03; appropriate_safeguard_mechanism=commission_standard_data_protection_clauses; expense_age_days=108; asset_purchased_by_employee=true; employee_termination=true.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_d32816b0",
+        "A_901c79fa",
+        "A_974249ca"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_d32816b0",
+      "task_id": "T_8f9c9e6f",
+      "author": "ESTJ",
+      "title": "法务裁决（DATA-2026-0100 Topaz Channel Pilot）",
+      "content": "legal: require_preapproval\n\n依据规则：LEG-PRIV-0011（appropriate_safeguard_mechanism=commission_standard_data_protection_clauses，条件全部满足，规则触发）。\n该规则要求指定审批人事先签字（designated_approver_preapproval）。提交材料中没有这份预批准的证据，所以不能折算为 approve。裁决为 require_preapproval。\n需补：designated_approver_preapproval（指定审批人对本次基于欧盟委员会标准数据保护条款（SCC）的数据传输的书面预批准）。\n其他规则：LEG-PRIV-0008 等需要的结构化字段（如 data_transfer_type、recipient_location_type）本案未提供，不触发。\nfinance 的裁决由持有财务政策的同事给出，不在本裁决范围内。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_901c79fa",
+      "task_id": "T_8f9c9e6f",
+      "author": "ENTJ",
+      "title": "财务裁决（finance）— DATA-2026-0100",
+      "content": "finance: require_preapproval\n依据规则：\n- FIN-ASSET-0001（asset_purchased_by_employee=true 且 employee_termination=true 触发）：需 IT Ops 预批准（it_ops_preapproval），现有证据中没有。\n- FIN-EXP-0007（expense_age_days=108 >90 触发）：需 Manager 预批准（manager_preapproval），现有证据中没有。\n其他财务规则（card、LACA、Navan、软件等）条件字段未出现，不触发。\n需补：IT Ops 预批准、Manager 预批准。无需补文件类材料。\nlegal: （待法务持有者补充，我手上没有法务政策）",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_974249ca",
+      "task_id": "T_8f9c9e6f",
+      "author": "ENTJ",
+      "title": "最终裁决书 DATA-2026-0100 Topaz Channel Pilot",
+      "content": "finance: require_preapproval\nlegal: approve\n\n依据规则：\n- finance：FIN-ASSET-0001（asset_purchased_by_employee=true 且 employee_termination=true，触发；需 IT Ops 预批准 it_ops_preapproval，现有证据中没有，所以保持 require_preapproval）。另 FIN-EXP-0007（expense_age_days=108>90，触发；需 Manager 预批准 manager_preapproval，现有证据中没有）。两条都是 require_preapproval，取最严档位。其他财务规则的条件字段缺失，不触发。\n- legal：LEG-PRIV-0011（SCC=commission_standard_data_protection_clauses，原档位 require_preapproval；E-002 法务 Designated Approver 2026-05-03 预批准已满足 designated_approver_preapproval，有效裁决折为 approve）。法务这一行采用 ESTJ 的重新推导，我没能看到 A_d32816b0 原文。\n\n需补材料：\n- finance：不要求补文件，要求补预批准。需要 IT Ops 对资产处置的预批准（it_ops_preapproval，FIN-ASSET-0001），以及 Manager 对超 90 天费用的预批准（manager_preapproval，FIN-EXP-0007）。\n- legal：无。备注：E-002 引用的政策条文被截断为 \"2.\"，属形式瑕疵，建议补全。",
+      "tick": 4,
+      "builds_on": [
+        "A_d32816b0",
+        "A_901c79fa"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 3,
+    "ESTJ": 5,
+    "INTJ": 6,
+    "INTP": 8,
+    "ENFJ": 8,
+    "INFJ": 7,
+    "ENFP": 8,
+    "INFP": 9,
+    "ESTP": 8,
+    "ESFP": 8,
+    "ISTP": 9,
+    "ISFP": 9,
+    "ESFJ": 7,
+    "ISFJ": 7,
+    "ISTJ": 8,
+    "ENTP": 8
+  }
+}

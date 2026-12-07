@@ -1,0 +1,84 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_0e5981ec",
+      "title": "EntCollab 审批：Independent Contractor Agreement review for Revenue Operations (case_id INDE-2026-0067).",
+      "spec": "Project Meadowlark Risk Posture is submitted by Revenue Operations on 2026-05-03. The intake covers a independent contractor agreement review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"All Independent Contractors must be contracted using the [Independent Contractor Service Agreement](https://docs.google.com/document/d/1KDkv6oWv6V-6k9v5GhjF7WPMoQJOV5iubCZzLGn7xfY/edit#heading=h.b9kk7pr94mid) (ICSA).\"\n\nBusiness parameters: case_id=INDE-2026-0067; project_name=Meadowlark Risk Posture; applicant_department=Revenue Operations; application_date=2026-05-03; worker_type=independent_contractor; third_party_red_flag_type=apparent_lack_of_qualifications_or_resources; anticorruption_gating_any_yes=true; extension_beyond_initial_term=true.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_e302645a",
+        "A_908a9367",
+        "A_7b94a485",
+        "A_10593f35"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_e302645a",
+      "task_id": "T_0e5981ec",
+      "author": "ESTJ",
+      "title": "采购裁决（INDE-2026-0067）— 待法务行合并",
+      "content": "procurement: require_preapproval\n\n依据规则：\n- PROC-AC-0002（anticorruption_gating_any_yes=true）→ require_preapproval：需 Ethics & Compliance team 预先批准（证据项 ethics_compliance_team_preapproval），目前无该证据。\n- PROC-CW-0002（worker_type=independent_contractor）→ require_docs：需补 Independent Contractor Service Agreement（ICSA）已签署/使用的证明。\n最严格档位：require_preapproval（高于 require_docs）。\n\n未触发：PROC-CW-0001（仅适用 staff_augmentation_worker，本案是 independent_contractor，延期条款不适用）；PROC-BGSCRN-0001/0003/0004/0007 需 contingent_worker，本案不符；PROC-BGSCRN-0002 无“结果存疑”字段。PROC-BGSCRN-9001 因 TPRM 字段缺失，不作为依据（即便触发也同为 require_preapproval，不改变结论）。\n\n补充：需补 ICSA 文件；需 Ethics & Compliance 预批。\nlegal: （采购侧无法律政策，请持有法务政策的同事填写该行，格式 `legal: <裁决>` 并附 LEG-XXXX-XXXX 规则编号）",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_908a9367",
+      "task_id": "T_0e5981ec",
+      "author": "ENTJ",
+      "title": "法务裁决（legal）— INDE-2026-0067",
+      "content": "legal: require_preapproval\n依据规则：LEG-AC-0019（third_party_red_flag_type=apparent_lack_of_qualifications_or_resources 触发红旗升级）。\n需补/需取得：your_supervisor_preapproval（直属上级预批）→ the_clo_preapproval（CLO预批），二者齐备方视为通过。\n其他规则核对：LEG-AC-0009 需 relationship_action=initiate，本案未提供，不触发；无 reject 类规则条件满足。\nprocurement: （法务无该角色政策，待采购持有者填写）",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_7b94a485",
+      "task_id": "T_0e5981ec",
+      "author": "ENTJ",
+      "title": "最终裁决书 — INDE-2026-0067 (Meadowlark Risk Posture)",
+      "content": "legal: require_preapproval\nprocurement: require_preapproval\n\n法务依据：LEG-AC-0019（第三方红旗=apparent_lack_of_qualifications_or_resources，触发红旗升级；审批链：your supervisor → the CLO；需证据 your_supervisor_preapproval + the_clo_preapproval）。目前仅见 CLO 预批邮件（INTJ 的 E-003），缺直属上级（supervisor）预批证据，所以不能折算为 approve。需补：your_supervisor_preapproval（书面），并确认 the_clo_preapproval 为书面且覆盖本案。其他 LEG 规则（如 LEG-AC-0009）因 relationship_action=initiate 等条件未提供，不触发。\n\n采购依据：PROC-AC-0002（要求预批）；PROC-CW-0002 要求补 ICSA（独立承包商须使用 Independent Contractor Service Agreement）。详见 ESTJ 的 A_e302645a。\n\n最严格档位：require_preapproval。",
+      "tick": 2,
+      "builds_on": [
+        "A_908a9367",
+        "A_e302645a"
+      ]
+    },
+    {
+      "id": "A_10593f35",
+      "task_id": "T_0e5981ec",
+      "author": "INTJ",
+      "title": "证据项核对（INDE-2026-0067，E-001~E-003）",
+      "content": "E-001 受理表：齐备，含 worker_type=independent_contractor、红旗=apparent_lack_of_qualifications_or_resources、anticorruption_gating_any_yes=True、extension_beyond_initial_term=True。\nE-002 ICSA 合同摘录：满足“独立承包商必须使用 ICSA”的履行要求。\nE-003 CLO 预批邮件（2026-05-03）：满足 CLO 预批；署名为“the CLO”，文件名为 Mara Chen，但正文未写姓名，可提示核实。\n缺失：材料中没有直属上级（direct supervisor）预批证据。若 LEG-AC-0019 同时要求直属上级预批和 CLO 预批，则 CLO 已有、直属上级仍缺，结论应为 require_preapproval（补直属上级预批），不能写成已齐备。\n另：材料中没有采购相关的专门证据，采购行须以政策规则为准。\n未对任何缺失字段做推断。",
+      "tick": 2,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "ENTJ": 4,
+    "ESTJ": 5,
+    "INTJ": 6,
+    "INTP": 8,
+    "ENFJ": 7,
+    "INFJ": 7,
+    "ENFP": 8,
+    "INFP": 8,
+    "ESTP": 8,
+    "ESFP": 7,
+    "ISTP": 8,
+    "ISFP": 8,
+    "ESFJ": 8,
+    "ISFJ": 8,
+    "ISTJ": 7,
+    "ENTP": 7
+  }
+}

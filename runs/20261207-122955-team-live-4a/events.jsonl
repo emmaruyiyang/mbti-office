@@ -1,0 +1,7 @@
+{"seq": 1, "tick": 0, "wall": 1796664597.414, "actor": "world", "type": "task_created", "task": "T_768660d3", "title": "Plan a two-day team offsite for 16 people on a $4,000 budget: the agenda, the one decision", "parent": null}
+{"seq": 2, "tick": 0, "wall": 1796664597.414, "actor": "INTJ", "type": "entry_assigned", "task": "T_768660d3", "mode": "team"}
+{"seq": 3, "tick": 1, "wall": 1796664597.414, "actor": "world", "type": "tick_start"}
+{"seq": 4, "tick": 1, "wall": 1796664611.342, "actor": "INTJ", "type": "artifact_posted", "task": "T_768660d3", "artifact": "A_f7af9fc5", "title": "Two-day offsite plan: 16 people, $4,000", "chars": 2352, "builds_on": [], "sources": []}
+{"seq": 5, "tick": 1, "wall": 1796664611.343, "actor": "INTJ", "type": "task_completed", "task": "T_768660d3", "note": "Plan posted."}
+{"seq": 6, "tick": 1, "wall": 1796664612.554, "actor": "INTJ", "type": "llm_usage", "calls": 2, "tok_in": 2463, "tok_out": 1582, "tok_cache_read": 14590, "searches": 0}
+{"seq": 7, "tick": 1, "wall": 1796664612.554, "actor": "world", "type": "rollout_end"}

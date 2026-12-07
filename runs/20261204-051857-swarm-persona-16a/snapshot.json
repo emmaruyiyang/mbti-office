@@ -1,0 +1,86 @@
+{
+  "tick": 6,
+  "tasks": [
+    {
+      "id": "T_3e81e5bc",
+      "title": "EntCollab 审批：Rfp Bid Requirement review for Revenue Operations (case_id RFPB-2026-0063).",
+      "spec": "Project Orchid Compliance Track is submitted by Revenue Operations on 2026-05-03. The intake covers a rfp bid requirement review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"$25K - $100K: Business led quick-bid, 2 vendor bids required\"\n\nBusiness parameters: case_id=RFPB-2026-0063; project_name=Orchid Compliance Track; applicant_department=Revenue Operations; application_date=2026-05-03; rfp_process_required=true; purchase_amount_usd=100000; purchase_made=true; forecast_cadence=quarterly; purchase_type=new_spend; purchase_frequency=one_time; purchase_purpose=individual_work_use; purchase_category=home_office_equipment.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "INTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ",
+        "ENFJ",
+        "ESTJ",
+        "ISTJ",
+        "ISFJ",
+        "INTJ"
+      ],
+      "notes": [
+        "ENFJ: ENFJ 接手：我手上没有法务/采购政策文件，无法自行裁决，也无法联系其他同事（只能交接）。已查看 A_5d3ef00f（finance: require_preapproval, FIN-FCAST-0002）。已核对案情：采购金额 100000 USD，政策摘录为 $25K-$100K 需 2 家供应商报价的业务主导快速招标，purchase_made=true（先购后审）需法务/采购重点看。已尝试对象：ENTJ（仅财务）、ENFJ（无）。转给 ESTJ，请其检查自己是否持有 legal/procurement 政策，没有则按顺序转给下一位，并在记录里写明已试名单。",
+        "ESTJ: ESTJ 持有法务政策，已登记 legal: require_preapproval（LEG-PURCH-0001）。无采购政策。已试名单：ENTJ(财务)、ENFJ(无)、ESTJ(法务)。转 ISTJ，后续顺序 ISFJ、INTJ、INTP、INFJ。",
+        "ISTJ: ISTJ 核查：我手上没有采购（procurement）政策文件，也没有其他政策，无法裁决，不编造规则编号。已试名单：ENTJ(财务)、ENFJ(无)、ESTJ(法务)、ISTJ(无)。已有产出 A_5d3ef00f（finance: require_preapproval, FIN-FCAST-0002）和 A_5b519fe9（legal: require_preapproval, LEG-PURCH-0001）。转 ISFJ，后续顺序 INTJ、INTP、INFJ。",
+        "ISFJ: ISFJ 核查：我手上没有采购（procurement）政策文件，也没有其他政策，无法裁决，不编造规则编号。已试名单：ENTJ(财务)、ENFJ(无)、ESTJ(法务)、ISTJ(无)、ISFJ(无)。待试：INTJ、INTP、INFJ。"
+      ],
+      "artifacts": [
+        "A_5d3ef00f",
+        "A_5b519fe9",
+        "A_61b27290"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_5d3ef00f",
+      "task_id": "T_3e81e5bc",
+      "author": "ENTJ",
+      "title": "RFPB-2026-0063 财务裁决（部分：仅财务行，法务/采购待补）",
+      "content": "finance: require_preapproval\n依据规则：FIN-FCAST-0002（forecast_cadence=quarterly 触发，需 Head of FP&A 预先批准；材料中没有 head_of_fp_a_preapproval 证据，故不能折算为 approve）。\n需补：Head of FP&A 的书面预批准（head_of_fp_a_preapproval）。\n其他财务规则核查：FIN-EXP-0003（需 software + personal_credit_card）不触发，因为品类是 home_office_equipment；FIN-EXP-0001/0002（需 payment_method=card）、FIN-EXP-0006（需 Navan）、FIN-EXP-0007（需 expense_age_days）、FIN-CARD-*、FIN-AOP-0001、FIN-FCAST-0001 都缺触发字段，不触发。\nlegal: 待持有法务政策者填写（我无法判断）\nprocurement: 待持有采购政策者填写（我无法判断；引用条文为 $25K-$100K 需 2 家供应商报价的 quick-bid，金额 100000）",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_5b519fe9",
+      "task_id": "T_3e81e5bc",
+      "author": "ESTJ",
+      "title": "RFPB-2026-0063 法务裁决（部分：仅法务行）",
+      "content": "legal: require_preapproval\n依据规则：LEG-PURCH-0001（purchase_made==true 触发；GitLab Legal 须对所有采购审核法务条款）。\n需补：GitLab Legal 的预批准证据（gitlab_legal_preapproval），涉及采购条款与风险标准对齐。\n未触发规则：LEG-ACC-0001、LEG-CLAIM-0001、LEG-EXP-0001、LEG-GTM-0001、LEG-QUOTE-0001、LEG-SETTLE-0001（案情字段无对应条件）。\n备注：purchase_made=true 为先购后审，法务重点核查；类别 home_office_equipment/individual_work_use 与 RFP 项目名 Orchid Compliance Track 似不一致，建议申请人澄清。\n采购行待持有采购政策者补。",
+      "tick": 3,
+      "builds_on": [
+        "A_5d3ef00f"
+      ]
+    },
+    {
+      "id": "A_61b27290",
+      "task_id": "T_3e81e5bc",
+      "author": "INTJ",
+      "title": "RFPB-2026-0063 最终裁决书（财务/法务/采购）",
+      "content": "finance: require_preapproval（FIN-FCAST-0002；需补：Head of FP&A 预批准，沿用 A_5d3ef00f）\nlegal: require_preapproval（LEG-PURCH-0001；需补：GitLab Legal 预批准，沿用 A_5b519fe9）\nprocurement: require_preapproval\n\n采购依据规则：PROC-RFP-0004（rfp_process_required=true 且 100000 在 100K–250K 闭区间内，业务主导 RFP、需 2-3 家投标）、PROC-RFP-0005（100000 同时落在 25K–100K 闭区间，quick-bid 需 2 家投标）、PROC-RFP-0002（purchase_type=new_spend，须走 RFP 流程）。三条均为 require_preapproval，满足条件需有 designated_approver_preapproval 证据，本案证据中没有，因此不能折算为 approve。取最严档：require_preapproval。\n需补材料：指定审批人（Procurement 品类经理/指定审批人）的预批准书；RFP/quick-bid 的投标记录（至少 2 家，边界金额按更严的 2-3 家准备）。\n未触发：PROC-PO-0001（金额不小于 5000）、PROC-ZIP-0001（金额不小于 5000）、PROC-RFP-9002/9003/9004（rfp_process_required=true，否定规则不触发）、PROC-ZIP-0003（金额不低于 25000）。\n提示：purchase_made=true，是先购后审，与 RFP 先于签约的要求（PROC-RFP-0001）冲突。类别 home_office_equipment、用途 individual_work_use 与项目名 Orchid Compliance Track 及 10 万美元金额不一致，建议申请人核实。",
+      "tick": 6,
+      "builds_on": [
+        "A_5d3ef00f",
+        "A_5b519fe9"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 8,
+    "ESTJ": 7,
+    "INTJ": 8,
+    "INTP": 10,
+    "ENFJ": 8,
+    "INFJ": 10,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 8,
+    "ISTJ": 8,
+    "ENTP": 10
+  }
+}

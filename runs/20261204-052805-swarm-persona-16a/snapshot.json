@@ -1,0 +1,64 @@
+{
+  "tick": 2,
+  "tasks": [
+    {
+      "id": "T_758902eb",
+      "title": "EntCollab 审批：Vendor Financial Viability Check review for Channel Partnerships (case_id VEND-2026-0078).",
+      "spec": "Project Jasmine Sourcing Wave is submitted by Channel Partnerships on 2026-05-03. The intake covers a vendor financial viability check review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"4.\"\n\nBusiness parameters: case_id=VEND-2026-0078; project_name=Jasmine Sourcing Wave; applicant_department=Channel Partnerships; application_date=2026-05-03; service_customer_uptime_requirement=true; monitoring_area_accessibility=publicly_accessible; monitoring_systematic=true; monitoring_scale=large_scale.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ESTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ",
+        "ESTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_9fd4959b",
+        "A_c43707ba"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_9fd4959b",
+      "task_id": "T_758902eb",
+      "author": "ENTJ",
+      "title": "法务裁决（VEND-2026-0078）",
+      "content": "legal: require_preapproval\n依据规则：LEG-PRIV-0004（大规模、系统性监控公共可访问区域，需要DPIA；条件 monitoring_area_accessibility=publicly_accessible、monitoring_systematic=true、monitoring_scale=large_scale 全部满足）。\n需补充：designated_approver_preapproval（指定审批人的事先批准）。提交材料中没有这项证据，所以不能折算为 approve。\n其他法务规则（如 LEG-PRIV-0017、0018、0001 等）所需字段在本案中未出现，不触发。\nprocurement: 不在本人持有的法务政策范围内，需由持有采购政策的同事填写。",
+      "tick": 1,
+      "builds_on": []
+    },
+    {
+      "id": "A_c43707ba",
+      "task_id": "T_758902eb",
+      "author": "ESTJ",
+      "title": "最终裁决书 VEND-2026-0078",
+      "content": "legal: require_preapproval\nprocurement: require_preapproval\n\n依据规则：\n- legal：LEG-PRIV-0004（沿用 A_9fd4959b 的法务裁决），需补 designated_approver_preapproval。\n- procurement：PROC-VEND-0014（service_customer_uptime_requirement=true，触发财务可行性检查）。需补 designated_approver_preapproval，即指定审批人的事先批准。该证据齐备后，此规则可视为 approve。\n\n说明：本案其他采购规则所需字段（制裁筛查、数据共享、私营公司等）在申请中均未给出，不予触发。",
+      "tick": 2,
+      "builds_on": [
+        "A_9fd4959b"
+      ]
+    }
+  ],
+  "energy": {
+    "ENTJ": 8,
+    "ESTJ": 8,
+    "INTJ": 10,
+    "INTP": 10,
+    "ENFJ": 10,
+    "INFJ": 10,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 10,
+    "ISTJ": 10,
+    "ENTP": 10
+  }
+}

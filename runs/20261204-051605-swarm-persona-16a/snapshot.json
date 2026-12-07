@@ -1,0 +1,51 @@
+{
+  "tick": 1,
+  "tasks": [
+    {
+      "id": "T_420bc20d",
+      "title": "EntCollab 审批：Anti Corruption Political Contribution Preapproval review for Brand & Creative (case_id ANTI-2026-0057).",
+      "spec": "Project Pinecrest Buyout Review is submitted by Brand & Creative on 2026-05-03. The intake covers a anti corruption political contribution preapproval review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"To mitigate the risk of an improper payment or the appearance of an improper payment, no Company funds, facilities, or services of any kind may be provided to any government official, including any candidate or prospective candidate for pub\"\n\nBusiness parameters: case_id=ANTI-2026-0057; project_name=Pinecrest Buyout Review; applicant_department=Brand & Creative; application_date=2026-05-03; company_resource_type=funds; recipient_type=government_official; publicity_waiver_release_required=2; anticorruption_gating_any_yes=true; data_categories=confidential_information; sharing_gitlab_business_need_details=true; transfer_type=payment; third_party_likely_recipient_role=government_employee_or_official; payment_purpose=improper_purpose; team_member_or_partner_knowledge=knows_or_has_reason_to_know.\n\n本案需要这几个审批角色各自给出裁决：法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_e8f9519e"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_e8f9519e",
+      "task_id": "T_420bc20d",
+      "author": "ENTJ",
+      "title": "法务裁决书 ANTI-2026-0057 Pinecrest Buyout Review",
+      "content": "legal: require_preapproval\n\n依据规则：\n- LEG-AC-0034（company_resource_type=funds 且 recipient_type=government_official 同时成立）。该规则要求 CLO 事先书面批准（clo_preapproval）。提交材料中没有该批准证据，所以不能折算为 approve。\n- LEG-WAIVER-9004（publicity_waiver_release_required=2，不等于 true，该否定规则触发）。该规则要求 pre-approval，关联 LEG-WAIVER-0001。提交材料中没有对应批准证据。\n\n未触发的 reject 类规则：\n- LEG-AC-0004 要求 recipient_type=third_party，本案是 government_official，所以不触发。\n- LEG-AC-0003 要求 payment_channel=direct，本案没有该字段，所以不触发。\n- LEG-AC-0002 要求 recipient_role 和 thing_of_value，本案没有这两个字段，所以不触发。\n- 提示：本案同时标注 payment_purpose=improper_purpose、knows_or_has_reason_to_know 以及 anticorruption_gating_any_yes=true。事实层面存在重大贿赂风险，CLO 审批时应重点核查，这些字段本身不触发上述 reject 规则。\n\n需要补充或取得的内容：\n1. CLO 的书面事先批准（clo_preapproval）。\n2. LEG-WAIVER-9004 对应的指定批准人批准。\n\n采购（procurement）的裁决不在我持有的政策范围内，由持有采购政策的同事判定。",
+      "tick": 1,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "ENTJ": 8,
+    "ESTJ": 10,
+    "INTJ": 10,
+    "INTP": 10,
+    "ENFJ": 10,
+    "INFJ": 10,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 10,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 10,
+    "ISTJ": 10,
+    "ENTP": 10
+  }
+}

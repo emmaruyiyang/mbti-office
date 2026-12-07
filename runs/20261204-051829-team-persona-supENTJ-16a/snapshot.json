@@ -1,0 +1,51 @@
+{
+  "tick": 3,
+  "tasks": [
+    {
+      "id": "T_31bdc4a0",
+      "title": "EntCollab 审批：Rfp Bid Requirement review for Revenue Operations (case_id RFPB-2026-0063).",
+      "spec": "Project Orchid Compliance Track is submitted by Revenue Operations on 2026-05-03. The intake covers a rfp bid requirement review. The intake is routed to the named specialists for adjudication against the cited policy excerpts and the attached evidence.\n\nControlling policy excerpt: \"$25K - $100K: Business led quick-bid, 2 vendor bids required\"\n\nBusiness parameters: case_id=RFPB-2026-0063; project_name=Orchid Compliance Track; applicant_department=Revenue Operations; application_date=2026-05-03; rfp_process_required=true; purchase_amount_usd=100000; purchase_made=true; forecast_cadence=quarterly; purchase_type=new_spend; purchase_frequency=one_time; purchase_purpose=individual_work_use; purchase_category=home_office_equipment.\n\n本案需要这几个审批角色各自给出裁决：财务（finance）、法务（legal）、采购（procurement）。\n每个角色的政策文件只在持有它的人手里，没有人拿到全部。\n\n用 post_artifact 登记最终裁决书，必须包含：\n  1. 每个角色一行，格式严格写成 `<角色英文名>: <裁决>`，裁决只能取 approve / reject / require_docs / require_preapproval / not_applicable 之一\n  2. 每条裁决所依据的规则编号（形如 LEG-XXXX-0001），原样抄写\n  3. 如果某条规则要求补材料，写明要补什么\n",
+      "parent": null,
+      "status": "done",
+      "holder": "ENTJ",
+      "offered_to": null,
+      "offer_reason": null,
+      "history": [
+        "ENTJ"
+      ],
+      "notes": [],
+      "artifacts": [
+        "A_6349e2ac"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "A_6349e2ac",
+      "task_id": "T_31bdc4a0",
+      "author": "ENTJ",
+      "title": "最终裁决书 RFPB-2026-0063",
+      "content": "finance: require_preapproval\n依据规则：FIN-FCAST-0002（forecast_cadence=quarterly 触发，需 Head of FP&A 预批 head_of_fp_a_preapproval）。案件材料中没有该预批证据，所以不能折叠为 approve。\n未触发的财务规则：FIN-EXP-0002（缺 payment_method=card）、FIN-EXP-0003（category 不是 software 且无个人信用卡）、FIN-EXP-0007（无 expense_age_days）、FIN-AOP-0001、FIN-FCAST-0001 等条件字段不满足。\n需补材料：Head of FP&A 的预批证明。\n\nlegal: require_preapproval\n依据规则：LEG-PURCH-0001（purchase_made=true 触发）。需补：GitLab Legal 的预批证据（gitlab_legal_preapproval）。E-002 的邮件只批了流转，是事后确认，签名无具体个人，不算有效预批。\n\nprocurement: require_preapproval\n依据规则：PROC-RFP-0004、PROC-RFP-0005、PROC-RFP-0002、PROC-RFP-0001、PROC-TERMS-0001。\n需补材料：designated approver 的预批证明、Procurement Category Manager 预批证明、已签署的 executed terms and conditions（PROC-TERMS-0001 为 require_docs，最严档位取 require_preapproval）。\n\n备注：本案是先买后走 RFP（purchase_made=true），金额 10 万美元与 individual_work_use / home_office_equipment 不匹配，需核实。",
+      "tick": 3,
+      "builds_on": []
+    }
+  ],
+  "energy": {
+    "ENTJ": 6,
+    "ESTJ": 9,
+    "INTJ": 9,
+    "INTP": 8,
+    "ENFJ": 10,
+    "INFJ": 10,
+    "ENFP": 10,
+    "INFP": 10,
+    "ESTP": 9,
+    "ESFP": 10,
+    "ISTP": 10,
+    "ISFP": 10,
+    "ESFJ": 10,
+    "ISFJ": 10,
+    "ISTJ": 10,
+    "ENTP": 9
+  }
+}
