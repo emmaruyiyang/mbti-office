@@ -1,21 +1,50 @@
-# MBTI Office — 16 Agents, Who Takes the Task?
+<div align="center">
 
-A measurement of how **task allocation structure** shapes multi-agent collaboration,
-holding everything else fixed.
+# MBTI Office
 
-16 MBTI-persona agents, one shared world, three allocation rules, 36 enterprise
-approval cases: **108 runs** on `claude-sonnet-5.5`.
+### 16 agents, one task, three ways of deciding who takes it
 
-**Headline.** Structure changes *who takes part* far more than it changes *whether
-the answer is right*. Accuracy spans 19 points (78.5% / 73.4% / 59.5%); participation
-concentration spans 4.5× (Gini 0.18 → 0.37 → 0.81). In the swarm a median of 12.9 of
-16 agents never act at all. Of 81 wrong verdicts, **zero were too lenient**.
+![runs](https://img.shields.io/badge/runs-108-blue)
+![model](https://img.shields.io/badge/model-claude--sonnet--5.5-8A2BE2)
+![python](https://img.shields.io/badge/python-3.14-green)
+![judge](https://img.shields.io/badge/scoring-rule%20engine%2C%20no%20LLM%20judge-orange)
 
-CS2680 (Modern AI Systems) final project, research track. Ruyi Yang.
+English | [中文开发笔记](README.zh-CN.md)
+
+</div>
+
+A multi-agent system's allocation rule is usually one line of code. In an organization
+that same rule decides who speaks and who signs off. Benchmarks score the final answer,
+so the structure that produced it is never measured. **This measures it.**
+
+**The result:** structure changes *who takes part* far more than *whether the answer is
+right*. Accuracy spans 19 points; participation concentration spans 4.5×. Of 81 wrong
+verdicts, **zero were too lenient**.
+
+CS2680 (Modern AI Systems) final project, research track · Ruyi Yang ·
+[poster](poster.pdf)
 
 ---
 
-## What is being measured
+## ⚡ See it work in two minutes
+
+Offline stub — no API calls, no cost, verifies the plumbing:
+
+```bash
+python3 -m sim.run --mode market --agents 16
+```
+
+Every run behind every published number is committed here, so the statistics
+reproduce without spending anything:
+
+```bash
+./.venv/bin/python -m sim.stats
+```
+
+## 🎯 What is being measured
+
+One variable: the allocation rule. Personas, case, materials, energy budget, search
+budget, completion test and scoring are identical across arms.
 
 | `--mode` | Task visibility | Who decides whether to act | Handoff graph |
 | --- | --- | --- | --- |
@@ -23,205 +52,126 @@ CS2680 (Modern AI Systems) final project, research track. Ruyi Yang.
 | `team` | supervisor only | supervisor assigns, cannot be refused | star, with return edges |
 | `swarm` | current holder only | holder hands over unilaterally | chain |
 
-Everything except the allocation rule is held constant: personas, case, materials,
-energy budget, search budget, completion test, scoring.
+> **The constraint that makes this a measurement.** The scheduler decides *who wakes*,
+> never *who gets the task*. Task flow can only come from an agent calling `handoff` or
+> `claim`. The moment code judges which task should go to whom, the handoff graph is a
+> portrait of the router — which is why CrewAI, a LangGraph supervisor and AutoGen's
+> GroupChat could not be the substrate.
 
-**The design constraint that makes this a measurement rather than a self-portrait:**
-the scheduler decides *who wakes*, never *who gets the task*. Task flow can only arise
-from an agent calling `handoff` or `claim`. The moment code contains a judgment about
-which task should go to whom, the handoff graph is a portrait of the router. This is
-why CrewAI, a LangGraph supervisor and AutoGen's GroupChat could not be used as the
-substrate — all three put routing inside the framework.
+## 📊 Results
 
-## Architecture
+36 EntCollabBench approval cases × 3 structures = 108 runs. 79 role verdicts per arm.
+95% intervals are a cluster bootstrap resampled by case.
 
+| Structure | Accuracy | 95% CI | Gini | Never acted (of 16) | $/run |
+| --- | --- | --- | --- | --- | --- |
+| Market | 78.5% | 68.5–88.0% | 0.18 | 0.0 | 0.21 |
+| Team (ENTJ supervises) | 73.4% | 63.5–82.9% | 0.37 | 3.8 | 0.12 |
+| Team (neutral `SUP`, 17 agents) | 60.8% | 49.4–72.2% | 0.35 | 3.1 | 0.13 |
+| Swarm | 59.5% | 46.9–71.1% | 0.81 | 12.9 | 0.05 |
+
+Market beats swarm by 19.0 pp (permutation p = 0.0006); team beats swarm by 13.9 pp
+(p = 0.034); **market and team are not separated** (5.1 pp, p = 0.48).
+
+**The largest sensitivity is who supervises.** Swapping ENTJ for a persona-free `SUP`
+costs 12.7 points (p = 0.049) and leaves the team indistinguishable from the swarm
+(+1.3 pp, p = 1.0) — while participation barely moves. Within the team structure, the
+supervisor's persona moves accuracy without moving participation.
+
+```bash
+./.venv/bin/python -m sim.stats              # the three main arms, + Q, McNemar, error direction, cost
+./.venv/bin/python -m sim.supervisor_check   # the neutral-SUP control arm against the rest
 ```
-World (sole authoritative state)
-├── TaskBoard   tasks, status, holder, custody record
-├── EventLog    append-only JSONL — this is the experimental data
-├── Mailbox     agent-to-agent messages
-└── Scheduler   decides who wakes, never who gets the task
 
-Agent × N (one fresh conversation per tick)
-├── persona     MBTI disposition only; never "you should hand off"
-├── journal     what this agent did in earlier ticks
-└── tools       claim / split / handoff / accept / reject / return / drop
-                message / log_work / post_artifact / complete (+ web_search)
-```
+`sim.stats` only looks at 16-agent runs, so the 17-agent control arm lives in its own
+script; both share the same bootstrap and permutation functions. The two resample
+independently, so intervals can differ in the last decimal.
 
-Two graphs are recorded and they routinely disagree. The **custody graph** tracks
-ownership moves. The **contribution graph** tracks whose output was built on, via the
-`builds_on` field on each artifact. In the 16-agent market runs the custody graph is
-empty while the closing agent demonstrably merged three other agents' drafts — without
-`builds_on` the metrics would score those fifteen agents as contributing nothing.
-
-## Install
+## 📦 Installation
 
 ```bash
 git clone https://github.com/emmaruyiyang/mbti-office.git
 cd mbti-office
-python3 -m venv .venv
-./.venv/bin/pip install -r requirements.txt
+python3 -m venv .venv && ./.venv/bin/pip install -r requirements.txt
+cp .env.example .env     # then fill in CS2680_API or ANTHROPIC_API_KEY
 ```
 
-Python 3.14.8, `anthropic==2.6.0`. Standard library only for all statistics — no numpy,
-no scipy.
-
-### Credentials
-
-```bash
-cp .env.example .env    # then fill in your key
-```
-
-`ANTHROPIC_API_KEY` for the Anthropic API, or `CS2680_API` for the course model API.
-`.env` is gitignored; never commit it.
+Python 3.14.8, `anthropic==2.6.0`. Standard library only for every statistic — no
+numpy, no scipy.
 
 ### Benchmark data
 
-The workload is the approval subset of **EntCollabBench**, which is not redistributed
-here. Download it into `data/entcollab/`:
+The workload is the approval subset of [EntCollabBench](https://arxiv.org/abs/2605.08761),
+not redistributed here:
 
 ```bash
 huggingface-cli download Kirito-Lab/EntCollabBench --repo-type dataset --local-dir data/entcollab
 ```
 
-Then unzip `local_data.zip` in place. `sim/entcollab.py` expects
-`data/entcollab/approval_tasks_80.json` and `data/entcollab/local_data/local_data/`.
+Then unzip `local_data.zip` in place. Needed to re-run the sweep, and for the
+error-direction analysis in `sim.stats`; accuracy alone reads from the committed
+`checkpoints.json`.
 
-## Reproduce the main result
+## 🔬 Reproduce the sweep
 
-Offline stub first — no API calls, no cost, verifies the plumbing:
-
-```bash
-python3 -m sim.run --mode market --agents 16
-```
-
-List the cases the sweep will cover:
-
-```bash
-python3 -m sim.entcollab
-```
-
-The full sweep — 108 live runs, about $14 of model spend at the configuration below.
-It resumes: an already-completed (case, structure, supervisor) triple is skipped, so
-Ctrl-C and a flaky gateway both cost you nothing.
+108 live runs, about $14. Resumable — a completed (case, structure, supervisor) triple
+is skipped, so Ctrl-C costs nothing.
 
 ```bash
 set -a; . ./.env; set +a
-./.venv/bin/python -m sim.sweep --dry-run    # what would run
-./.venv/bin/python -m sim.sweep --limit 3    # try three cases first
-./.venv/bin/python -m sim.sweep              # the whole thing
+./.venv/bin/python -m sim.sweep --dry-run          # what would run
+./.venv/bin/python -m sim.sweep                    # the whole thing
+./.venv/bin/python -m sim.sweep --modes team --supervisor NEUTRAL   # control arm
 ```
 
-To reproduce the neutral-supervisor control arm as well:
+Reported configuration: `claude-sonnet-5.5` at effort `medium` via the CS2680 course
+model API · 16 personas in fixed order, ENTJ first · `--ticks 8 --energy 10 --steps 6`
+· `--schedule parallel --concurrency 8` · `--no-search` · seed 0 · macOS on Apple
+silicon (the work is API-bound).
 
-```bash
-./.venv/bin/python -m sim.sweep --modes team --supervisor NEUTRAL
-```
+Then: `sim.stats` for the statistics, `sim.handoff && sim.handoff_page` for the
+aggregate handoff graphs, `sim.analyze runs/<dir>` for one run,
+`sim.persona_stats` for per-persona metrics. Every figure in the write-up comes from
+one of these.
 
-Then the statistics reported in the write-up:
-
-```bash
-./.venv/bin/python -m sim.stats
-```
-
-This prints role-verdict accuracy with 95% cluster-bootstrap intervals, Cochran's Q,
-pairwise paired-permutation and McNemar tests, error direction, participation
-concentration and cost. It reads `runs/` directly, and the runs behind every published
-number are committed to this repository — so once the benchmark data is in place,
-`sim.stats` reproduces the whole table with no API calls and no cost. (The data is
-needed because the error-direction analysis compares each verdict against the
-benchmark's ground truth; accuracy itself comes from the committed
-`checkpoints.json`.)
-
-Aggregate handoff graphs and the standalone comparison page:
-
-```bash
-./.venv/bin/python -m sim.handoff && ./.venv/bin/python -m sim.handoff_page
-```
-
-Per-run analysis (handoff graph, contribution graph, per-agent metrics):
-
-```bash
-./.venv/bin/python -m sim.analyze runs/<run-dir>
-```
-
-## Reported configuration
-
-Every number in the write-up comes from this configuration:
-
-| | |
-| --- | --- |
-| Model | `claude-sonnet-5.5`, effort `medium`, via the CS2680 course model API |
-| Workload | EntCollabBench approval subset, the 36 cases naming ≥2 approval roles |
-| Cast | 16 personas in fixed order, ENTJ first |
-| Budget | `--ticks 8 --energy 10 --steps 6`, `--schedule parallel`, `--concurrency 8` |
-| Search | off (`--no-search`) |
-| Seed | 0 |
-| Scoring | deterministic rule engine, no LLM judge |
-| Unit | role verdict: 79 across the 36 cases |
-| Host | macOS on Apple silicon; the work is API-bound, not local-compute-bound |
-
-**The team arm reported in the write-up is supervised by ENTJ** (the first name in
-cast order), i.e. by a persona. A second full team arm with a persona-free `SUP`
-added as a 17th agent is also committed here (`*-supSUP-17a`); it scores 60.8%
-against the ENTJ arm's 73.4%, which is the single largest sensitivity in the study.
-
-## Raw measurements
-
-`runs/<timestamp>-<mode>-<tag>-<N>a/` holds, per run:
+## 📁 What is in `runs/`
 
 | File | Contents |
 | --- | --- |
 | `events.jsonl` | append-only event stream — the primary data |
 | `config.json` | the exact configuration that produced the run |
 | `checkpoints.json` | per-checkpoint scoring, including each role verdict |
-| `snapshot.json` | terminal world state |
 | `usage.json` | calls, tokens, USD |
 | `artifacts/` | what the agents actually wrote |
-| `analysis.json` | derived handoff/contribution graphs and per-agent metrics |
+| `analysis.json` | derived handoff and contribution graphs, per-agent metrics |
 
-Directory names record the arm: `-supENTJ-16a` is the reported team arm,
-`-supSUP-17a` the neutral-supervisor control. `runs/_superseded-supSUP-misaligned/`
-holds an earlier supervisor sweep kept for the record and excluded from all analysis.
-`runs/handoff/` holds the aggregated cross-structure data and the generated page.
+Directory names record the arm: `-supENTJ-16a` is the reported team arm, `-supSUP-17a`
+the neutral-supervisor control. `_superseded-supSUP-misaligned/` is an earlier
+supervisor sweep, kept for the record and excluded from all analysis.
 
-## Figures
+## ⚠️ Limitations
 
-Every figure in the write-up is generated by a script in this repository:
-
-| Figure | Script |
-| --- | --- |
-| Accuracy with 95% CI; error direction; participation; cost | `sim/stats.py` |
-| Per-structure sweep table and CSV | `sim/sweep_report.py` |
-| Aggregate handoff graphs, who-closes | `sim/handoff.py`, `sim/handoff_page.py` |
-| Per-run handoff and contribution graph | `sim/analyze.py` |
-| Per-persona bidding and action metrics | `sim/persona_stats.py` |
-
-## Known limitations
-
-- **One run per cell.** 36 cases × 3 structures, each run once. The pairing across
-  cases is what buys power; there is no within-cell variance estimate.
-- **Material order is a confound.** Policy documents go to agents in fixed cast order
-  rather than rotated, so ENTJ / ESTJ / INTJ held material in all 108 runs. Every
-  result about *who closed the case* is therefore uninterpretable and is labelled as
-  such rather than reported as a persona finding.
+- **One run per cell.** The pairing across cases buys the power; there is no
+  within-cell variance estimate.
+- **Material order is a confound.** Policy documents go out in fixed cast order, so
+  ENTJ / ESTJ / INTJ held material in all 108 runs. Every result about *who closed the
+  case* is labelled uninterpretable rather than reported as a persona finding.
 - **Two swarm properties are definitional, not observed.** Refusals are always 0 and
-  idle agents always N−1, because only one agent runs at a time.
-- **Low power on persona effects.** Only the extraversion bid split survives a
-  within-run label permutation (+0.59, p = 0.035) on 16 agents.
+  idle agents always N−1, because one agent runs at a time.
+- **Low power on personas.** Only the extraversion bid split survives a within-run
+  label permutation (+0.59, p = 0.035), on 16 agents.
 - **Single model, single scenario.**
 
-## Related
+## 📖 Learn more
 
-- The 3D replay viewer is a separate project (`office-3d`); it reads `analysis.json`
-  from this repository's `runs/`. `DEPLOY.md` covers publishing the replay as a static
-  site with the live mode behind a container backend.
-- `api.py` + `Dockerfile` + `fly.toml` are that backend. `/api/run` triggers real,
-  paid model calls — it has a daily quota and a shared-secret gate, and should not be
-  exposed without both.
+- [`sim/README.md`](sim/README.md) — simulator internals: the blackboard architecture,
+  the two graphs, why handoffs are forced, every metric's definition.
+- [`DEPLOY.md`](DEPLOY.md) — publishing the replay as a static site, with the live mode
+  behind a container backend. `/api/run` triggers paid model calls; it has a daily
+  quota and a shared-secret gate and should not be exposed without both.
+- The 3D replay viewer is a separate project; it reads `analysis.json` from `runs/`.
 
-## Citation
+## 📚 Citation
 
 The workload is from EntCollabBench:
 
@@ -236,6 +186,3 @@ The workload is from EntCollabBench:
   url={https://arxiv.org/abs/2605.08761}
 }
 ```
-
-A Chinese-language version of the developer notes is in [README.zh-CN.md](README.zh-CN.md),
-and `sim/README.md` documents the simulator's internals in more depth.
