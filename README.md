@@ -167,11 +167,16 @@ supervisor sweep, kept for the record and excluded from all analysis.
 - [`DEPLOY.md`](DEPLOY.md) — publishing the replay as a static site, with the live mode
   behind a container backend. `/api/run` triggers paid model calls; it has a daily
   quota and a shared-secret gate and should not be exposed without both.
-- [`site/`](site/) — the 3D office that replays a run step by step, and
+- [`site/`](site/) — the 3D office that replays a run step by step, live at
+  **<https://emmaruyiyang.github.io/mbti-office/>**, and
   [`site/PLAYER.md`](site/PLAYER.md) for how an event maps to what you see on screen.
   `site/runs` is a symlink to `runs/`, so the viewer reads the logs in place.
 
-  ![One swarm run replayed in the 3D office: ENTJ passes the baton to ESTJ while the other fourteen agents stay at their desks](media/swarm_9_flow.gif)
+  <video src="https://github.com/emmaruyiyang/mbti-office/raw/main/media/swarm_9_flow.mp4" controls loop muted width="860"></video>
+
+  (The player above needs JavaScript; where it does not appear, the same clip as a
+  GIF: [`media/swarm_9_flow.gif`](media/swarm_9_flow.gif), or the file itself,
+  [`media/swarm_9_flow.mp4`](media/swarm_9_flow.mp4).)
 
   One swarm run (case `appr_single_9`, 15 steps, played back at 4×). The Flow panel
   at lower right draws the handoff graph as it happens: ENTJ posts the first artifact,
