@@ -172,11 +172,11 @@ supervisor sweep, kept for the record and excluded from all analysis.
   [`site/PLAYER.md`](site/PLAYER.md) for how an event maps to what you see on screen.
   `site/runs` is a symlink to `runs/`, so the viewer reads the logs in place.
 
-  <video src="https://github.com/emmaruyiyang/mbti-office/raw/main/media/swarm_9_flow.mp4" controls loop muted width="860"></video>
+  ![One swarm run replayed in the 3D office: ENTJ passes the baton to ESTJ while the other fourteen agents stay at their desks](media/swarm_9_flow.gif)
 
-  (The player above needs JavaScript; where it does not appear, the same clip as a
-  GIF: [`media/swarm_9_flow.gif`](media/swarm_9_flow.gif), or the file itself,
-  [`media/swarm_9_flow.mp4`](media/swarm_9_flow.mp4).)
+  The GIF above is the full 1280×800 frame. The original H.264 recording it was made
+  from is [`media/swarm_9_flow.mp4`](media/swarm_9_flow.mp4) (623 KB) — GitHub strips
+  `<video>` tags that point at repository files, so it cannot be played inline here.
 
   One swarm run (case `appr_single_9`, 15 steps, played back at 4×). The Flow panel
   at lower right draws the handoff graph as it happens: ENTJ posts the first artifact,
