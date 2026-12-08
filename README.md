@@ -168,7 +168,7 @@ supervisor sweep, kept for the record and excluded from all analysis.
   behind a container backend. `/api/run` triggers paid model calls; it has a daily
   quota and a shared-secret gate and should not be exposed without both.
 - [`site/`](site/) — the 3D office that replays a run step by step, live at
-  **<https://emmaruyiyang.github.io/mbti-office/>**, and
+  **<https://www.ruyiyang.com/mbti-office/>**, and
   [`site/PLAYER.md`](site/PLAYER.md) for how an event maps to what you see on screen.
   `site/runs` is a symlink to `runs/`, so the viewer reads the logs in place.
 

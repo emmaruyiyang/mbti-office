@@ -39,7 +39,9 @@ easy to get wrong by hand:
 
 `BASE_PATH` has to be right. When Pages serves from `<username>.github.io/<repo-name>/`,
 a page-level `/runs/index.json` resolves to `<username>.github.io/runs/` and 404s. It can
-only be left empty when a custom domain puts you at the root.
+only be left empty when the site itself sits at the root. A custom domain on the
+*user* site does not do that: this repo is served at `www.ruyiyang.com/mbti-office/`,
+so the prefix is still the repo name, which is what the workflow passes.
 
 ### Size
 
