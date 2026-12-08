@@ -171,6 +171,13 @@ supervisor sweep, kept for the record and excluded from all analysis.
   [`site/PLAYER.md`](site/PLAYER.md) for how an event maps to what you see on screen.
   `site/runs` is a symlink to `runs/`, so the viewer reads the logs in place.
 
+  ![One swarm run replayed in the 3D office: ENTJ passes the baton to ESTJ while the other fourteen agents stay at their desks](media/swarm_9_flow.gif)
+
+  One swarm run (case `appr_single_9`, 15 steps, played back at 4×). The Flow panel
+  at lower right draws the handoff graph as it happens: ENTJ posts the first artifact,
+  passes the baton to ESTJ, and ESTJ closes. Two agents carry the run; the other
+  fourteen never act.
+
 ## 📚 Citation
 
 The workload is from EntCollabBench:
